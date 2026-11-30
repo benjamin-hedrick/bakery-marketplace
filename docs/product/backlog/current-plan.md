@@ -19,7 +19,7 @@ Everything below runs on a developer machine (Docker Compose for Redis Streams, 
 
 - **The vendor's listing and stock screens** (catalog and BFF, then the screens in the vendor's web app; built and In review, waiting for the lead's review): `WI-CAT-007`, `WI-CAT-008`. A review of them found five defects, fixed and merged (register 239).
 
-**Not built:** the admin service and the admin web app (placeholders for a later phase); vendor onboarding (`VEN-001`, `VEN-002`); a real payment; iOS; a deployed environment that stays up (the dev environment exists only between a create and its teardown).
+**Not built:** the admin service and the admin web app (placeholders for a later phase); vendor onboarding (`VEN-001`, `VEN-002`); a real payment (design only, ADR-0005); iOS; a deployed environment that stays up (the dev environment exists only between a create and its teardown).
 
 ## In flight
 
