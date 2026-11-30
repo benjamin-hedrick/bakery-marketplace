@@ -103,7 +103,12 @@ Ports: 3000 customer web, 3100 queue display, 4000 mock BFF (browser suites), 41
 
 ### Assistant tooling
 
-`scripts/agent/bakery-guard/hooks/guard.mjs` (`WI-AGENT-001`): a Claude Code hook, packaged as the plugin in `scripts/agent/bakery-guard/`, that denies Bash heredocs and `sed -i`. Claude Code runs it; it is not run by hand and **is not enabled**. Tests: `node --test scripts/ci/tests/bakery-guard.test.mjs`; check the plugin with `claude plugin validate scripts/agent/bakery-guard`. Needs Node.
+`scripts/agent/bakery-guard/hooks/guard.mjs` (`WI-AGENT-001`): a Claude Code hook, packaged as the plugin in `scripts/agent/bakery-guard/`, that denies Bash heredocs and `sed -i`. Claude Code runs it; it is not run by hand. **Enabled** for this repository's sessions as a project hook in `.claude/settings.json` (2026-11-30); remove that entry, or open `/hooks`, to turn it off. Tests: `node --test scripts/ci/tests/bakery-guard.test.mjs`; check the plugin with `claude plugin validate scripts/agent/bakery-guard`. Needs Node.
+
+| Command | What it does |
+|---|---|
+| `node scripts/agent/run-plugin-evals.mjs --model <id> --tag <tag> --max-cost-usd <n> [--plugin <dir>] [--case <glob>] [--runs <n>]` | Runs a plugin's eval cases with `claude plugin eval`, **inside WSL2** (Bash cases need its sandbox), with the temporary folder outside `/tmp` (the eval's sandbox denies writes there). Keeps `result.json`, the HTML report, one trace per run and the commit in `<plugin>/evals/results/` (git-ignored), and deletes the run folders the eval kept. Runs the cases' scaffold scripts. Costs money: always give a ceiling. |
+| `node scripts/agent/summarize-plugin-evals.mjs <results folder> [...]` | A Markdown table per results folder: score, heredoc and `sed -i` attempts, outcome checks, hook denials, Write and Edit use, other shell file writes. Reads only the folder. |
 
 ## 6. Documentation tools
 

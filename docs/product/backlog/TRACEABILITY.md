@@ -2,11 +2,11 @@
 
 > **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`.
 
-Of 56 work items marked Done: 30 are named by a test file, 21 by an evidence record, 17 by neither.
+Of 57 work items marked Done: 31 are named by a test file, 22 by an evidence record, 17 by neither.
 
 | Item | Title | Status | Test files naming it | Evidence records naming it |
 |---|---|---|---|---|
-| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | In progress | `bakery-guard.test.mjs` | `ai-usage-2026-11-30.md` |
+| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `ai-usage-2026-11-30.md` |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | Done | *none* | `baseline-2026-10-30.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | Done | *none* | *none* |
 | [ARCH-003](WI-ARCH-003.md) | Data Model / API Contracts (per service) | Done | *none* | *none* |
