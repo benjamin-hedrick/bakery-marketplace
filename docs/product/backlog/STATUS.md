@@ -6,12 +6,12 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 
 ## Work items
 
-123 specs.
+124 specs.
 
 | Status | Count |
 |---|---|
 | Done | 56 |
-| In progress | 8 |
+| In progress | 9 |
 | In review | 38 |
 | Built | 2 |
 | Ready | 2 |
@@ -49,7 +49,7 @@ Superseded and obsolete items are not counted.
 | EPIC-QUALITY-EVIDENCE | 2 of 10 | CHAOS-001, CHAOS-002, CHAOS-003, CHAOS-004, CHAOS-005, CHAOS-006, MOB-003, QA-001, QA-002, QA-003 |
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
-| EPIC-REPO-OPS | 0 of 3 | DOC-001, EVID-001, REPO-003 |
+| EPIC-REPO-OPS | 0 of 4 | AGENT-001, DOC-001, EVID-001, REPO-003 |
 | EPIC-SEARCH | 0 of 1 | SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
@@ -63,6 +63,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 
 | ID | Title | Epic | Status | Detail |
 |---|---|---|---|---|
+| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | EPIC-REPO-OPS | In progress | the hook and its tests are built and pass locally (2026-11-30); it is not enabled for any session, and its plugin evals are not written or run |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |

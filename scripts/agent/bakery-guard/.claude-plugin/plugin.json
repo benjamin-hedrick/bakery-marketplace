@@ -1,0 +1,5 @@
+{
+  "name": "bakery-guard",
+  "version": "0.1.0",
+  "description": "Denies Bash heredocs and sed -i, so files are created and edited with the file tools (WI-AGENT-001)."
+}
