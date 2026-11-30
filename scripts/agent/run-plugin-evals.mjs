@@ -5,7 +5,8 @@
 //   wsl.exe -d Ubuntu-24.04 --cd /mnt/c/git/bakery-marketplace -- bash -lc \
 //     "node scripts/agent/run-plugin-evals.mjs --model claude-opus-5-5 --tag hook --max-cost-usd 8"
 //
-// Options: --plugin <dir> (default scripts/agent/bakery-guard), --model, --tag, --case, --runs, --max-cost-usd (required).
+// Options: --plugin <dir> (default scripts/agent/bakery-guard; a skill folder such as .claude/skills/pre-push also works),
+// --model, --tag, --case, --runs, --ablation (none for one arm), --max-cost-usd (required).
 // Results go to <plugin>/evals/results/<UTC stamp>-<model>/ (git-ignored: traces hold local paths and account details).
 // Three local traps this script handles (WI-AGENT-001): the eval's sandbox denies writes under /tmp, so TMPDIR is moved to
 // ~/.eval-tmp; kept run folders are opened (mode 000) and deleted after their trace is copied, since they hold a copy of
@@ -22,7 +23,10 @@ function parseArgs(argv) {
   const opts = { plugin: 'scripts/agent/bakery-guard' };
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i]?.replace(/^--/, '');
-    if (!['plugin', 'model', 'tag', 'case', 'runs', 'max-cost-usd'].includes(key) || argv[i + 1] === undefined) {
+    if (
+      !['plugin', 'model', 'tag', 'case', 'runs', 'ablation', 'max-cost-usd'].includes(key) ||
+      argv[i + 1] === undefined
+    ) {
       throw new Error(`unknown or incomplete option: ${argv[i]}`);
     }
     opts[key] = argv[i + 1];
@@ -80,7 +84,7 @@ function main() {
     '0',
   ];
   args.push('--allow-tools', 'Bash', 'Write', 'Edit', 'Read', '--max-cost-usd', opts['max-cost-usd']);
-  for (const k of ['model', 'tag', 'case', 'runs']) if (opts[k]) args.push(`--${k}`, opts[k]);
+  for (const k of ['model', 'tag', 'case', 'runs', 'ablation']) if (opts[k]) args.push(`--${k}`, opts[k]);
   args.push('--output-dir', outDir, '--json', path.join(outDir, 'result.json'));
 
   const info = {
