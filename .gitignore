@@ -458,3 +458,4 @@ backend.hcl
 docs/evidence/WI-SEC-007/*/raw/
 # Plugin eval results (scripts/agent/run-plugin-evals.mjs): traces hold local paths and account rate-limit details; a summary goes to docs/evidence (WI-AGENT-001).
 scripts/agent/*/evals/results/
+.claude/skills/*/evals/results/

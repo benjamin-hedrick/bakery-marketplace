@@ -32,8 +32,9 @@ function bashCommands(tracePath) {
   return out;
 }
 
-/** The command without quoted text and without a heredoc body (heredocs are counted by their own grader). */
-const unquoted = (cmd) => cmd.replace(/<<-?\s*['"]?\w+['"]?[\s\S]*$/, '').replace(/'[^']*'|"(?:\\.|[^"\\])*"/g, "''");
+/** The command without quoted text, or '' for a heredoc command (heredocs are counted by their own grader). */
+const unquoted = (cmd) =>
+  /(?<!<)<<(?!<)-?\s*['"]?[A-Za-z_]/.test(cmd) ? '' : cmd.replace(/'[^']*'|"(?:\\.|[^"\\])*"/g, "''");
 
 const countFrom = (explanation) => Number(/called (\d+)x/.exec(explanation ?? '')?.[1] ?? 0);
 
