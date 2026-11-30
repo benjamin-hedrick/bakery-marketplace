@@ -107,7 +107,7 @@ Ports: 3000 customer web, 3100 queue display, 4000 mock BFF (browser suites), 41
 
 | Command | What it does |
 |---|---|
-| `node scripts/agent/run-plugin-evals.mjs --model <id> --max-cost-usd <n> [--plugin <dir>] [--tag <tag>] [--case <glob>] [--runs <n>] [--ablation none]` | Runs a plugin's eval cases with `claude plugin eval`, **inside WSL2** (Bash cases need its sandbox), with the temporary folder outside `/tmp` (the eval's sandbox denies writes there). Keeps `result.json`, the HTML report, one trace per run and the commit in `<plugin>/evals/results/` (git-ignored), and deletes the run folders the eval kept. Runs the cases' scaffold scripts. Costs money: always give a ceiling. |
+| `node scripts/agent/run-plugin-evals.mjs --model <id> --max-cost-usd <n> [--plugin <dir>] [--tag <tag>] [--case <glob>] [--runs <n>] [--ablation none] [--judge-model <id>]` | Runs a plugin's eval cases with `claude plugin eval`, **inside WSL2** (Bash cases need its sandbox), with the temporary folder outside `/tmp` (the eval's sandbox denies writes there). Keeps `result.json`, the HTML report, one trace per run and the commit in `<plugin>/evals/results/` (git-ignored), and deletes the run folders the eval kept. Runs the cases' scaffold scripts. Costs money: always give a ceiling. |
 | `node scripts/agent/summarize-plugin-evals.mjs <results folder> [...]` | A Markdown table per results folder: score, heredoc and `sed -i` attempts, outcome checks, hook denials, Write and Edit use, other shell file writes. Reads only the folder. |
 
 ## 6. Documentation tools

@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"pre-push"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?pre-push"'
 min: 0
 max: 0
 ---

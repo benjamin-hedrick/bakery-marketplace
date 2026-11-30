@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"session-close"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?session-close"'
 min: 1
 ---
 
