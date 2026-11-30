@@ -101,6 +101,10 @@ Ports: 3000 customer web, 3100 queue display, 4000 mock BFF (browser suites), 41
 | `source scripts/ci/dev-stack-env.sh <connection id> <environment>` | Sourced by the environment pipelines' Terraform steps: checks the pipeline variables, signs Terraform in with Azure DevOps' token refresh, initialises the environment's stack (state container `tfstate` for dev, `tfstate-<environment>` otherwise) and exports its inputs (dev reads the registry and apps identity from the foundation's state; UAT from pipeline variables, register 214; the issuer inputs through `run-inputs.mjs`). The environment is an argument (`"$(ENVIRONMENT_NAME)"`), because a deployment job exports its own `ENVIRONMENT_NAME`; a missing foundation output is named in the log. Not run by hand. |
 | `dotnet format whitespace BakeryMarketplace.slnx --verify-no-changes` (and `style`) | C# formatting. |
 
+### Assistant tooling
+
+`scripts/agent/bakery-guard/hooks/guard.mjs` (`WI-AGENT-001`): a Claude Code hook, packaged as the plugin in `scripts/agent/bakery-guard/`, that denies Bash heredocs and `sed -i`. Claude Code runs it; it is not run by hand and **is not enabled**. Tests: `node --test scripts/ci/tests/bakery-guard.test.mjs`; check the plugin with `claude plugin validate scripts/agent/bakery-guard`. Needs Node.
+
 ## 6. Documentation tools
 
 | Command | What it does |

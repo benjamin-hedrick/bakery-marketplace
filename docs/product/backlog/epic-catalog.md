@@ -222,6 +222,7 @@ Scope: cross-cutting · Primary hat(s): Platform Engineering, Architect · Statu
 ### EPIC-REPO-OPS — Repo/Tooling Meta-Infrastructure
 Scope: repo-level · Primary hat(s): Manager/Lead, Platform Engineering · Status: see [STATUS.md](STATUS.md)
 - ⚪ REPO-001 (Infra/Environment) — Publish docs site via GitHub Pages (`mkdocs gh-deploy` or Pages Action) — `mkdocs.yml` already ready (Open Item #13). **ADJUSTED 2026-10-26**: GitHub Pages hosting is still fine; the publish step runs from Azure Pipelines or a manual `mkdocs gh-deploy`, not a GitHub Actions workflow (ADR-0015)
+- ⚪ AGENT-001 (Tooling) — A hook that denies Bash heredocs and `sed -i` in the assistant's sessions — added 2026-11-30; spec: `WI-AGENT-001.md`
 - ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
 - ⚪ REPO-003 (Document/Artifact) — Review how deferred items, set-aside notes and ideas, and delegated-work findings are captured (parking lot, register, deferred specs, intake) — added 2026-10-30; spec: `WI-REPO-003.md`
 - ⚪ DOC-001 (Document/Artifact) — Method documents, templates, checklists and standards not yet written — added 2026-10-30 to track gaps found by the documentation review; spec: `WI-DOC-001.md`
