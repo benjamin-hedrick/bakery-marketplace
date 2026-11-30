@@ -1,6 +1,6 @@
 # Current plan
 
-> **Status:** Current · rewritten 2026-11-16 after the repository was made public, refreshed 2026-11-23. The status of every work item is in [`STATUS.md`](STATUS.md); this page says what is built, what is in flight and what is next. Keep it short: update it when the focus changes.
+> **Status:** Current · rewritten 2026-11-16 after the repository was made public, refreshed 2026-11-30. The status of every work item is in [`STATUS.md`](STATUS.md); this page says what is built, what is in flight and what is next. Keep it short: update it when the focus changes.
 
 ## What is built
 
@@ -23,17 +23,23 @@ Everything below runs on a developer machine (Docker Compose for Redis Streams, 
 
 ## In flight
 
-- **`feature/pipeline-followups`** (for the lead's next PR): the first Azure Pipelines runs of the `audit` and `images` jobs finished "succeeded with issues" (register 240): the .NET SBOM tool name was case-sensitive on Linux (fixed), the image scan now removes each image after it is scanned (`--clean`), and the register records that the 80 `otelcol-contrib` findings belong to the Cosmos emulator image, not to our collector. Register 239 resolved.
-- Merged since the last refresh: the dependency audit and image scan as non-blocking pipeline jobs, npm removed from the Node runtime images, Jaeger 2.23.0 and collector 0.165.0 (`WI-SEC-006`, `WI-SEC-007`, `WI-OBS-001`); DEV tracing shown working with no manual step (build 123, register 237 resolved).
+**CI/CD limit (2026-11-30):** the lead has hit a limit on CI/CD, so there are no deployments or pull-request checks for now, with no end date recorded. The work below is local; local checks are not a substitute for a run on the Linux agent.
+
+- **`feature/agent-method`** (local, not pushed): the plan refresh and the last usage record. Next on it: the review of `CLAUDE.md` and the work on evals.
+- Merged since the 2026-11-23 refresh: two fixes after the first Azure Pipelines runs of the `audit` and `images` jobs (the .NET SBOM tool name on Linux, and `--clean` in the image scan; register 240, which records no Azure run with them yet) and register 239 resolved.
+- Merged earlier on 2026-11-23: the dependency audit and image scan as non-blocking pipeline jobs, npm removed from the Node runtime images, Jaeger 2.23.0 and collector 0.165.0 (`WI-SEC-006`, `WI-SEC-007`, `WI-OBS-001`); DEV tracing shown working with no manual step (build 123, register 237 resolved).
 
 ## Next
 
 In this order, the lead deciding:
 
-1. **The next DEV deploy from `main`, then its teardown** (`WI-DEP-001`; the teardown runbook is [`dev-environment-teardown.md`](../../operations/runbooks/dev-environment-teardown.md)). It is the first deployed run of the images without npm and of collector 0.165.0 (the condition that reconciles register 240), the first teardown with the Smart Detection fix (register 238), and a fresh create for the concurrency test. Check first whether the build 123 environment is still up. Costs run while it is up.
-2. **Decisions and reviews waiting on the lead:** whether the `audit` and `images` jobs become blocking once they have run green a few times (`WI-SEC-006` step 1, `WI-SEC-007`; register 162 stays open until then); register 236 (the outage fault missing from the observe counts, request metrics reading 0); the three In review items (`WI-CAT-007`, `WI-CAT-008`, `WI-SEC-007`).
-3. **Hardening:** the soak and cache measurements (register 186); the three service test projects use xunit 2.5.3, which NuGet marks deprecated (to xunit.v3; noted in register 240, no decision yet); the 37 unfixed high findings in each Node image are reported only.
-4. **Product:** vendor onboarding (`VEN-001`, `VEN-002`) and the admin screens come after the vendor screens are reviewed.
+1. **Review and streamline `CLAUDE.md`:** move what is not needed in every request into skills and reference files. An earlier pass is register 174.
+2. **Formal evals:** none exist in the repository today. The nearest planned work is the AI-assisted testing experiment, deferred by decision (`WI-QA-003`); what is and is not measured is in [AI collaboration](../../method/ai-collaboration.md). The scope is to be agreed.
+3. **Decisions and reviews waiting on the lead:** whether the `audit` and `images` jobs become blocking once they have run green a few times (`WI-SEC-006` step 1, `WI-SEC-007`; register 162 stays open until then); register 236 (the outage fault missing from the observe counts, request metrics reading 0); the three In review items (`WI-CAT-007`, `WI-CAT-008`, `WI-SEC-007`).
+4. **Hardening:** the soak and cache measurements (register 186); the three service test projects use xunit 2.5.3, which NuGet marks deprecated (to xunit.v3; noted in register 240, no decision yet); the 37 unfixed high findings in each Node image are reported only.
+5. **Product:** vendor onboarding (`VEN-001`, `VEN-002`) and the admin screens come after the vendor screens are reviewed.
+
+**Blocked by the CI/CD limit:** the next DEV deploy from `main`, then its teardown (`WI-DEP-001`; the teardown runbook is [`dev-environment-teardown.md`](../../operations/runbooks/dev-environment-teardown.md)). It would be the first deployed run of the images without npm and of collector 0.165.0 (the condition that reconciles register 240), the first teardown with the Smart Detection fix (register 238), and a fresh create for the concurrency test. A read of the resource groups on 2026-11-30 found only the Smart Detection action group in `rg-bakery-dev` and nothing in `rg-bakery-uat`.
 
 **Also waiting on the lead:** the other open decisions in the [register](../../governance/open-items-register.md) (filter by `Status: Open`). Security, authorization and IAM changes need approval before they are made (`CLAUDE.md`).
 
