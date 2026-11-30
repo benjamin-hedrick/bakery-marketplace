@@ -222,19 +222,19 @@ Accepted: 23 · Superseded: 1
 
 ## Open-items register
 
-240 numbered items in `docs/governance/open-items-register.md` (highest number 240).
+242 numbered items in `docs/governance/open-items-register.md` (highest number 242).
 
 | Type | Count |
 |---|---|
-| Gap | 55 |
+| Gap | 56 |
 | Decision | 30 |
 | Defect | 29 |
 | Deferred scope | 26 |
 | Verification gap | 24 |
 | Limitation | 23 |
 | Process | 21 |
+| Documentation drift | 10 |
 | Other | 10 |
-| Documentation drift | 9 |
 | Tracking | 8 |
 | Risk | 5 |
 
@@ -244,4 +244,4 @@ Accepted: 23 · Superseded: 1
 | Resolved | 130 |
 | Accepted | 8 |
 | Tracking | 14 |
-| Open | 73 |
+| Open | 75 |
