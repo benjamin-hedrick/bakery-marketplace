@@ -63,7 +63,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 
 | ID | Title | Epic | Status | Detail |
 |---|---|---|---|---|
-| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | EPIC-REPO-OPS | In progress | the hook and its tests are built and pass locally (2026-11-30); it is not enabled for any session, and its plugin evals are not written or run |
+| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | EPIC-REPO-OPS | In progress | the hook and its tests are built and pass locally, and it blocked both kinds of command in a throwaway session (2026-11-30); it is not enabled for the repository's sessions, and its plugin evals are not written or run |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
