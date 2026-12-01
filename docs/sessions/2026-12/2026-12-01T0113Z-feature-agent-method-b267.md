@@ -5,7 +5,10 @@ head: 88992e0
 pushed: false
 work_items: [WI-AGENT-003, WI-AGENT-002, WI-AGENT-001]
 register: [174, 201]
-usage: not read
+relative_cost: 1.02
+api_minutes: 5
+lines_added: 490
+lines_removed: 55
 ---
 
 # Session 2026-12-01T0113Z: WI-AGENT-003 step 1, the session file and resume.mjs
@@ -38,4 +41,18 @@ The lead's third session of 2026-11-30 (local date; the file name is UTC). The f
 
 ## Usage
 
-Not read: the lead has not pasted the usage screen yet. This file is updated when the figures come.
+Figures copied by the lead from the Claude Code usage screen; approximate. Relative cost is the screen's cost divided by 2.00, to two decimals: a size, not a price. Wall time and plan limits are not recorded.
+
+| | This session (`feature/agent-method`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 1.02 |
+| API time | 5 min 14 s |
+| Lines added / removed (the screen's count; includes documents) | 490 / 55 |
+| Main model (Opus 5.5): tokens | 672 input, 35.6k output, 3.0M cache read, 90.7k cache write |
+| Main model relative cost | 1.02 |
+| Small model (Haiku 5.5) relative cost | under 0.01 |
+| Requests to the main model; share of input served from the prompt cache | 34; 97% |
+| Prompt cache misses | none |
+| Subagents | none in this session |
+
+The screen's "what's contributing" panel covers the last 24 hours across sessions, not this one, so it is not recorded here.
