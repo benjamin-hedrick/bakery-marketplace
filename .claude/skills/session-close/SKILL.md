@@ -1,40 +1,43 @@
 ---
 name: session-close
-description: Writes and commits the usage record of a Claude Code session in this repository - the evidence file in docs/evidence/ai-usage/, the new row, Total and "By model" figures in docs/method/ai-collaboration.md, in relative cost and naming the model - and leaves it unpushed. Use it whenever the lead pastes figures from the usage screen (cost, API time, lines, tokens, "Usage by model"), says to record usage, wrap up, or close the session, even if they do not say "usage record".
+description: Closes a Claude Code session in this repository - writes and commits the session file in docs/sessions/ (the handoff, the lead's decisions, candidate lessons, the assistant's mistakes and, when the lead pastes them, the usage figures in relative cost naming the model) and leaves it unpushed. Use it whenever the lead says to wrap up, close or end the session, stop for today, hand over, or record usage, or pastes figures from the usage screen (cost, API time, lines, tokens, "Usage by model"), even if they do not say "session file" or "usage record".
 ---
 
-# Session close: the usage record
+# Session close: the session file
 
-The repository keeps an honest record of what each AI session cost and did: one evidence file per session and one row in a running table. The figures are the lead's, read from the Claude Code usage screen; nothing here measures them. Records are evidence that other generated files read (`TRACEABILITY.md` counts the work items they name), and they are public, so they carry no private details.
+Each session leaves one file in `docs/sessions/` that the next session, on any model and with no memory of this one, resumes from (`node scripts/docs/resume.mjs` prints its handoff). The format, the naming and the rules are in `docs/sessions/README.md`; read its template before writing. The file is public: no account or subscription details, e-mail addresses, local user paths, dollars, wall time or plan limits.
 
-## 1. Get the figures
+Records written before 2026-11-30's third session are frozen where they are: do **not** add to `docs/evidence/ai-usage/`, the cost table in `docs/method/ai-collaboration.md` or register item 201's per-session entries.
 
-If the lead has not pasted the usage screen, ask for it. Use only what was pasted: relative cost, API time, lines added and removed, and per model the tokens and cost, requests, cache share and misses. Do not estimate a missing figure; write that it was not read. Name the **main model** from the screen's "Usage by model", not from memory: the lead switches models, and the record is how a change of model stays visible.
+## 1. Find the file, or make it
 
-**Relative cost** is the screen's cost divided by **2.00**, to two decimals (`under 0.01` below 0.005), never dollars. No wall-clock time. No plan limits, reset times or account details: the lead dropped them from the public record.
+One session writes one file. If this session already wrote one (it is in this conversation, or `node scripts/docs/resume.mjs --list` shows a file for this branch that you wrote), update that file. Otherwise get a fresh path with `node scripts/docs/resume.mjs --new-path` and use it as given.
 
-## 2. Write the evidence file
+## 2. Write the handoff from the repository, not from memory
 
-`docs/evidence/ai-usage/ai-usage-<date>.md`, with `-second`, `-third` for later sessions the same day; take the date from the environment, not a guess. Copy the structure of the latest record in that folder rather than inventing one:
+Check each fact before writing it: `git status`, `git log --oneline origin/main..HEAD`, `git ls-remote --heads origin <branch>` (or `git fetch --prune` first) for pushed or not, and the spec banners of the work items touched.
 
-- a `> **Status:** Snapshot · <date>.` line saying the figures were copied by the lead and are approximate, and that cost is relative;
-- **What was recorded**: a table with relative cost, API time, lines, the main model's tokens and relative cost, any small model, requests and the cache share, cache misses, subagents;
-- **What the session did**: what was built, decided and checked, naming work items and register items; say what was *not* done or not run;
-- **Errors the assistant made, and what caught them**: honest and specific, matching the session's entries in register 201 (add them there in the same change if missing);
-- **How to read the numbers**: relative cost is a size, not a price; lines include documents; no claim of value per unit of cost.
+- **Branch and head:** the head is the last commit of the work, before the commit that adds this file. Commit the work first if the lead asked for it; if work is left uncommitted, say so and why.
+- **Gates on that head:** only gates actually run on that exact commit, each passed or failed; everything else is "not run". **Owed before a push:** the gates not run on the final tree (the `pre-push` skill chooses them).
+- **Waiting on the lead:** each open decision, and where it is written (a spec's open points, a register item).
+- **Next:** the next step, specific enough to start on.
 
-## 3. Update the table in `docs/method/ai-collaboration.md`
+Then **Decisions** (with the date and where each is recorded), **Lessons (candidates)** (surprises: `docs/method/surprise-rule.md`), and **Mistakes**: honest and specific, what it cost and what caught it. A mistake or finding that needs action also gets its own register item in the same change.
 
-Under "What the sessions cost", add one row: `| <date, with (second) etc.> | <model> | <work, naming work items> | <relative cost> | <API time, rounded to minutes> | <lines added> |`. Then run `scripts/usage-totals.mjs` from this skill's folder (in this repository, `node .claude/skills/session-close/scripts/usage-totals.mjs`; it takes the table's path as an argument if it is elsewhere). It prints the Total row and the "By model" figures from the rows. Copy them in; do not add them up by hand. Keep the paragraph's caveat that the work was not matched, so the model comparison describes and does not prove.
+**Nothing only in memory.** Before committing, compare the handoff with what the assistant's memory says about this work: anything about the work held only there (state, a decision, a next step) goes into the file or the repository; private details stay out.
 
-Change nothing else: the README, hub pages and OKRs carry no session counts or totals, so a new record never touches them.
+## 3. Usage, when the figures are pasted
+
+If the lead has not pasted the usage screen, write `usage: not read` in the front matter and "Not read" under **Usage**, commit, and ask for the figures; when they come, update the same file. Use only what was pasted; do not estimate a missing figure. Name the **main model** from the screen's "Usage by model", not from memory.
+
+**Relative cost** is the screen's cost divided by **2.00**, to two decimals (`under 0.01` below 0.005). In the front matter, replace `usage: not read` with `relative_cost`, `api_minutes` (rounded), `lines_added` and `lines_removed`. Under **Usage**, the table the template lists, and that relative cost is a size, not a price.
 
 ## 4. Commit, do not push
 
-- Stage the files, then regenerate `node scripts/docs/traceability.mjs` (and `node scripts/docs/status.mjs` if a banner or the register changed). These generate; they are not the push gates.
-- Read `git diff --cached --stat`, then commit once: `Usage record of the <date> session (relative cost <x>): <what the session did>; table total <y>`. Commit with `-m` or `-F <file>`, not a heredoc.
-- **Do not push.** A usage record goes up only inside a push that has had its own checks, when the lead says (the `pre-push` skill). If the session's push already happened, the record stays a local commit until a later checked push; "no more checks" never means "push without checks".
+- Stage only this session's file (and any register item it adds), read `git diff --cached --stat`, then commit once: `Session file <date>: <what the session did, naming work items>` (with `, relative cost <x>` when the usage is in). Commit with `-m` or `-F <file>`, not a heredoc.
+- **Do not push.** The file goes up inside a push that has had its own checks, when the lead says (the `pre-push` skill). "No more checks" never means "push without checks".
+- Run `node scripts/docs/resume.mjs` and read its output as the next session will: if the handoff does not stand alone, fix the file.
 
-## 5. Leave the next session a way in
+## 5. Memory
 
-Update the resume note in the assistant's memory: the branch, the local commits and head, what is owed before a push, and what is next. Private details (account, subscription, paths) stay in memory, never in the record.
+The assistant's memory keeps private details and working preferences only. It may point to the session file; it never holds the only copy of the state.
