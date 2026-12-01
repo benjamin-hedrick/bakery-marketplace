@@ -1,4 +1,4 @@
-> **Status:** Ready · the plan agreed with the lead on 2026-11-30; to be built over the next sessions, each one testing the last
+> **Status:** In progress · step 1 built 2026-11-30 (the session file format in `docs/sessions/README.md`, `scripts/docs/resume.mjs`, the adjusted `session-close`, the `CLAUDE.md` line, the first session file); remaining: step 2 (a fresh resume on another model, the eval cases), step 3 (the cost view and the freeze), step 4 (decided then)
 
 ```
 WI ID:                AGENT-003
@@ -7,7 +7,7 @@ Type:                 Tooling
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Engineering/Build
-Status:               Ready
+Status:               In progress
 Size:                 M
 Verification class:   V1
 ADRs and NFRs affected: none
@@ -70,3 +70,5 @@ Full, step by step; the lead decides the later steps.
 **Open Points (working)**
 - [x] Adjust `session-close` rather than add a new skill: **Resolved 2026-11-30** (the lead): adjust it. The handoff, lessons, mistakes and usage are written at the same moment and from the same trigger; two skills would compete for it.
 - [ ] Whether a `resume` skill is worth having, or the script and the `CLAUDE.md` line are enough (start without one).
+- [ ] Step 2: the `session-close` eval cases (`WI-AGENT-002`) still test the old usage record (the `ai-usage-` file, the table row and Total); rework them with `resume.mjs` and the template in their scaffolds, beside the new cases. Not run since the skill changed.
+- [ ] Step 3: `.claude/skills/session-close/scripts/usage-totals.mjs` is no longer called by the skill; reuse it for the cost view or remove it.

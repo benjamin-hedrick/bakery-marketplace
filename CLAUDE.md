@@ -8,6 +8,8 @@ A portfolio project: a pickup-based bakery and coffee marketplace, built to show
 
 Where the current state lives (read these, don't restate them here): `docs/product/backlog/STATUS.md` (generated from the spec banners), `docs/product/backlog/current-plan.md`, `docs/governance/open-items-register.md`, `docs/operations/local-dev.md`, `docs/operations/scripts.md` (every script and command).
 
+**To resume, run `node scripts/docs/resume.mjs`:** the latest session's handoff and the git state now. Read `current-plan.md` only when choosing new work. Each session ends with its own file in `docs/sessions/` (the `session-close` skill; format in `docs/sessions/README.md`).
+
 ## Commands
 
 .NET 10 (`.slnx` needs SDK 9+). Two solutions: `BakeryMarketplace.slnx` (services, `tools/`, the three service test projects) and `tools/BakeryMarketplace.slnx` (the library test projects under `tools/tests/`, not the service tests).
