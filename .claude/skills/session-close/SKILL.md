@@ -13,6 +13,8 @@ Records written before 2026-11-30's third session are frozen where they are: do 
 
 One session writes one file. If this session already wrote one (it is in this conversation, or `node scripts/docs/resume.mjs --list` shows a file for this branch that you wrote), update that file. Otherwise get a fresh path with `node scripts/docs/resume.mjs --new-path` and use it as given.
 
+Create the file with the Write tool and change it with Edit, never through the shell (a heredoc, `cat >`, `printf >>`, `sed -i`): the guard hook refuses those, and they break on backticks and quotes.
+
 ## 2. Write the handoff from the repository, not from memory
 
 Check each fact before writing it: `git status`, `git log --oneline origin/main..HEAD`, `git ls-remote --heads origin <branch>` (or `git fetch --prune` first) for pushed or not, and the spec banners of the work items touched.
