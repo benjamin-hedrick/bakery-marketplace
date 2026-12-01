@@ -1,3 +1,5 @@
+// Tests for scripts/docs/resume.mjs (WI-AGENT-003). The fixtures use made-up work item ids, so the traceability table credits this file
+// only to the item named here.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -12,13 +14,13 @@ const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 
 describe('resume: session files', () => {
   test('the front matter subset: text, numbers, booleans, lists, a short commit id with a leading zero', () => {
     const { data, body } = parseFrontMatter(
-      '---\nmodel: Opus 5.5\nhead: 0a1b2c3\npushed: false\nwork_items: [WI-AGENT-003, WI-AGENT-002]\nregister: []\nrelative_cost: 1.73\n# a comment\n---\n# Title\n',
+      '---\nmodel: Opus 5.5\nhead: 0a1b2c3\npushed: false\nwork_items: [WI-EXAMPLE-001, WI-EXAMPLE-002]\nregister: []\nrelative_cost: 1.73\n# a comment\n---\n# Title\n',
     );
     assert.deepEqual(data, {
       model: 'Opus 5.5',
       head: '0a1b2c3',
       pushed: false,
-      work_items: ['WI-AGENT-003', 'WI-AGENT-002'],
+      work_items: ['WI-EXAMPLE-001', 'WI-EXAMPLE-002'],
       register: [],
       relative_cost: 1.73,
     });
