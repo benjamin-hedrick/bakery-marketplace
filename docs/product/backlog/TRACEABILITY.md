@@ -6,8 +6,8 @@ Of 57 work items marked Done: 31 are named by a test file, 22 by an evidence rec
 
 | Item | Title | Status | Test files naming it | Evidence records naming it |
 |---|---|---|---|---|
-| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `ai-usage-2026-11-30.md` |
-| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | In progress | *none* | *none* |
+| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `skill-evals-2026-11-30.md`, `ai-usage-2026-11-30.md` |
+| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | In review | *none* | `skill-evals-2026-11-30.md` |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | Done | *none* | `baseline-2026-10-30.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | Done | *none* | *none* |
 | [ARCH-003](WI-ARCH-003.md) | Data Model / API Contracts (per service) | Done | *none* | *none* |
