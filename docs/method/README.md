@@ -12,6 +12,9 @@ How work is specified, tracked and recorded in this repository. Each file says w
 | `register-item-template.md` | The shape and status values of an open-items register item |
 | `ai-collaboration.md` | How AI assistants are used here, the handoff rules, what went wrong and which control caught it |
 | `context-completeness.md` | The proactive discipline: giving a delegate what they need before they start, across plan, delegate, implement, review and refine |
+| `delegation-packets.md` | Delegation packets: the three levels, the rules at every level, the lifecycle and the check before handing one over |
+| `delegation-packet-template.md` | The shape of a build packet, by level |
+| `analysis-packet-template.md` | The shape of an analysis packet, its output and its answer key (`WI-AGENT-005`) |
 | `decision-checklists.md` | The technology and business questions to answer once, early, with how they were answered here |
 | `rule-authoring.md` | How rules are written (hard invariant or guided default, and how each is verified), and the main rules classified |
 | `lessons.md` | What was learned from doing the work, with the evidence and what changed |

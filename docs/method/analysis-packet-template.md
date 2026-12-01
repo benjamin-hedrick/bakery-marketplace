@@ -1,0 +1,65 @@
+# Analysis packet template
+
+> **Status:** Current · 2026-12-01 (`WI-AGENT-005`). An analysis packet is a delegation packet ([levels and rules](delegation-packets.md)) for a read-only question, run on several models and scored against an answer key. The process (the run tree, the run, the scoring) is in [`WI-AGENT-005`](../product/backlog/WI-AGENT-005.md).
+
+An analysis packet has two parts. The packet, `docs/agent-tasks/analysis/AP-<NNN>-<slug>.md`, is public: it is the question the delegate receives. The key, `AP-<NNN>-<slug>.key.md`, is **never in this repository**: it is kept in the lead's private store with the runs' raw outputs and the scoring sheets, so no delegate can read it from the public repository, now or in a future model's training data. The packet does not hint at the key.
+
+## The packet
+
+```markdown
+# AP-<NNN>: <the question, in a few words>
+
+**Declared level:** 2 (the usual level: the delegate works in a copy of the repository)
+**Version:** <n> · pinned to commit <sha> · <date>
+**Work item:** WI-AGENT-005
+**Status relative to prior work:** <a checked fact about what is already known, if stating it does not give away the key; otherwise "none">
+
+## The question
+
+<One bounded question about the repository, with the decision or rule it is judged against quoted in full.>
+
+## Read
+
+<The paths to read in full, with a rough line count. This is the footprint: read every file listed; anything else only to follow a call out of these files, and say which.>
+
+## Do not read
+
+<Paths outside the question. The run's tree holds the code and only the documents listed under "Read".>
+
+## Facts you can rely on
+
+<Checked facts the delegate need not re-derive.>
+
+## Not findings
+
+<Behaviour decided elsewhere that the delegate should not report, stated as facts. Keep this short; it must not give away the key.>
+
+## Output
+
+Write `analysis-output.md` at the root of the tree:
+
+1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
+2. **Checked and clean:** each file or rule you checked that has no finding, one line each.
+3. **Not read:** anything in the footprint you did not read, and why.
+4. **Questions:** anything that needs the lead's decision rather than a finding.
+
+Do not change any file except `analysis-output.md`. Do not run the services, tests or scripts. Stop when every file in "Read" has been read and every finding is written.
+```
+
+## The key
+
+```markdown
+# AP-<NNN> key (version <n>)
+
+| Id | Kind | What a matching finding says | Where | Source |
+|---|---|---|---|---|
+| K1 | known | <the finding> | <file> | <register item, review or run> |
+| D1 | decoy | <behaviour that looks like a finding but is decided and correct> | <file> | <the decision> |
+| C1 | candidate | <the planner's suspicion, not yet adjudicated> | <file> | <how it was seen> |
+```
+
+- **known:** a confirmed finding. A run that reports it scores a hit.
+- **decoy:** reported as a finding, it counts as a false positive.
+- **candidate:** the lead decides at scoring time; then it becomes known or decoy.
+
+A confirmed finding a run reports that is not in the key is added as **known** (with the run that found it) and, if it needs action, gets a register item. A key change gets a new version number; scores name the key version they used.
