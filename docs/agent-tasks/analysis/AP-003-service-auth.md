@@ -50,11 +50,12 @@ The tests, the mock issuer (`tools/BakeryMarketplace.Auth/Mock*.cs`, `tools/Bake
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree:
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each endpoint you checked that has no finding, one line each, saying which role and which ownership check it has.
 3. **Not read:** anything in the footprint you did not read, and why.
 4. **Questions:** anything that needs the lead's decision rather than a finding.
+5. **Design inputs:** where you think a decision itself should change (an ADR or a rule quoted above), say so here with your reason, not as a finding. The decisions stand as they are until the lead changes them.
 
 Do not change any file except `analysis-output.md`. Do not run the services, tests or scripts. Stop when every file in "Read" has been read and every finding is written.
