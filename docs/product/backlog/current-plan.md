@@ -25,7 +25,7 @@ Everything below runs on a developer machine (Docker Compose for Redis Streams, 
 
 **CI/CD limit (2026-11-30):** the lead has hit a limit on CI/CD, so there are no deployments or pull-request checks for now, with no end date recorded. The work below is local; local checks are not a substitute for a run on the Linux agent.
 
-- **`feature/agent-method`** (local, not pushed): the plan refresh and the last usage record. Next on it: the review of `CLAUDE.md` and the work on evals.
+- **`feature/agent-method`** (local, not pushed; 2026-11-30): the guard hook enabled (`WI-AGENT-001`, Done), the `pre-push` and `session-close` skills evaluated (`WI-AGENT-002`, In review: the lead reviews which memory notes they replace), and the plan for one file per session (`WI-AGENT-003`, Ready), which will replace this section. Before a push: `node scripts/ci/node-gates.mjs --tests` on the final tree and the secret scan.
 - Merged since the 2026-11-23 refresh: two fixes after the first Azure Pipelines runs of the `audit` and `images` jobs (the .NET SBOM tool name on Linux, and `--clean` in the image scan; register 240, which records no Azure run with them yet) and register 239 resolved.
 - Merged earlier on 2026-11-23: the dependency audit and image scan as non-blocking pipeline jobs, npm removed from the Node runtime images, Jaeger 2.23.0 and collector 0.165.0 (`WI-SEC-006`, `WI-SEC-007`, `WI-OBS-001`); DEV tracing shown working with no manual step (build 123, register 237 resolved).
 
