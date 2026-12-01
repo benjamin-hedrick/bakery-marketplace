@@ -2,12 +2,12 @@
 
 > **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`.
 
-Of 57 work items marked Done: 31 are named by a test file, 22 by an evidence record, 17 by neither.
+Of 58 work items marked Done: 31 are named by a test file, 23 by an evidence record, 17 by neither.
 
 | Item | Title | Status | Test files naming it | Evidence records naming it |
 |---|---|---|---|---|
 | [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `skill-evals-2026-11-30.md`, `ai-usage-2026-11-30-second.md` and 1 more |
-| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | In review | *none* | `skill-evals-2026-11-30.md`, `ai-usage-2026-11-30-second.md` |
+| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | Done | *none* | `skill-evals-2026-11-30.md`, `ai-usage-2026-11-30-second.md` |
 | [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | In progress | `resume.test.mjs` | `ai-usage-2026-11-30-second.md` |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | Done | *none* | `baseline-2026-10-30.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | Done | *none* | *none* |

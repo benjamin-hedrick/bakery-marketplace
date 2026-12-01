@@ -10,9 +10,9 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 
 | Status | Count |
 |---|---|
-| Done | 57 |
+| Done | 58 |
 | In progress | 9 |
-| In review | 39 |
+| In review | 38 |
 | Built | 2 |
 | Ready | 2 |
 | Proposed | 4 |
@@ -49,7 +49,7 @@ Superseded and obsolete items are not counted.
 | EPIC-QUALITY-EVIDENCE | 2 of 10 | CHAOS-001, CHAOS-002, CHAOS-003, CHAOS-004, CHAOS-005, CHAOS-006, MOB-003, QA-001, QA-002, QA-003 |
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
-| EPIC-REPO-OPS | 1 of 6 | AGENT-001, AGENT-002, AGENT-003, DOC-001, EVID-001, REPO-003 |
+| EPIC-REPO-OPS | 2 of 6 | AGENT-001, AGENT-002, AGENT-003, DOC-001, EVID-001, REPO-003 |
 | EPIC-SEARCH | 0 of 1 | SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
@@ -64,7 +64,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | ID | Title | Epic | Status | Detail |
 |---|---|---|---|---|
 | [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | EPIC-REPO-OPS | Done | enabled for the repository's sessions in `.claude/settings.json` (the lead, 2026-11-30); tests, a live check and plugin evals on two models: [evidence](../../evidence/WI-AGENT-001/plugin-evals-2026-11-30.md). Not run in the pipeline |
-| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | EPIC-REPO-OPS | In review | both skills built and evaluated on two models, every check passed with the skill ([evidence](../../evidence/WI-AGENT-002/skill-evals-2026-11-30.md)); waiting for the lead's review of which memory notes they replace |
+| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | EPIC-REPO-OPS | Done | both skills built and evaluated on two models, every check passed with the skill ([evidence](../../evidence/WI-AGENT-002/skill-evals-2026-11-30.md)); the memory notes they replace removed or trimmed 2026-11-30 after the lead's review; `session-close` since reworked under `WI-AGENT-003`, which re-evaluates it; first live use of each skill still to record (open point) |
 | [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | EPIC-REPO-OPS | In progress | step 1 built 2026-11-30 (the session file format in `docs/sessions/README.md`, `scripts/docs/resume.mjs`, the adjusted `session-close`, the `CLAUDE.md` line, the first session file); remaining: step 2 (a fresh resume on another model, the eval cases), step 3 (the cost view and the freeze), step 4 (decided then) |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
