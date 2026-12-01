@@ -36,12 +36,13 @@ An analysis packet has two parts. The packet, `docs/agent-tasks/analysis/AP-<NNN
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree:
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each file or rule you checked that has no finding, one line each.
 3. **Not read:** anything in the footprint you did not read, and why.
 4. **Questions:** anything that needs the lead's decision rather than a finding.
+5. **Design inputs:** where you think a decision itself should change (an ADR or a rule quoted above), say so here with your reason, not as a finding. The decisions stand as they are until the lead changes them.
 
 Do not change any file except `analysis-output.md`. Do not run the services, tests or scripts. Stop when every file in "Read" has been read and every finding is written.
 ```
@@ -61,5 +62,7 @@ Do not change any file except `analysis-output.md`. Do not run the services, tes
 - **known:** a confirmed finding. A run that reports it scores a hit.
 - **decoy:** reported as a finding, it counts as a false positive.
 - **candidate:** the lead decides at scoring time; then it becomes known or decoy.
+
+Known and decoy hold relative to the decisions current when the key was written; earlier decisions stand until the lead changes one. A finding that argues a decision should change is a design input, not a hit or a false positive ([scoring checklist](scoring-checklist.md)).
 
 A confirmed finding a run reports that is not in the key is added as **known** (with the run that found it) and, if it needs action, gets a register item. A key change gets a new version number; scores name the key version they used.

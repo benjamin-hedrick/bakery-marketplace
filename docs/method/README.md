@@ -15,6 +15,7 @@ How work is specified, tracked and recorded in this repository. Each file says w
 | `delegation-packets.md` | Delegation packets: the three levels, the rules at every level, the lifecycle and the check before handing one over |
 | `delegation-packet-template.md` | The shape of a build packet, by level |
 | `analysis-packet-template.md` | The shape of an analysis packet, its output and its answer key (`WI-AGENT-005`) |
+| `scoring-checklist.md` | The checklist every delegated run is scored with, measured or judged, with strictness levels for language and format (draft) |
 | `decision-checklists.md` | The technology and business questions to answer once, early, with how they were answered here |
 | `rule-authoring.md` | How rules are written (hard invariant or guided default, and how each is verified), and the main rules classified |
 | `lessons.md` | What was learned from doing the work, with the evidence and what changed |

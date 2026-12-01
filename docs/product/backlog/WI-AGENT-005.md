@@ -1,4 +1,4 @@
-> **Status:** In progress · step 1 done 2026-12-01 (the packet method and templates in `docs/method/`, the first four analysis packets; their keys in the lead's private store); next: step 2, the first runs (the models and budget are the lead's to choose)
+> **Status:** In progress · step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); next: step 2, trial runs to prove the controls and the measurements, before the scoring is decided
 
 ```
 WI ID:                AGENT-005
@@ -8,32 +8,30 @@ Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Engineering/Build
 Status:               In progress
-Size:                 M
+Size:                 L
 Verification class:   V1
 ADRs and NFRs affected: none
 ```
 
 **Context / Why**
-The lead's approach (2026-12-01): plan the analysis with Opus and Sonnet, and give a larger model only bounded analysis tasks, because open-ended analysis on a large model is too unfocused to be worth its cost. Writing each task as a packet and running the same packet on several models compares them on the same work. With an answer key and a scoring rule fixed in advance, each run is also an eval: it measures how much of what is already known each model finds, how many of its findings hold up, whether it read what it was asked to, and its relative cost. Confirmed new findings feed the register.
+The lead's approach (2026-12-01): plan the analysis with Opus and Sonnet, and give the larger model only bounded tasks, because open-ended analysis on a large model is too unfocused to be worth its cost. In the lead's experience an uncontrolled run of the larger model (Fable) used up the usage limits without producing anything; properly scoped and run in a controlled way, every model is expected to give useful findings. Writing each task as a packet and running the same packet on several models compares them on the same work. With an answer key and a scoring checklist fixed before scoring, each run is also an eval. What the lead most wants measured: relative cost, files read, tools used, input and output, and token use. Confirmed findings feed the register; some may change a design once all findings are reviewed.
 
-This work item stays fixed. A new packet is one line in the table below, with a sentence of reason if it needs one.
+This work item stays fixed once the plan settles. A new packet is one line in the table below, with a sentence of reason if it needs one.
 
-**The method**
-- Packets follow [`delegation-packets.md`](../../method/delegation-packets.md) (levels, rules, lifecycle) and [`analysis-packet-template.md`](../../method/analysis-packet-template.md) (the packet, its output format and the key). Unlike build packets, analysis packets are kept: the same version is run on several models.
-- The packets (the questions) are public, in `docs/agent-tasks/analysis/`. Their keys, the raw outputs and the scoring sheets are kept in the lead's private store, never in this repository. A packet is pinned to a commit; a change to the packet or a new pin is a new version.
+**What is public and what is private**
+- **Public, in this repository:** the method ([`delegation-packets.md`](../../method/delegation-packets.md), [`analysis-packet-template.md`](../../method/analysis-packet-template.md)), the [scoring checklist](../../method/scoring-checklist.md), the packets themselves (the questions, `docs/agent-tasks/analysis/`), the run-tree script, and, per run set, an evidence record with the totals per model.
+- **Private, in the lead's own store outside this repository, never pushed:** the answer keys, the word lists for the leak check, the runs' raw outputs and stream logs, and the scoring sheets with a verdict per finding. A delegate must not be able to read an answer from the public repository, now or from a future model's training data. A finding that needs action still becomes a register item (public) once it is confirmed; from then on, that packet's key is public knowledge, so a later version of the packet is pinned to a new commit or replaced.
+
+**Decisions stand until changed**
+Keys and scores are judged against the decisions as they are when a packet is pinned: earlier decisions hold as good until the lead changes one. Where an analysis may lead to a design change, the key does not fix a hard "correct" answer: it marks the item a candidate, and runs' arguments for a change are collected as design inputs, not scored as right or wrong. The lead reviews the findings and design inputs of a whole run set before deciding; a changed decision gives the key a new version.
 
 **The process**
-1. **The run's tree.** Export the pinned commit with `git archive` into a new scratch folder outside the repository, so there is no git history to read. Then delete every document the packet does not list under "Read": every Markdown file anywhere in the tree except the listed ones (that includes `docs/`, `CLAUDE.md` and the READMEs beside the code), and `.claude/`. The tree then holds the code and the packet's own documents only: no key, register, spec, session file, evidence, design note or assistant rule, several of which name known answers (a check on 2026-12-01 found `CLAUDE.md`, two rules, ADR-0020 and a design note under `docs/architecture/` naming AP-004's known items). The packet itself carries the conventions the run needs.
-2. **The run.** One fresh session per model and packet, started in that tree with the packet's text as the prompt, allowed to read, search and write only `analysis-output.md`. The run's relative cost comes from the usage screen, or from the result of a headless run.
-3. **Collect.** Copy `analysis-output.md` to `artifacts/agent-tasks/<packet>/<model>-<date>.md` (git-ignored) and delete the tree.
-4. **Score.** Against the key (by the lead, or by a planning session the lead checks), for each run:
-   - **Known found:** the share of the key's known items a finding matches.
-   - **Precision:** confirmed findings over all findings; a matched decoy counts against it.
-   - **New:** findings not in the key, each confirmed, refuted or left unverified.
-   - **Coverage:** the files in "Read" that the run says it read, and anything it read outside the footprint.
-   - **Relative cost**, and findings confirmed per unit of it.
-5. **Record.** One evidence record per packet and run set, `docs/evidence/WI-AGENT-005/<packet>-<date>.md`: the key version, a table of runs (model, the scores), and every new finding with its verdict.
-6. **Fold back.** A confirmed new finding goes into the key as known (new key version) and, if it needs action, into the register. A candidate the lead rules on becomes known or decoy.
+1. **The run's tree:** `node scripts/agent/analysis-tree.mjs --packet <packet> --out <new folder outside the repository> --check-words <the private word list>`. It exports the pinned commit with `git archive` (no git history), removes every Markdown file the packet does not list under "Read" (including `CLAUDE.md` and the READMEs beside the code) and `.claude/`, and reports document and data files that still contain a word from the key. A check on 2026-12-01 found `CLAUDE.md`, two rules, ADR-0020 and a design note naming known answers, which is why the tree keeps only the packet's own documents.
+2. **The run:** one fresh session per model and packet, in the tree, with the packet's text as the prompt, read and search tools plus writing `analysis-output.md` only, no shell and no web, no MCP servers, no user or project settings, and a cost ceiling. The command to try first (from `claude --help`, version 2.1.333; not yet run): `claude -p "<packet text>" --model <id> --restricted --strict-mcp-config --tools "Read,Grep,Glob,Write" --max-budget-usd <ceiling> --output-format stream-json --verbose`, run with the tree as the working directory and the stream saved to a file. The stream's first event lists the model, tools and settings actually loaded: check it before trusting a run. The packet tells the run to write its output first and update it as it goes, so a run stopped by its ceiling still leaves what it found.
+3. **Measure** from the stream log: relative cost (the cost divided by 2.00), API time, turns; tokens in, out, cache read and cache write; tool calls by tool; files read (count, unique, inside and outside the footprint); bytes read and written; the output's size; whether the ceiling stopped it and what it had written by then. A script that summarizes a stream log is written after the first real logs show their shape.
+4. **Collect** the output, the stream log and the measurements in the private store (`runs/<packet>/<date>-<model>/`), and delete the tree.
+5. **Score** with the [scoring checklist](../../method/scoring-checklist.md): control and completion, checks, evidence and references, results against the key (known found, precision, new findings, design inputs, calibration), language by strictness level, cost and efficiency. Each item is measured or judged, and the sheet names the key version.
+6. **Review and record.** After all runs of a set: the lead's review of the findings and design inputs (which may change a decision, and so the key); a public evidence record, `docs/evidence/WI-AGENT-005/<packet>-<date>.md`, with the totals per model and the key version, not the verdicts on items that name an answer; a register item for each confirmed finding that needs action; and the key's next version in the private store.
 
 **The packets**
 
@@ -44,31 +42,36 @@ This work item stays fixed. A new packet is one line in the table below, with a 
 | [AP-003](../../agent-tasks/analysis/AP-003-service-auth.md) | Does every service endpoint validate the token and check ownership itself (ADR-0006, ADR-0008, ADR-0018)? | `d7c2de9` | v1 |
 | [AP-004](../../agent-tasks/analysis/AP-004-test-only-mechanisms.md) | Which mechanisms outside the test folders exist only so that tests can reach something? | `d7c2de9` | v1 |
 
-**Plan**
-1. **Done 2026-12-01.** The method page and templates (adapted from the lead's earlier guide); the four packets and keys.
-2. The first runs: AP-002 first (the smallest), on the models the lead chooses, then the others; score and record each.
-3. After the first run set: change the method or templates if a run showed a gap; add packets as they are agreed (one line each above). A script for the run's tree if doing it by hand proves error-prone.
+**Plan (not all at once)**
+1. **Done 2026-12-01.** The method page and templates (adapted from the lead's earlier guide); the draft scoring checklist; the four packets, with their keys and word lists in the private store; `scripts/agent/analysis-tree.mjs` with tests.
+2. **Trial runs, unscored:** AP-002 (the smallest) on Sonnet, Opus and Fable, each with a low ceiling. They prove the controls (what the run actually loaded, that it cannot reach the shell, the web or the repository, that a ceiling-stopped run leaves partial output) and show the stream log's shape. Adjust the command, the packets or the template from what they show.
+3. **Measurements:** a script that turns a stream log into the measurements of process step 3.
+4. **Decide the scoring:** settle the checklist with the trial outputs in hand, then score the trial runs and run the other packets.
+5. **The first review:** the lead reviews all findings and design inputs of a run set; decisions, register items, key versions; the first public evidence record.
+6. **Later, each when needed:** build packets scored with the same checklist (checks run and passed, test coverage, mutation, specs met, standards kept, evidence and references); packets whose output has a defined format, a controlled vocabulary or sourced language (the strictness levels of the checklist, with retrieval from a named reference set where language is restricted); more analysis packets, one line each above.
 
 **Requirements / Acceptance Criteria**
-- Each packet passes the check in `delegation-packets.md`, and its key is not reachable from the run's tree.
-- Each run set has an evidence record with the key version, the scores per model and a verdict on every new finding.
-- Every confirmed new finding that needs action has a register item.
+- No key, word list, raw output or per-finding verdict is ever committed to this repository.
+- Each packet passes the check in `delegation-packets.md`, and the run-tree script reports no unexpected leak for it.
+- Each run is measured from its own log, not estimated.
+- Each run set has a public evidence record with the key version and the totals per model, and every confirmed finding that needs action has a register item.
 
 **Dependencies**
-- None. Related: `WI-AGENT-002` and `WI-AGENT-001` (the plugin evals, a different harness: they test skills and hooks, not analysis); [AI collaboration](../../method/ai-collaboration.md).
+- None. Related: `WI-AGENT-001`, `WI-AGENT-002` (the plugin evals: a different harness, for skills and hooks); [AI collaboration](../../method/ai-collaboration.md).
 
 **Verification**
-The evidence records.
+The trial runs (step 2), the evidence records, the run-tree script's tests.
 
 **Definition of Done**
 See `docs/process/definition-of-done.md`.
 
 **AI-agent suitability**
-Full for writing packets and keys, running and pre-scoring; the lead confirms every verdict and chooses the models.
+Full for writing packets, keys and scripts, running and pre-scoring; the lead chooses the models and ceilings, confirms every verdict and decides every design change.
 
 **Interfaces consumed**: none. **Events published/consumed**: none. **Data touched**: none.
 
 **Open Points (working)**
-- [ ] Which models, and a cost ceiling per run (the lead).
+- [x] Where the keys live. **Resolved 2026-12-01** (the lead): never in this repository; a private store kept separately.
+- [ ] The ceiling per run and per model for the trial runs (the lead).
 - [ ] Who scores: the lead, or a planning session whose verdicts the lead checks.
-- [ ] Whether the raw outputs are kept beyond `artifacts/` (they may quote code at length; the evidence record keeps the findings).
+- [ ] Whether `--restricted` also keeps the user's own instructions and memory out of a run, or `--safe-mode` is needed as well (the trial runs' first event shows it).

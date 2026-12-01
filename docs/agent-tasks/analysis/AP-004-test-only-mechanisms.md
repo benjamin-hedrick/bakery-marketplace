@@ -45,11 +45,12 @@ The test folders themselves (`tests/`, `test/`, `*.test.*`, `*.spec.*`), except 
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree:
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); kind (A or B); what it is and what it lets a test do, in one sentence; file and line; what turns it on; evidence (quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each place you looked that has no finding, one line each.
 3. **Not read:** anything you meant to read and did not, and why.
 4. **Questions:** anything that needs the lead's decision rather than a finding.
+5. **Design inputs:** where you think a decision itself should change (an ADR or a rule quoted above), say so here with your reason, not as a finding. The decisions stand as they are until the lead changes them.
 
 Do not change any file except `analysis-output.md`. Do not run the services, tests or scripts. Stop when the search is done and every finding is written.
