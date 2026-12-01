@@ -1,4 +1,4 @@
-> **Status:** In progress · step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 (the `CLAUDE.md` trim) proposed, waiting on the lead
+> **Status:** In progress · step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`); remaining: step 3 (seeing the rules load in a fresh session)
 
 ```
 WI ID:                AGENT-004
@@ -26,6 +26,7 @@ ADRs and NFRs affected: none
 
 **Decisions**
 - 2026-12-01: path-scoped rules in `.claude/rules/`, not folder `CLAUDE.md` files, because one rule can cover several folders (the assistant's recommendation; the lead said to proceed with it).
+- 2026-12-01: the trim table (step 2) accepted in full, and the assistant's memory trimmed to private details and working preferences.
 
 **Plan**
 1. **Done 2026-12-01.** Move what lived only in memory into the repository, each piece once, with the rule pointing to the document:
@@ -33,7 +34,7 @@ ADRs and NFRs affected: none
    - `.claude/rules/mobile.md` (`apps/mobile-customer/**`, the mobile scripts); the pitfalls added to `apps/mobile-customer/README.md` ("Pitfalls").
    - `.claude/rules/front-door.md` (the README, `docs/index.md`, the hub pages); the front-door row of `docs/method/document-lifecycles.md` now says gaps go to the register and no counts that drift.
    - `CLAUDE.md`: mock customers are seed data, not auth-library logic.
-2. **Proposed, for the lead.** Trim `CLAUDE.md`:
+2. **Done 2026-12-01; the lead accepted every row.** Trim `CLAUDE.md`:
 
    | Part of `CLAUDE.md` | Proposal | Moves to |
    |---|---|---|
@@ -48,6 +49,7 @@ ADRs and NFRs affected: none
    | Shell edits | One line; the hook enforces it ([L-24](../../method/lessons.md)) | |
    | Architecture, `ENABLE_TEST_HOOKS`, secrets, work items, reporting results, test-only functionality, human approval | Keep | |
 
+   As made: `.claude/rules/dotnet.md`, `node.md` and `docs.md` as in the table. Two one-line reminders stayed in `CLAUDE.md` because a command can be run without any file being opened, so a path-scoped rule would not load: the Redis and Cosmos connection strings, and the `npm ci` order. Added from the assistant's notes at the same time: the dates line in `CLAUDE.md`; in the .NET rule, `dotnet format` after the last edit, bounding a wait on a library call, and a mutation that must compile; in the Node rule, pacing load below the BFF's rate limit; in the docs rule, regenerating `TRACEABILITY.md` and checking a documented procedure in a plain shell; and the WSL setup and traps for the plugin evals in `scripts/agent/README.md`.
 3. After the trim: check that a session working in each area still gets its rules (open a file there and see the rule loaded), and that `node scripts/docs/resume.mjs` and the skills still read correctly without the removed lines.
 
 **Requirements / Acceptance Criteria**
@@ -70,5 +72,5 @@ Full; the lead approves the trim before it is made.
 **Interfaces consumed**: none. **Events published/consumed**: none. **Data touched**: none.
 
 **Open Points (working)**
-- [ ] Step 2: the lead accepts, changes or rejects each row of the trim table.
+- [x] Step 2: the lead accepts, changes or rejects each row of the trim table. **Resolved 2026-12-01:** every row accepted.
 - [ ] Whether a path-scoped rule loads in this setup as documented: not yet seen in a session (step 3).
