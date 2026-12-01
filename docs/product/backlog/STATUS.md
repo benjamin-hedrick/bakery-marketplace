@@ -6,12 +6,12 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 
 ## Work items
 
-127 specs.
+128 specs.
 
 | Status | Count |
 |---|---|
 | Done | 58 |
-| In progress | 10 |
+| In progress | 11 |
 | In review | 38 |
 | Built | 2 |
 | Ready | 2 |
@@ -49,7 +49,7 @@ Superseded and obsolete items are not counted.
 | EPIC-QUALITY-EVIDENCE | 2 of 10 | CHAOS-001, CHAOS-002, CHAOS-003, CHAOS-004, CHAOS-005, CHAOS-006, MOB-003, QA-001, QA-002, QA-003 |
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
-| EPIC-REPO-OPS | 2 of 7 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, DOC-001, EVID-001, REPO-003 |
+| EPIC-REPO-OPS | 2 of 8 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, DOC-001, EVID-001, REPO-003 |
 | EPIC-SEARCH | 0 of 1 | SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
@@ -67,6 +67,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | EPIC-REPO-OPS | Done | both skills built and evaluated on two models, every check passed with the skill ([evidence](../../evidence/WI-AGENT-002/skill-evals-2026-11-30.md)); the memory notes they replace removed or trimmed 2026-11-30 after the lead's review; `session-close` since reworked under `WI-AGENT-003`, which re-evaluates it; first live use of each skill still to record (open point) |
 | [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | EPIC-REPO-OPS | In progress | step 1 built 2026-11-30 (the session file format in `docs/sessions/README.md`, `scripts/docs/resume.mjs`, the adjusted `session-close`, the `CLAUDE.md` line, the first session file); remaining: step 2 (a fresh resume on another model, the eval cases), step 3 (the cost view and the freeze), step 4 (decided then) |
 | [AGENT-004](WI-AGENT-004.md) | Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`); remaining: step 3 (seeing the rules load in a fresh session) |
+| [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (the packet method and templates in `docs/method/`, the first four analysis packets; their keys in the lead's private store); next: step 2, the first runs (the models and budget are the lead's to choose) |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
