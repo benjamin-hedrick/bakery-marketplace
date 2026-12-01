@@ -55,3 +55,5 @@ Full for the skills and their cases; which notes they replace and when is the le
 
 **Open Points (working)**
 - [ ] Whether the skills trigger reliably enough in live sessions, or the descriptions need tuning. Agreed 2026-11-30: the first live `session-close` (the close of the session that recorded this) and the first live `pre-push` (the next push) each get one line here; the point closes once both have fired.
+  - `session-close`, 2026-11-30: fired live; the assistant loaded it on the lead's "let's save and wrap up this session" (no skill was named), at the close of the session that recorded this.
+  - `pre-push`: not yet used live.
