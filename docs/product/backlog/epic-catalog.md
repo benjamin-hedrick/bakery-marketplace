@@ -225,6 +225,7 @@ Scope: repo-level · Primary hat(s): Manager/Lead, Platform Engineering · Statu
 - ⚪ AGENT-001 (Tooling) — A hook that denies Bash heredocs and `sed -i` in the assistant's sessions — added 2026-11-30; spec: `WI-AGENT-001.md`
 - ⚪ AGENT-002 (Tooling) — Project skills for the push and the session close (`pre-push`, `session-close`) — added 2026-11-30; spec: `WI-AGENT-002.md`
 - ⚪ AGENT-003 (Tooling) — One file per session for the handoff, decisions, lessons, mistakes and usage, with generated views — added 2026-11-30; spec: `WI-AGENT-003.md`
+- ⚪ AGENT-004 (Tooling) — Streamline the assistant's context: `CLAUDE.md`, path-scoped rules and memory — added 2026-12-01; spec: `WI-AGENT-004.md`
 - ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
 - ⚪ REPO-003 (Document/Artifact) — Review how deferred items, set-aside notes and ideas, and delegated-work findings are captured (parking lot, register, deferred specs, intake) — added 2026-10-30; spec: `WI-REPO-003.md`
 - ⚪ DOC-001 (Document/Artifact) — Method documents, templates, checklists and standards not yet written — added 2026-10-30 to track gaps found by the documentation review; spec: `WI-DOC-001.md`

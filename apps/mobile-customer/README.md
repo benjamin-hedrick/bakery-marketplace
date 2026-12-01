@@ -55,6 +55,18 @@ equals the `iss` the services expect. Cleartext http exists only in the debug ma
 The checkout screen has a "Payment method" picker filled from the customer's saved methods (seed data); choosing Alice's "Test card (refused)" is how a declined payment is
 reached. There is no test build, switch or hook. Log in as Alice Customer on the issuer's page.
 
+## Pitfalls (each one cost a run)
+
+- **Maestro matches text and `id` as a whole regular expression.** Use `.*` for a partial match, and escape or avoid parentheses. The Android accessible name of an order is its label, then "order", then the reference.
+- **Use `127.0.0.1`, not `localhost`, in Maestro scripts:** `localhost` resolves to IPv6 there.
+- **An unquoted `: ` inside a YAML value or a flow's `name:` breaks the parse and aborts the whole run** (the runner checks every flow's syntax first, so the run stops before the first flow).
+- **Two `runFlow when` branches stay exclusive** when an `output` flag set by `evalScript` decides between them.
+- **A Node script that runs Maestro must use `spawn`, not `spawnSync`:** `spawnSync` blocks the script's own event loop, so its HTTP server (the control server) stops answering.
+- **Do not add `react-native-safe-area-context`:** its native build path is too long for CMake on Windows.
+- **Finding a test id:** `adb shell uiautomator dump` lists the resource ids on screen.
+- **Watching a run:** delete `artifacts/mobile/flows-run.log` first, or a watch on the log matches the previous run's result line; read the log's result line instead of waiting on the shell.
+- **After a run:** `gradlew --stop` in `android/`. A Gradle daemon once kept a shell's output open for 75 minutes after the flows had finished.
+
 ## Checks
 
 ```
