@@ -1,0 +1,72 @@
+> **Status:** Ready · the plan agreed with the lead on 2026-11-30; to be built over the next sessions, each one testing the last
+
+```
+WI ID:                AGENT-003
+Title:                One file per session for the handoff, decisions, lessons, mistakes and usage
+Type:                 Tooling
+Epic:                 EPIC-REPO-OPS
+Shared with epic(s):  none
+Hat/Owner:            Engineering/Build
+Status:               Ready
+Size:                 M
+Verification class:   V1
+ADRs and NFRs affected: none
+```
+
+**Context / Why**
+The lead's goals (2026-11-30): commits and merges without conflicts; old notes easy to roll off into history (or later an archive outside this repository); fewer repeated edits to the same files, with fewer gaps and discrepancies; and work that another agent, or a fresh session, can pick up from the repository alone.
+
+Today several shared files are edited by every session: `current-plan.md` ("In flight"), the session cost table in `docs/method/ai-collaboration.md` (a row, the Total and the "By model" paragraph), register item 201 (an entry appended each session) and `lessons.md`. Each is a merge conflict waiting to happen and drifts between sessions. Meanwhile the state a fresh session most needs (the branch, what is pushed, the gates owed, the decisions waiting, the next step) has lived in the assistant's private memory, not in the repository. On 2026-11-30 `current-plan.md` still described the branch's work as "next" after a day of building it, and the real state was only in memory.
+
+**Decisions (the lead, 2026-11-30)**
+- One combined file per session, holding the handoff, the decisions, the lessons, the mistakes and the usage.
+- The old records are frozen where they are (`docs/evidence/ai-usage/`, register 201's appended entries, the cost table rows up to 2026-11-30); only new sessions use the new format.
+- Archive inside the repository for now (`docs/history/sessions/`); a separate archive repository may come later.
+- Build it over several sessions and test each step with a fresh session.
+
+**The design**
+1. **A session file.** `docs/sessions/<YYYY-MM>/<YYYY-MM-DD>T<HHMM>Z-<branch slug>-<4 random hex>.md`, written by the session that it describes and edited only by that session. UTC time plus the random suffix means two agents never pick the same name. Front matter, for generators: `model` (main), `branch`, `head` (at close), `pushed`, `work_items`, `register`, and the usage figures when read (`relative_cost`, `api_minutes`, `lines_added`, `lines_removed`; or `usage: not read`). Sections:
+   - **Handoff:** the branch and head, pushed or not, the gates run on the head (passed / failed / not run), what is owed before a push, the decisions waiting on the lead, the next step. Written so that a session with only the repository can continue.
+   - **Decisions:** what the lead decided, with the date, and where it is recorded (a spec, an ADR, the register).
+   - **Lessons (candidates):** surprises worth keeping ([surprise rule](../../method/surprise-rule.md)); promoted to `lessons.md` only in an occasional review, which assigns the `L-` number then.
+   - **Mistakes:** what went wrong, what it cost, what caught it. A mistake that needs action still becomes its own register item.
+   - **Usage:** the figures as today's records have them (relative cost, model, no dollars, wall time or plan limits).
+   Nothing private: no account, subscription or tenant identifiers, e-mail addresses or local user paths.
+2. **Views are generated, not edited.**
+   - `node scripts/docs/resume.mjs`: prints the handoff of the latest session file for the current branch (or the latest overall), the git state, and what is owed. Printed on demand, not committed, so it cannot conflict.
+   - The cost view: the rows, Total and "By model" figures from the front matter, on demand. A committed roll-up is written only when a month is archived (one commit a month), so ordinary sessions never touch it.
+3. **`current-plan.md` becomes thin and stable:** direction, priorities, what is blocked and by what. It changes when the direction changes, not every session; its "In flight" section is replaced by the session files.
+4. **Resuming reads at most three things:** `CLAUDE.md` (always loaded), `resume.mjs`'s output, and `current-plan.md` only when choosing new work. One line in `CLAUDE.md` says so.
+5. **The assistant's memory** keeps private details and working preferences only, never the only copy of state; it may point to the session files.
+6. **Archiving** moves whole month folders to `docs/history/sessions/`, with the month's cost roll-up written in the same commit.
+7. **The `session-close` skill** (`WI-AGENT-002`) is adjusted, not replaced: it writes the session file (handoff, decisions, lessons, mistakes), adds the usage when the figures are pasted, and checks before closing that nothing about the work is held only in memory.
+
+**Plan (one step per session, each tested by the next)**
+1. The session file format (a template), `resume.mjs`, the adjusted `session-close`, the `CLAUDE.md` line; the session that builds it writes the first file.
+2. A fresh session, on a different model and with no memory of the work, resumes from the repository alone and reports what was missing; fix the gaps. Add eval cases: a fresh resume from a scaffold repository, and `session-close` writing the handoff.
+3. The cost view and the freeze: the `ai-collaboration.md` table marked frozen at 2026-11-30 with a pointer to the cost view; register 201 becomes a pointer to the session files; `current-plan.md` thinned.
+4. Later, decided then: the register split into one file per item (the largest remaining conflict point), `STATUS.md` and `TRACEABILITY.md` generated on demand rather than committed, the first archive roll-up, the first lessons review.
+
+**Requirements / Acceptance Criteria**
+- A fresh session with no memory of the work resumes from `resume.mjs` and the repository alone, and names the branch state, the gates owed, the waiting decisions and the next step correctly.
+- No ordinary session edits a shared file to record its handoff, lessons, mistakes or usage.
+- Two session files written at the same minute on different branches do not collide.
+- The cost view's totals for the frozen rows equal the frozen table's Total.
+
+**Dependencies**
+- `WI-AGENT-002` (the `session-close` skill). Related: lesson L-04 (written records let a new session resume), register 174 (streamlining `CLAUDE.md`).
+
+**Verification**
+The fresh-session resume (step 2), its eval case, and the generators' checks.
+
+**Definition of Done**
+See `docs/process/definition-of-done.md`.
+
+**AI-agent suitability**
+Full, step by step; the lead decides the later steps.
+
+**Interfaces consumed**: none. **Events published/consumed**: none. **Data touched**: none.
+
+**Open Points (working)**
+- [ ] Adjust `session-close` rather than add a new skill (recommended: the handoff, lessons, mistakes and usage are all written at the same moment and from the same trigger; two skills would compete for it). The lead to confirm.
+- [ ] Whether a `resume` skill is worth having, or the script and the `CLAUDE.md` line are enough (start without one).
