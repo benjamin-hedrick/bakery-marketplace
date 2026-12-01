@@ -5,7 +5,10 @@ head: 3654de7
 pushed: false
 work_items: [WI-AGENT-002, WI-OBS-001]
 register: [243]
-usage: not read
+relative_cost: 2.68
+api_minutes: 9
+lines_added: 289
+lines_removed: 114
 ---
 
 # Session 2026-12-01T0228Z: WI-AGENT-002 closed, the assistant's memory refactored, register 243
@@ -39,4 +42,18 @@ usage: not read
 
 ## Usage
 
-Not read: the lead has not pasted the usage screen yet.
+Figures copied by the lead from the Claude Code usage screen; approximate. Relative cost is the screen's cost divided by 2.00, to two decimals: a size, not a price. Wall time and plan limits are not recorded. The session ended at the plan's usage limit before the figures were pasted; they were pasted at the start of the next session and added here by it.
+
+| | This session (`feature/agent-method`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 2.68 |
+| API time | 8 min 59 s |
+| Lines added / removed (the screen's count; includes documents) | 289 / 114 |
+| Main model (Opus 5.5): tokens | 758 input, 59.9k output, 11.9M cache read, 221.1k cache write |
+| Main model relative cost | 2.68 |
+| Small model (Haiku 5.5) relative cost | under 0.01 |
+| Requests to the main model; share of input served from the prompt cache | 72; 98% |
+| Prompt cache misses | none |
+| Subagents | none shown for this session |
+
+The screen's "what's contributing" panel covers the last 24 hours across sessions, not this one, so it is not recorded here.
