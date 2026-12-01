@@ -5,7 +5,10 @@ head: 1633256
 pushed: false
 work_items: [WI-AGENT-004, WI-AGENT-005, WI-AGENT-003]
 register: []
-usage: not read
+relative_cost: 5.45
+api_minutes: 25
+lines_added: 1449
+lines_removed: 123
 ---
 
 # Session 2026-12-01T1318Z: CLAUDE.md trimmed into path-scoped rules, memory moved into the repository, analysis packets and their plan
@@ -48,4 +51,18 @@ usage: not read
 
 ## Usage
 
-Not read: the lead has not pasted the usage screen yet.
+Figures copied by the lead from the Claude Code usage screen; approximate. Relative cost is the screen's cost divided by 2.00, to two decimals: a size, not a price. Wall time and plan limits are not recorded.
+
+| | This session (`feature/agent-method`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 5.45 |
+| API time | 24 min 42 s |
+| Lines added / removed (the screen's count; includes documents) | 1,449 / 123 |
+| Main model (Opus 5.5): tokens | 2.8k input, 154.0k output, 26.5M cache read, 311.5k cache write |
+| Main model relative cost | 5.45 |
+| Small model (Haiku 5.5) relative cost | under 0.01 |
+| Requests to the main model; share of input served from the prompt cache | 137; 99% |
+| Prompt cache misses | none |
+| Subagents | none in this session |
+
+The screen's "what's contributing" panel covers the last 24 hours across sessions, not this one, so it is not recorded here. The figures were read before this file's usage commit, so that commit is not in them.
