@@ -108,3 +108,10 @@ Assert.True(runtime.Journal.Count("events", "outage") >= 1);
 ```
 
 Host tests set `Chaos:Enabled` and `Chaos:Scenario` as configuration (see `ChaosHostTests` in the ordering tests).
+
+The rules for a chaos spec (`docs/testing.md`):
+
+- **Additive.** Every other test runs with no scenario; a scenario is never set for a suite written for the happy path, where its faults would only show up as failures. A chaos spec is its own file, runs only under the scenario it was written for (the browser specs are in `apps/web-customer/tests/chaos/`), and adding one never breaks an earlier test.
+- **Invariants about its own data.** Assert what must hold for the orders and items the spec created (no order lost or duplicated, stock exact, the queue converges), never an exact seed count or an exact number of faults.
+- **Recovery metrics only.** Record retries needed, time to converge, orders lost and duplicates; not ordinary latency, which a fault scenario distorts.
+- **A known gap stays visible:** an expected failure or a known-gap line, never a weaker assertion.

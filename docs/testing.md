@@ -19,7 +19,7 @@ The layers, from the cheapest to the widest claim ([test strategy](process/test-
 | Mobile | Maestro flows on an Android emulator against the real stack | `apps/mobile-customer/.maestro` |
 | Chaos scenarios | Seeded faults injected at the existing interfaces (the event transport, the repository, the cache, the broadcast, the payment processor, the catalog gateway, the notification sender, the BFF's door and its clients, the web app's door, the web servers' session store), one scenario per run on the whole local stack, with invariants checked afterwards: no order lost or duplicated, stock exact, the vendor's queue converges, no notification sent twice ([ADR-0024](architecture/adr/0024-chaos-scenarios.md), [`chaos/README.md`](../chaos/README.md)) | `chaos/scenarios`, `apps/web-customer/tests/chaos`, `scripts/ci/chaos-smoke.mjs` |
 
-The chaos specs are additive: every other test runs with no scenario, and a chaos spec runs only under the scenario it was written for.
+The chaos specs are additive: every other test runs with no scenario, and a chaos spec runs only under the scenario it was written for. How to write one (invariants about its own data, recovery metrics only): [`chaos/README.md`, "Writing a test"](../chaos/README.md#writing-a-test).
 
 Working rules, each with the reason it exists ([test strategy, principles](process/test-strategy.md), [lessons](method/lessons.md)):
 
