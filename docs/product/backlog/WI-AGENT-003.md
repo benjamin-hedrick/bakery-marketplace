@@ -68,5 +68,5 @@ Full, step by step; the lead decides the later steps.
 **Interfaces consumed**: none. **Events published/consumed**: none. **Data touched**: none.
 
 **Open Points (working)**
-- [ ] Adjust `session-close` rather than add a new skill (recommended: the handoff, lessons, mistakes and usage are all written at the same moment and from the same trigger; two skills would compete for it). The lead to confirm.
+- [x] Adjust `session-close` rather than add a new skill: **Resolved 2026-11-30** (the lead): adjust it. The handoff, lessons, mistakes and usage are written at the same moment and from the same trigger; two skills would compete for it.
 - [ ] Whether a `resume` skill is worth having, or the script and the `CLAUDE.md` line are enough (start without one).
