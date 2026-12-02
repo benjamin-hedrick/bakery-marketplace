@@ -39,7 +39,7 @@ The largest product gap is that a vendor exists only because the seed script mad
 
 | Milestone | A person can | Work (existing specs or epics) |
 |---|---|---|
-| **M6 Reviewed baseline** | Trust R2: the In review items decided, the design and code reviewed area by area, the findings tracked | Register 244, the 38 In review items, the open register items moved to issues (`WI-AGENT-006`) |
+| **M6 Reviewed baseline** | Trust R2: the In review items decided, the design and code reviewed area by area, the findings tracked | Register 244, the 38 In review items, the open register items moved to issues (`WI-AGENT-006`); the review of the analysis runs' outputs (`WI-AGENT-005` step 5), whose findings feed the BFF review and decide register 243 |
 | **M7 Vendor self-service** | Apply as a vendor, be verified, manage listings and stock in the browser | `VEN-001` (the vendor profile and application), `VEN-002` (the verification workflow: `Pending` to `Verified` or `Suspended`, an admin API with the Admin role, and the `VendorVerified` and `VendorSuspended` events), both Ready and both needing `admin-service` built from its scaffold; `CAT-007`, `CAT-008` (built) |
 
 **Deferred to Later (the lead, 2026-12-02): the admin's screens** (`ADM-001` a vendor verification queue, `ADM-002` listing moderation; catalog lines, no spec). M7 does not need them: an admin verifies a vendor through `VEN-002`'s API.
@@ -113,3 +113,4 @@ Read in full for this draft: [vision](vision.md), [scope](scope.md), [roadmap](r
 ## Revision log
 
 - 2026-12-02: first draft from the sources above (`WI-AGENT-006` D4, D5); the same day, the lead's answers: R2 complete, release tags, M6 and M7 agreed, the admin's screens deferred.
+- 2026-12-02: M6 gains the review of the analysis runs' outputs (the first reconcile, R20261202-8, approved by the lead).

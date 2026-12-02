@@ -3,7 +3,7 @@ kind: reconcile
 branch: all
 head: 125b470e
 covers: [docs/sessions/2026-12/2026-12-01T0113Z-feature-agent-method-b267.md, docs/sessions/2026-12/2026-12-01T0228Z-feature-agent-method-fcef.md, docs/sessions/2026-12/2026-12-01T1318Z-feature-agent-method-e85e.md, docs/sessions/2026-12/2026-12-02T0340Z-feature-agent-method-96ae.md]
-status: proposed
+status: applied
 ---
 
 # Reconcile 2026-12-02: the four `feature/agent-method` sessions (2026-11-30 to 2026-12-01)
@@ -87,4 +87,18 @@ From the four files, for the lessons review (where lessons go is `WI-AGENT-008`,
 
 ## Applied
 
-Not yet (step 2). The tracker is not set up; until it is, the lead decides where each accepted change goes.
+2026-12-02: the lead approved all nine ("put them where you recommend"). Applied by hand, as the tracker is not set up:
+
+| Id | Where |
+|---|---|
+| R20261202-1 | `WI-AGENT-004` set Done: banner, header and the step 3 open point resolved with this session's evidence |
+| R20261202-2 | ADR-0016: a dated correction note at the bottom; the note of 2026-11-22 left as written |
+| R20261202-3 | Register 247, Accepted: the six commits named, history not rewritten |
+| R20261202-4 | `WI-AGENT-003`: a new open point with the id mapping and a recommended fix, decided with step 2 |
+| R20261202-5 | `WI-AGENT-010` (Ready), split from `WI-AGENT-001`'s open point (now pointing to it); a line in the epic catalog |
+| R20261202-6 | `WI-AGENT-003`: already its step 2 open point; a line confirming it, no new item |
+| R20261202-7 | Register 201: a dated update (mistakes now in session files and reconcile records; the item stays Open as the umbrella until the register reorganization decides) |
+| R20261202-8 | `plan.md`: M6 includes the output review; a revision-log line |
+| R20261202-9 | `WI-AGENT-008`: an open point pointing to this record's candidate lessons |
+
+The four session files roll off to `docs/history/sessions/2026-12/` after this (step 3).

@@ -42,4 +42,5 @@ Full for the inventory; the fate of each artifact is the lead's.
 
 **Open Points (working)**
 - [ ] The lead's notes on the future of the peer repositories.
+- [ ] **Candidate lessons waiting for the lessons review** (the reconcile of 2026-12-02, R20261202-9): the twelve in `docs/coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md` ("Candidate lessons"), from the four `feature/agent-method` session files. Reviewed once D7 decides where lessons live; later reconcile records add theirs the same way.
 - [x] Where the inventory itself lives. **Resolved 2026-12-02:** an evidence record, `docs/evidence/WI-AGENT-008/inventory-2026-12-02.md`; it moves with the rest when the destination exists.
