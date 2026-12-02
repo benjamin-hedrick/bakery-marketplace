@@ -227,7 +227,7 @@ Scope: repo-level · Primary hat(s): Manager/Lead, Platform Engineering · Statu
 - ⚪ AGENT-003 (Tooling) — One file per session for the handoff, decisions, lessons, mistakes and usage, with generated views — added 2026-11-30; spec: `WI-AGENT-003.md`
 - ⚪ AGENT-004 (Tooling) — Streamline the assistant's context: `CLAUDE.md`, path-scoped rules and memory — added 2026-12-01; spec: `WI-AGENT-004.md`
 - ⚪ AGENT-005 (Tooling) — Bounded analysis packets, run on several models and scored against answer keys — added 2026-12-01; spec: `WI-AGENT-005.md`
-- ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
+- ⚪ AGENT-006 (Process) — One explicit set of planning and tracking artifacts (plan, tracker, specs, sessions, reconcile) and the working cycle that keeps them current — added 2026-12-02; spec: `WI-AGENT-006.md`- ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
 - ⚪ REPO-003 (Document/Artifact) — Review how deferred items, set-aside notes and ideas, and delegated-work findings are captured (parking lot, register, deferred specs, intake) — added 2026-10-30; spec: `WI-REPO-003.md`
 - ⚪ DOC-001 (Document/Artifact) — Method documents, templates, checklists and standards not yet written — added 2026-10-30 to track gaps found by the documentation review; spec: `WI-DOC-001.md`
 - ⚪ EVID-001 (Document/Artifact) — Extract proof from specs into evidence records — added 2026-10-30 to track gaps found by the documentation review; spec: `WI-EVID-001.md`

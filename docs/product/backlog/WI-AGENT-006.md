@@ -1,0 +1,103 @@
+> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: a design for the lead's decisions D1 to D7 below; nothing moves until they are made
+
+```
+WI ID:                AGENT-006
+Title:                One explicit set of planning and tracking artifacts, and the working cycle that keeps them current
+Type:                 Process
+Epic:                 EPIC-REPO-OPS
+Shared with epic(s):  none
+Hat/Owner:            Manager/Lead
+Status:               Proposed
+Size:                 L
+Verification class:   V0
+ADRs and NFRs affected: none
+```
+
+**Context / Why**
+The lead, 2026-12-02: the plan, the backlog and the day-to-day tracking are spread over several mixed documents that change often. Day-to-day tracking should work like issues or Jira items, apart from the documents that describe the product. Process and history artifacts should stay in this repository while they are made, reviewed and reconciled, then roll off. Coordination in AI sessions differs from a team's agile practice, so the design combines the two rather than copying either.
+
+**What exists, 2026-12-02** (sizes from the files, commits from `git log --since=2026-11-01`)
+
+| Artifact | Holds | Size | Commits since 2026-11-01 |
+|---|---|---|---|
+| `docs/governance/open-items-register.md` | 243 items: 76 Open, 14 Tracking, 15 Deferred, 8 Accepted, 130 Resolved; more than 40 different `Type:` labels | 428 KB; Resolved items 248 KB; 13 items over 4 KB hold 86 KB (item 201 alone 23 KB) | 260 |
+| `STATUS.md` (generated) | every spec's and ADR's banner, register counts | 43 KB | 228 |
+| `TRACEABILITY.md` (generated) | each item's status and the evidence files that name it | 20 KB | 144 |
+| `epic-catalog.md` | the epics and their items | 45 KB | 55 |
+| `current-plan.md` | built, in flight, next | 9 KB | 51 |
+| Specs `WI-*.md` | 141 specs; the banner on line 1 is the status | | |
+| Also | `PARKING-LOT.md`, the gap catalog (3 files, 43 KB), session files (`docs/sessions/`) | | |
+
+The product and project plan exists in pieces: `vision.md` (problem, principles, out of scope for v1), `scope.md` (the feature list with an MVP and MVP-lite legend and a state per feature, refreshed 2026-11-08), `roadmap.md` (now, next, later, refreshed 2026-11-08), `demo-milestones.md` (M1 to M3 done, M4 built, M5 named and not scoped), `okrs.md`, `personas.md`, `docs/management/project-plan.md` (phases 0 to 7), the slice-1 snapshots (2026-10-29, not maintained) and the portfolio-slice plans (10 files, checked 2026-10-30). **Missing:** releases (MVP is a label on features, not a release with a content list and a date or milestone), and one high-level plan: roadmap, milestones and phases are three separately kept views of the same work.
+
+**Proposed: the set of artifacts.** Each has one job and one rate of change.
+
+| Layer | Artifact | Job | Changes |
+|---|---|---|---|
+| Plan | `docs/product/plan.md` (new) | Releases (MVP, then later versions), the features in each, the milestones, the epics behind them | At grooming, by the lead, with a dated revision line |
+| Plan | `vision.md`, `personas.md`, `okrs.md` | Why and for whom | Rarely |
+| Decisions | ADRs | Unchanged | Dated notes |
+| Design | Specs `WI-*.md` | The design contract for work that needs one: written before Ready, rewritten to as-built | When designed and when built; the banner keeps the design state only (D3) |
+| Tracking | The tracker (D1) | Every unit of day-to-day work: tasks, defects, gaps, open decisions, the open register items; a kind label and a milestone on each | Daily, outside the files |
+| Sessions | Session files | One session's handoff, decisions, lessons, mistakes, usage (exists) | Each session; rolled off once reconciled (D6, D7) |
+| Reconcile | Reconcile record (new) | The coordinator's summary across sessions (below) | Each reconcile; rolled off with the sessions |
+| Method | `docs/method/` | This repository's implementation of the process; stays (the lead, 2026-12-02) | When a practice changes |
+
+Retired once `plan.md` is accepted (to history, D7): `roadmap.md`, `demo-milestones.md`, `docs/management/project-plan.md`, `current-plan.md`, the slice-1 and portfolio-slice plans, the gap catalog and the parking lot (their open rows become tracker items), the register as a working file (D2), and `STATUS.md` and `TRACEABILITY.md` as committed files (D3).
+
+**Proposed: the working cycle**
+
+```mermaid
+flowchart LR
+  P[Plan: releases, milestones] --> B[Backlog: tracker items per milestone]
+  B --> S[Session: execute, or delegate a bounded packet]
+  S --> R[Reconcile: the coordinator's summary]
+  R --> G[Grooming, with the lead]
+  G --> B
+  G --> P
+  F[Feedback: lessons and mistakes, analysis and eval runs, code reviews, plan or market changes] --> G
+```
+
+1. **Plan:** the lead sets releases and milestones.
+2. **Backlog:** tracker items under a milestone; an item that needs a design gets a spec before it is Ready.
+3. **Session:** works one item or one branch theme, or delegates a bounded packet; ends with its session file.
+4. **Reconcile, the coordinator step** (a new skill, the role of a stand-up): reads the session files since the last reconcile, the commits and the tracker, and writes a short record: done, in progress, blocked, decisions waiting, surprises, and the tracker updates it proposes (new items, status changes, closures). The lead approves; the assistant applies them; the reconciled session files are marked and later roll off.
+5. **Grooming, together:** at a milestone or when the reconciles have gathered enough: re-rank, split and close items; revise the plan when the feedback says so.
+
+What differs from a team's agile practice: the stand-up is a written reconcile prepared by the assistant and approved by the lead, not a meeting; the unit is a session, not a day; one branch is in progress at a time; a Ready item carries the context a fresh session needs, because sessions have no memory of each other; delegation is a packet with a bounded footprint (`WI-AGENT-005`).
+
+**Decisions for the lead**
+- **D1, the tracker.** (a) GitHub Issues with a Projects board, recommended: what the register's header always meant it for, visible with the public repository, linked to commits and pull requests, read and written with `gh`; it needs `gh auth login` on this machine, and every item is public. (b) Azure Boards: beside the pipelines and can be private, but not visible to a reader of the repository. (c) One file per item in the repository with a generated index: no outside tool, but the churn stays in the repository.
+- **D2, the register.** Freeze it. Open, Tracking, Deferred and Accepted items (113) are rewritten to their current state, without the dated narrative, as tracker items that cite their register number; Accepted risks could go to `docs/management/risk-register.md` instead. Resolved items (130) roll off with the history. The file keeps a pointer. This changes the rule that register items are never deleted (`.claude/rules/docs.md`, `register-item-template.md`).
+- **D3, status.** Spec banners keep the design state only (Proposed, Ready, Built, Superseded, Obsolete); the state of the work is in the tracker. `STATUS.md` and `TRACEABILITY.md` stop being committed: generated on demand, and the checks that use them change.
+- **D4, the plan.** `plan.md` replaces the documents listed above; it is drafted and reviewed before anything retires.
+- **D5, the releases.** What MVP (v1) contains and what follows is a product decision; the draft proposes one from `scope.md`'s legend and the state of each feature.
+- **D6, the cadence.** A reconcile at each pull request, at each session close, or every few sessions; grooming at each milestone or on request.
+- **D7, where rolled-off files go:** decided with `WI-AGENT-008`.
+
+**Steps, after the decisions**
+1. The decisions recorded here.
+2. `plan.md` drafted from the existing pieces, for review.
+3. A trial: ten open register items moved to the tracker, and one reconcile run over real session files.
+4. The rest moved and the register frozen; `CLAUDE.md`, `.claude/rules/docs.md`, `register-item-template.md`, `document-lifecycles.md` and `docs/sessions/README.md` updated.
+5. The reconcile skill, with evals like the `pre-push` skill's; the session archive (`WI-AGENT-003` step 4) folds into it.
+6. The replaced documents retired.
+
+**Out of scope**
+- Moving files to another repository: `WI-AGENT-008`.
+- The eval of `CLAUDE.md`: `WI-AGENT-007`.
+- The design and code review: register 244.
+
+**Dependencies**
+- Blocks: `WI-AGENT-003` steps 3 and 4 (the plan's "In flight" section and the archive fold into this item).
+- Blocked by: the lead's decisions D1 to D7.
+- Overlaps, to be folded in or closed when D1 and D2 are made: `REPO-002` in the epic catalog and register 12 (a GitHub Projects board, planned in September 2026, never created; D1 option (a)); `WI-REPO-003` (Deferred: review how deferred items, notes, ideas and delegated findings are captured; this item is that review).
+
+**Definition of Done**
+See `docs/process/definition-of-done.md`. Done when the tracker holds the open items, the plan is accepted, one reconcile and one grooming have run on it, and the rules name the new artifacts.
+
+**AI-agent suitability**
+Partial: drafting, moving and the skill are agent work; D1 to D7, the plan's content and every grooming decision are the lead's.
+
+**Open Points (working)**
+- [ ] D1 to D7 (the lead).
