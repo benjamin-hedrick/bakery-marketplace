@@ -11,11 +11,11 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 | Status | Count |
 |---|---|
 | Done | 58 |
-| In progress | 12 |
+| In progress | 13 |
 | In review | 38 |
 | Built | 2 |
 | Ready | 2 |
-| Proposed | 6 |
+| Proposed | 5 |
 | Deferred | 11 |
 | Superseded | 2 |
 
@@ -70,7 +70,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); step 2 under way: all four packets run on Sonnet and Opus 2026-12-01, AP-002 twice, the template and packets revised from them; next: the lead's review of the outputs |
 | [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); next: the draft plan and the D3, D6 and D7 options, nothing moved yet |
 | [AGENT-007](WI-AGENT-007.md) | The evals in one folder ready to become their own repository; packet v3; a baseline eval of CLAUDE.md | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: separate the eval work into one folder that can become its own repository, make packet v3 without the batch read, and eval `CLAUDE.md` before it changes again; the folder's layout and the `CLAUDE.md` eval cases are the lead's to agree |
-| [AGENT-008](WI-AGENT-008.md) | Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: first identify everything that is history, lessons or process artifacts and where it could go; the plan to move, analyze and consolidate comes after the inventory |
+| [AGENT-008](WI-AGENT-008.md) | Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); next: the peer repositories' overlap (requirement 3), the destination options (D7) with the lead's notes, then the plan |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
@@ -230,7 +230,7 @@ Accepted: 23 · Superseded: 1
 
 ## Open-items register
 
-244 numbered items in `docs/governance/open-items-register.md` (highest number 244).
+245 numbered items in `docs/governance/open-items-register.md` (highest number 245).
 
 | Type | Count |
 |---|---|
@@ -241,7 +241,7 @@ Accepted: 23 · Superseded: 1
 | Verification gap | 24 |
 | Limitation | 23 |
 | Process | 23 |
-| Documentation drift | 10 |
+| Documentation drift | 11 |
 | Other | 10 |
 | Tracking | 8 |
 | Risk | 5 |
@@ -252,4 +252,4 @@ Accepted: 23 · Superseded: 1
 | Resolved | 130 |
 | Accepted | 8 |
 | Tracking | 14 |
-| Open | 77 |
+| Open | 78 |

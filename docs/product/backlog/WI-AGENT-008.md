@@ -1,4 +1,4 @@
-> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: first identify everything that is history, lessons or process artifacts and where it could go; the plan to move, analyze and consolidate comes after the inventory
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); next: the peer repositories' overlap (requirement 3), the destination options (D7) with the lead's notes, then the plan
 
 ```
 WI ID:                AGENT-008
@@ -7,7 +7,7 @@ Type:                 Process
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Manager/Lead
-Status:               Proposed
+Status:               In progress
 Size:                 M
 Verification class:   V0
 ADRs and NFRs affected: none
@@ -42,4 +42,4 @@ Full for the inventory; the fate of each artifact is the lead's.
 
 **Open Points (working)**
 - [ ] The lead's notes on the future of the peer repositories.
-- [ ] Where the inventory itself lives (this spec, or the new repository).
+- [x] Where the inventory itself lives. **Resolved 2026-12-02:** an evidence record, `docs/evidence/WI-AGENT-008/inventory-2026-12-02.md`; it moves with the rest when the destination exists.
