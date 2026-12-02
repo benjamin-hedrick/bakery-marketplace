@@ -1,0 +1,45 @@
+> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: first identify everything that is history, lessons or process artifacts and where it could go; the plan to move, analyze and consolidate comes after the inventory
+
+```
+WI ID:                AGENT-008
+Title:                Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap
+Type:                 Process
+Epic:                 EPIC-REPO-OPS
+Shared with epic(s):  none
+Hat/Owner:            Manager/Lead
+Status:               Proposed
+Size:                 M
+Verification class:   V0
+ADRs and NFRs affected: none
+```
+
+**Context / Why**
+The lead, 2026-12-02: history and lessons learned belong outside the bakery marketplace repository, in a separate repository or in a folder of another one for project process and AI collaboration. The lead's notes on the future of those repositories are still to be found. The first pass identifies everything; a plan follows, most likely a mix of moving files, analyzing the lessons, and consolidating.
+
+**What stays** (the lead, 2026-12-02): `docs/method/` is this project's implementation of the process. Its master templates and lessons may be maintained elsewhere later, but here they stay as the visible, living artifacts of this repository.
+
+**Candidates to leave** (to be confirmed by the inventory): `docs/history/` (565 KB), `docs/evidence/ai-usage/`, reconciled session files (`docs/sessions/`), the register's resolved items (`WI-AGENT-006` D2), the retired plan documents (`WI-AGENT-006`), the reconciliation records (`docs/product/backlog/reconciliation/`), and the evals once they are separated (`WI-AGENT-007`).
+
+**Requirements**
+1. A table of every candidate file or folder: what it is, its size, what links to it (in this repository), its last change, and a proposed fate (move, keep, summarize then move, or delete with git as the record).
+2. The lessons: `docs/method/lessons.md` and the candidate lessons in the session files, listed with which are still in force here.
+3. The peer repositories, **read only, never edited** (the standing rule): what each holds that overlaps the candidates, so the plan can consolidate.
+4. The links that would break, and what replaces them.
+
+**Out of scope**
+- Moving anything, and creating a repository (the plan after this item).
+- Editing the peer repositories.
+
+**Dependencies**
+- Blocked by: nothing for the inventory; the lead's notes for the plan.
+- Can be worked in parallel with: `WI-AGENT-006`, `WI-AGENT-007`.
+
+**Definition of Done**
+See `docs/process/definition-of-done.md`. Done when the inventory is recorded and the lead has a plan to decide on.
+
+**AI-agent suitability**
+Full for the inventory; the fate of each artifact is the lead's.
+
+**Open Points (working)**
+- [ ] The lead's notes on the future of the peer repositories.
+- [ ] Where the inventory itself lives (this spec, or the new repository).
