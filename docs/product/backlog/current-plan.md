@@ -23,7 +23,7 @@ Everything below runs on a developer machine (Docker Compose for Redis Streams, 
 
 ## In flight
 
-**CI/CD limit (2026-11-30):** the lead has hit a limit on CI/CD, so there are no deployments or pull-request checks for now, with no end date recorded. The work below is local; local checks are not a substitute for a run on the Linux agent.
+**CI/CD limit (2026-11-30):** the lead has hit a limit on CI/CD, so there are no deployments or pull-request checks for now, with no end date recorded. The work below is local; local checks are not a substitute for a run on the Linux agent. **Update 2026-12-01 (the lead):** the limit was the month's pipeline minutes, which renewed with the new month, so pull-request checks run again; deployments were not discussed.
 
 - **`feature/agent-method`** (local, not pushed; 2026-11-30): the guard hook enabled (`WI-AGENT-001`, Done), the `pre-push` and `session-close` skills evaluated (`WI-AGENT-002`, In review: the lead reviews which memory notes they replace), and one file per session (`WI-AGENT-003`, In progress: step 1 built, so `node scripts/docs/resume.mjs` prints the latest handoff; this section goes in step 3). Before a push: `node scripts/ci/node-gates.mjs --tests` on the final tree and the secret scan.
 - Merged since the 2026-11-23 refresh: two fixes after the first Azure Pipelines runs of the `audit` and `images` jobs (the .NET SBOM tool name on Linux, and `--clean` in the image scan; register 240, which records no Azure run with them yet) and register 239 resolved.
