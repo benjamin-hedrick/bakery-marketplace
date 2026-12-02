@@ -1,4 +1,4 @@
-> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); next: the draft plan and the D3, D6 and D7 options, nothing moved yet
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); next: the D6 design and the D7 options, nothing moved yet
 
 ```
 WI ID:                AGENT-006
