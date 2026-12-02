@@ -20,6 +20,7 @@ How work is specified, tracked and recorded in this repository. Each file says w
 | `rule-authoring.md` | How rules are written (hard invariant or guided default, and how each is verified), and the main rules classified |
 | `lessons.md` | What was learned from doing the work, with the evidence and what changed |
 | `surprise-rule.md` | The reactive response, in any phase, when something was missed |
+| `working-cycle.md` | The steps that keep the plan, the tracker and the repository current (reconcile, apply, roll-off, grooming, plan revision, release), each separate, and the cadences that combine them (draft, `WI-AGENT-006` D6) |
 | `document-lifecycles.md` | Every kind of document, how its status is kept and how it ends (draft; grows as the clean-up proceeds) |
 
 The lessons and the decision checklists are written (`lessons.md`, `decision-checklists.md`); new ones are added as they are learned.
