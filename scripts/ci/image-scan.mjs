@@ -150,11 +150,16 @@ const docker = (args, options = {}) =>
     ...options,
   });
 
-/** Removes a scanned image and the layers it leaves dangling, so a small CI agent does not fill up (the first Azure run warned at 95% disk used). Failures are ignored. */
+/**
+ * Removes a scanned image, the layers it leaves dangling and the build cache, so a small CI agent does not fill up. The first Azure run warned at
+ * 95.9% disk used; the 2026-12-02 run, which removed images but not the build cache, warned at 96.43% while the Cosmos emulator (the largest
+ * image, on disk twice while its tar is scanned) was being scanned (register 240). Failures are ignored.
+ */
 function removeImage(reference) {
   for (const args of [
     ['rmi', '--force', reference],
     ['image', 'prune', '--force'],
+    ['builder', 'prune', '--all', '--force'],
   ]) {
     try {
       docker(args);
@@ -193,6 +198,7 @@ function scanOne(reference, scratch, rawDir) {
   const raw = readFileSync(path.join(scratch, `${name}.json`), 'utf8');
   writeFileSync(path.join(rawDir, `${name}.json`), raw);
   rmSync(tar, { force: true });
+  rmSync(path.join(scratch, `${name}.json`), { force: true });
   return JSON.parse(raw);
 }
 

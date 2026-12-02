@@ -34,7 +34,7 @@ services:
   # floating `vnext-preview` tag, because emulator and Cosmos SDK versions must match (this build needs SDK 3.63.x+).
   # Data is not persisted across `down`, which is fine because seeding (WI-DEV-004) is idempotent.
   cosmos:
-    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-EN20261019
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-EN20261123
     ports:
       - "127.0.0.1:${COSMOS_PORT:-8081}:8081"
       - "127.0.0.1:${COSMOS_EXPLORER_PORT:-1234}:1234"
@@ -99,7 +99,7 @@ services:
   # only when OTEL_EXPORTER_OTLP_ENDPOINT is set (docs/operations/local-dev.md). Anonymous access, so it is bound to
   # 127.0.0.1 like everything else here. Traces are kept in memory and lost on restart. UAT/Prod use Jaeger (not built).
   aspire-dashboard:
-    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.2
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5
     profiles: ["tracing"]
     environment:
       ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"

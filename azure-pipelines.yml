@@ -111,6 +111,10 @@ jobs:
       - script: node scripts/ci/image-scan.mjs --clean --out $(Build.ArtifactStagingDirectory)/image-scan
         displayName: Build the deployed images and scan them all (exit 1 = a high or critical finding with a fix, 2 = an image could not be scanned)
         continueOnError: true
+      # The agent's disk after the scan, so a disk warning comes with numbers (register 240: 96.43% used on 2026-12-02).
+      - script: df -h / && docker system df
+        displayName: Disk use after the scan
+        condition: succeededOrFailed()
       - script: rm -rf $(Build.ArtifactStagingDirectory)/image-scan/raw
         displayName: Leave out the raw Trivy output (large)
         condition: succeededOrFailed()

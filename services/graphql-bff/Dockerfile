@@ -6,6 +6,9 @@
 # to start with it set outside local and dev (DEPLOYMENT_ENVIRONMENT).
 FROM node:24-slim
 ENV NODE_ENV=production
+# The base tag's Debian packages can trail the security archive (the 2026-12-02 scan found libpam, libzstd1 and zlib1g with published fixes the
+# tag did not carry yet, register 240), so the image takes the published updates when it is built.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
 COPY packages/chaos packages/chaos
 COPY chaos/scenarios chaos/scenarios

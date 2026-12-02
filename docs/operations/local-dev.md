@@ -113,7 +113,7 @@ All ports bind to `127.0.0.1` only. The mock issuer signs tokens for anyone who 
 | Service | Port (override variable) | ADR | Notes |
 |---|---|---|---|
 | `redis-events` | 6379 (`REDIS_EVENTS_PORT`) | 0003 | Redis Streams event backbone. Default |
-| `cosmos` | 8081 (`COSMOS_PORT`), explorer 1234 (`COSMOS_EXPLORER_PORT`) | 0004 | Cosmos vNext emulator, image pinned to `vnext-EN20261019`, plain HTTP, partial API coverage (open item #2). Default |
+| `cosmos` | 8081 (`COSMOS_PORT`), explorer 1234 (`COSMOS_EXPLORER_PORT`) | 0004 | Cosmos vNext emulator, image pinned to `vnext-EN20261123`, plain HTTP, partial API coverage (open item #2). Default |
 | `mock-oidc` | 5100 (`MOCK_OIDC_PORT`) | 0006 | Built from `tools/BakeryMarketplace.MockOidcHost`. Default. Refuses to start in the Production environment |
 | `redis-cache` | 6380 (`REDIS_CACHE_PORT`) | 0002 | Profile `with-redis` only. Separate from `redis-events` so cache eviction can never touch the event streams |
 | `redis-sessions` | 6381 (`REDIS_SESSIONS_PORT`) | 0019 | Profile `with-redis` only. The web apps' session store, `noeviction`: a full store refuses new logins instead of ending existing sessions (register 118) |
