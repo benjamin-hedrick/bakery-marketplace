@@ -1,5 +1,4 @@
-> **Status:** In progress · step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`); remaining: step 3 (seeing the rules load in a fresh session)
-
+> **Status:** Done · 2026-12-02: step 3 seen (`.claude/rules/front-door.md` and `docs.md` loaded into a session on `feature/security-fixes-and-reorg` when files under their paths were read or edited; accepted by the lead through the reconcile of 2026-12-02, R20261202-1). Step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`)
 ```
 WI ID:                AGENT-004
 Title:                Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory
@@ -7,7 +6,7 @@ Type:                 Tooling
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Engineering/Build
-Status:               In progress
+Status:               Done
 Size:                 S
 Verification class:   V1
 ADRs and NFRs affected: none
@@ -73,4 +72,4 @@ Full; the lead approves the trim before it is made.
 
 **Open Points (working)**
 - [x] Step 2: the lead accepts, changes or rejects each row of the trim table. **Resolved 2026-12-01:** every row accepted.
-- [ ] Whether a path-scoped rule loads in this setup as documented: not yet seen in a session (step 3).
+- [x] Whether a path-scoped rule loads in this setup as documented (step 3). **Resolved 2026-12-02:** yes; in the 2026-12-02 session on `feature/security-fixes-and-reorg`, `.claude/rules/front-door.md` and `.claude/rules/docs.md` were added to the session's context when a file under their paths was read or edited (reconcile record `docs/coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md`, R20261202-1). Not checked: every rule's `paths` pattern.
