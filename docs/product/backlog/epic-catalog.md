@@ -32,6 +32,7 @@ Scope: Search & Discovery · Primary hat(s): Architect, Digital PM · Status: se
 - 🔶 SRCH-001 (Service Implementation) — see `WI-SRCH-001.md` — matching listings and carts against the customer's allergen profile (customer-only endpoints; the public browse is unchanged)
 - 🟢 SRCH-002 (Integration) — Blend sponsored placement into results (Partnership relationship w/ Advertising, per bounded context map)
 - ⚪ SRCH-003 (Service Implementation) — Ranking logic, organic vs. sponsored
+- ⚪ ARCH-005 (Decision) — Search and discovery: the target-state design and its low-cost local and MVP implementation (use cases, access patterns, target scale, costs; an ADR) — added 2026-12-02 (register 246); spec: `WI-ARCH-005.md`
 
 ### EPIC-PREFERENCES — Preferences & Dietary Safety
 Scope: Preferences & Dietary Safety · Primary hat(s): Architect, Digital PM · Status: see [STATUS.md](STATUS.md)
