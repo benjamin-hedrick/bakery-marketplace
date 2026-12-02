@@ -8,7 +8,7 @@ The one plan for the product: the releases, what each delivers, the milestones a
 
 ## Releases
 
-Releases are cumulative. R1 and R2 are retroactive: they name what was already built, so the history has a shape and the next target has a baseline. **A release ends with a git tag on its last commit** (the lead, 2026-12-02; the tag step joins the working cycle in `WI-AGENT-006`, and pushing a tag is the lead's). The tags `r1` and `r2` are not yet made.
+Releases are cumulative. R1 and R2 are retroactive: they name what was already built, so the history has a shape and the next target has a baseline. **A release ends with a git tag on its last commit** (the lead, 2026-12-02; the tag step joins the working cycle in `WI-AGENT-006`, and pushing a tag is the lead's). The annotated tags `r1` and `r2` were made on 2026-12-02 (their notes taken from the R1 and R2 sections below), with the lead's approval to push them.
 
 | Release | Theme | State | Ends at |
 |---|---|---|---|
@@ -114,3 +114,4 @@ Read in full for this draft: [vision](vision.md), [scope](scope.md), [roadmap](r
 
 - 2026-12-02: first draft from the sources above (`WI-AGENT-006` D4, D5); the same day, the lead's answers: R2 complete, release tags, M6 and M7 agreed, the admin's screens deferred.
 - 2026-12-02: M6 gains the review of the analysis runs' outputs (the first reconcile, R20261202-8, approved by the lead).
+- 2026-12-02: the tags `r1` (`a79531c2`) and `r2` (`1e1d4780`) made, as annotated tags (release checklist step 4).
