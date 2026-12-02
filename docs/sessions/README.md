@@ -24,7 +24,7 @@ It prints the handoff of the latest session file for the branch you are on (or t
 - **A mistake or a finding that needs action** also becomes its own item in `docs/governance/open-items-register.md`; the session file names it.
 - **A reconcile reads them** (the `reconcile` skill, `docs/method/working-cycle.md`): its record in `docs/coordination/` lists the session files it covers, so a session file is never marked as reconciled.
 - **Lessons are candidates.** They are promoted to `docs/method/lessons.md`, with an `L-` number, only in an occasional review.
-- **Archiving** (later, `WI-AGENT-003` step 4) moves whole month folders to `docs/history/sessions/`; `resume.mjs` reads both.
+- **Roll-off** (`docs/method/working-cycle.md`, step 3; the lead, 2026-12-02): a file moves to `docs/history/sessions/<YYYY-MM>/` once a reconcile record that covers it is applied (`node scripts/docs/reconcile.mjs --roll-off`, then `--apply`). `resume.mjs` reads both folders. The history folder stays in this repository for now; a later copy to another repository and a purge are a separate step.
 
 ## The template
 

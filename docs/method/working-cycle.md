@@ -1,6 +1,6 @@
 # The working cycle: separate steps, combined by cadence
 
-> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6); the lead's answers on the open points the same day. Built: the session close, and the reconcile (the `reconcile` skill and `scripts/docs/reconcile.mjs`; its evals not run yet). Not built: apply (waits for the tracker, GitHub Issues, D1) and roll-off (waits for the destination, D7). The lead's starting cadence: not every session; a reconcile expected before each pull request; grooming weekly.
+> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6); the lead's answers on the open points the same day. Built: the session close, and the reconcile (the `reconcile` skill and `scripts/docs/reconcile.mjs`; its evals not run yet). Roll-off built 2026-12-02 to a history folder in this repository (the lead: the organization first; a copy to another repository and a purge later). Apply by hand until the tracker (GitHub Issues, D1) is set up: the lead approves, the accepted changes are made where the lead says (a spec, its open points, the register), and the record gets its applied list and `status: applied`. The first reconcile record: `docs/coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md`. The lead's starting cadence: not every session; a reconcile expected before each pull request; grooming weekly.
 
 The cycle that keeps the plan, the tracker and the repository current is split into **separate steps**. Each step has one job, its own inputs and outputs, its own trigger, and leaves its own record, so each can run alone, be repeated safely, and be audited. **Which steps run together is decided separately** (the cadences below), as a process and audit choice, and can change without changing the steps.
 
@@ -11,7 +11,7 @@ The cycle that keeps the plan, the tracker and the repository current is split i
 | 0 | **Session close** (exists: `session-close` skill) | Record one session | The session's work, git | Its own session file | The lead (commit) | Yes: one file per session |
 | 1 | **Reconcile** | Summarize the work since the last reconcile and propose changes | Session files not yet covered by a reconcile record, commits, the tracker, `plan.md` | A reconcile record: nothing else | The lead reviews the record | Yes: read-only except its record |
 | 2 | **Apply** | Carry out the approved changes in the tracker | An approved reconcile or grooming record | Issues (create, update, close); the record's "applied" list with issue links | Done only after approval | Yes: each change has an id; applied ids are skipped |
-| 3 | **Roll-off** | Move covered records out of the repository | Session files and records whose changes are all applied | The destination repository (D7); removals here | The lead (it removes files) | Yes: moves only what is fully applied |
+| 3 | **Roll-off** | Move covered session files to history | Session files an applied reconcile record covers | `docs/history/sessions/<YYYY-MM>/` (`reconcile.mjs --roll-off --apply`, staged by `git mv`) | The lead (it removes files) | Yes: moves only what is fully applied |
 | 4 | **Grooming** | Decide, together, what is next | The tracker, `plan.md`, the reconcile records since the last grooming, the feedback (evals, reviews, analysis, market) | A grooming record: decisions and the tracker changes they need (applied by step 2) | The lead decides | Yes: decisions are dated |
 | 5 | **Plan revision** | Change releases, milestones or features | Grooming decisions that touch the plan | `plan.md` and a line in its revision log | The lead | Yes |
 | 6 | **Release** | Close a release | The release's milestones met (`plan.md`) | A git tag on the last commit, release notes from the reconcile records, `plan.md`'s state | The lead pushes the tag | Yes: a tag exists once |
@@ -39,7 +39,7 @@ Other combinations the design allows, not chosen: a reconcile at every session c
 ## Rules that hold in every combination
 
 - **Only step 2 writes to the tracker, and only approved changes.** The tracker is public (D1); a reconcile that proposes is safe to rerun, one that writes is not.
-- **Only step 3 removes files from this repository, and only what is fully applied.**
+- **Only step 3 moves session files, and only those an applied record covers.** For now it moves them within this repository (`docs/history/sessions/`); leaving the repository is a later, separate copy and purge.
 - **Every step leaves a record** (the record itself, the applied list, a revision line, a tag), so the trail from a session to an issue, to a decision, to a release can be followed.
 - **A step that cannot run says so and stops** (for example, the tracker unreachable or `gh` not signed in): the reconcile still runs and its changes wait for step 2.
 - **Delegated and unattended runs** are inputs to a reconcile like session files: their outputs and logs are read, and their findings become proposed changes, not direct tracker writes.
@@ -68,7 +68,7 @@ Together, with the lead deciding. Write the record at `node scripts/docs/reconci
 ## Still to build
 
 1. The apply step, once the tracker exists (D1); it is also where approvals are worked out (open point 2).
-2. The roll-off step, once the destination exists (D7, `WI-AGENT-008`).
+2. The copy of `docs/history/` to its own repository and the purge here, once D7 decides (`WI-AGENT-008`).
 3. A run of the reconcile skill's evals (`.claude/skills/reconcile/evals/`, run as in `WI-AGENT-002`).
 4. `CLAUDE.md`'s resume line to name the reconcile, after its baseline eval (`WI-AGENT-007`).
 
