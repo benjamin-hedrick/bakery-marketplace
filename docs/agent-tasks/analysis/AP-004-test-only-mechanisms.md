@@ -1,7 +1,7 @@
 # AP-004: mechanisms that exist only for tests
 
 **Declared level:** 2
-**Version:** 1 · pinned to commit `d7c2de9` · 2026-12-01
+**Version:** 2 · pinned to commit `d7c2de9` · 2026-12-01 (version 2: the searches made at once, the files they point to read several at a time, the output written as the searches and reads finish)
 **Work item:** WI-AGENT-005
 **Status relative to prior work:** none
 
@@ -30,6 +30,8 @@ The footprint is a search, then reading what it finds. Search all of these paths
 
 Read in full each file where a search or a reading suggests a test-only path. Expect to read 10 to 25 files; if it is more than 40, stop and report what you have.
 
+In your first response, write the skeleton of the output file (see Output) and make your searches of all the paths above, all as parallel tool calls. Then read the files they point to several at a time, in parallel, not one per response.
+
 ## Do not read
 
 The test folders themselves (`tests/`, `test/`, `*.test.*`, `*.spec.*`), except to see whether a mechanism you found is used only by tests. Name each test file you open for that.
@@ -45,7 +47,7 @@ The test folders themselves (`tests/`, `test/`, `*.test.*`, `*.spec.*`), except 
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and keep it current: once the first searches are done, list the files you will read under "Not read" and the paths with no hit under "Checked and clean", before you read further; then add each finding as soon as you have confirmed it, and take each file out of "Not read" once you have read it. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); kind (A or B); what it is and what it lets a test do, in one sentence; file and line; what turns it on; evidence (quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each place you looked that has no finding, one line each.
