@@ -89,6 +89,6 @@ nav:
       - Test and Timing Baseline: evidence/baseline-2026-10-30.md
   - History:
       - Overview: history/README.md
-      - Activity Log: history/ACTIVITY-LOG.md
+      - Activity Log: history/project/ACTIVITY-LOG.md
 theme:
   name: material

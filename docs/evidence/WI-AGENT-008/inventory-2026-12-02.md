@@ -7,11 +7,11 @@
 | Group | Files, size | Last change | Live files linking to it | Proposed fate |
 |---|---|---|---|---|
 | `docs/history/` (activity log, September planning and delegation, worklogs, the October review, the pre-publish review, retired plans) | 34, 473 KB | 2026-11-17 | 42 | Move whole; mine for lessons after the move |
-| `docs/evidence/ai-usage/` (one usage record per session, 2026-10-31 to 2026-11-30) | 45, 171 KB | 2026-12-02 | 11 | Move whole; the totals the method needs stay summarized in `docs/method/ai-collaboration.md` |
+| `docs/history/ai-usage/` (one usage record per session, 2026-10-31 to 2026-11-30) | 45, 171 KB | 2026-12-02 | 11 | Move whole; the totals the method needs stay summarized in `docs/method/ai-collaboration.md` |
 | Register: resolved items (`WI-AGENT-006` D2) | 130 items, 248 KB | 2026-12-02 | (by number, below) | Move with the frozen register |
 | Register: Open, Tracking, Deferred, Accepted items | 113 items, 181 KB | 2026-12-02 | (by number, below) | Rewritten as tracker issues (D1, D2); the full text moves with the frozen register |
 | Session files `docs/sessions/2026-12/` | 4, 29 KB | 2026-12-02 | 11 (to the folder) | Roll off once reconciled (D6); `docs/sessions/README.md` stays |
-| Reconciliation records `docs/product/backlog/reconciliation/` | 4, 20 KB | 2026-11-09 | 12 | Move |
+| Reconciliation records `docs/history/project/reconciliation/` | 4, 20 KB | 2026-11-09 | 12 | Move |
 | Gap catalog `docs/product/backlog/gap-catalog/` | 3, 42 KB | 2026-11-23 | 15 | Open rows to the tracker, then move |
 | Plans replaced by `plan.md` (D4): `docs/management/portfolio-slice/` (11, 40 KB), `docs/management/slice-1/` (3, 38 KB, snapshots of 2026-10-29), `docs/management/project-plan.md` (11 KB), `docs/product/roadmap.md`, `demo-milestones.md`, `docs/product/backlog/current-plan.md`, `PARKING-LOT.md` | 18, about 112 KB | 2026-12-02 | `portfolio-slice` 17, `slice-1` 45 | Inputs to the draft plan; move after it is accepted |
 | Evals: `scripts/agent/`, `docs/agent-tasks/` | 45, 55 KB | 2026-12-02 | | `WI-AGENT-007` (their own folder, later their own repository), not this item |

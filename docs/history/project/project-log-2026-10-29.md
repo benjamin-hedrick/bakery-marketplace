@@ -28,16 +28,16 @@ Legend: ✅ Done · 🟡 Stub (exists, not fleshed out) · ⬜ Planned, not star
 
 | ADR | Status | Decision | Pattern used |
 |---|---|---|---|
-| [0001 — Fulfillment Strategy Extensibility](../architecture/adr/0001-fulfillment-strategy-extensibility.md) | ✅ Accepted | Pickup v1; delivery deferred behind an Anticorruption Layer | ACL-for-deferred-scope |
-| [0002 — Cache Strategy](../architecture/adr/0002-cache-strategy.md) | ✅ Accepted | Environment-conditional managed Redis, local fallback | Adapter + fallback + chaos |
-| [0003 — Event-Driven Backbone](../architecture/adr/0003-event-driven-backbone.md) | ✅ Accepted | Event Grid (cloud) / Redis Streams (local), at-least-once + per-aggregate sequencing | Adapter + contract tests + chaos |
-| [0004 — Data Store Choice](../architecture/adr/0004-data-store-choice.md) | ✅ Accepted | Cosmos DB, container-per-bounded-context, accepted shared-account tradeoffs | Isolate-in-code, allow-split-later |
-| [0005 — Payments Buy-vs-Build](../architecture/adr/0005-payments-buy-vs-build.md) | ✅ Accepted | Stripe Connect (Express accounts) | Buy-vs-build reasoning shape |
-| [0006 — Auth/Authz Model](../architecture/adr/0006-auth-authz-model.md) | ✅ Accepted | Azure AD B2C; role + resource-ownership authorization | Deliberately outside adapter/chaos pattern |
-| [0007 — Secrets Management](../architecture/adr/0007-secrets-management.md) | ✅ Accepted | Key Vault + managed identity | Eliminate-the-secret-before-managing-it |
-| [0008 — API Gateway](../architecture/adr/0008-api-gateway.md) | ✅ Accepted | Azure API Management (Consumption), zero-trust dual validation | Explicit departure from the adapter/chaos pattern, with a stated reason |
-| [0009 — Bounded-Context-to-Service Mapping](../architecture/adr/0009-bounded-context-service-mapping.md) | ✅ Accepted | 13 bounded contexts grouped onto the 4 existing services | Modular monolith — same "isolate in code, split later" posture as ADR-0001/0004 |
-| [0010 — Service Language & Framework](../architecture/adr/0010-service-language-framework.md) | ✅ Accepted | C# / .NET 8 (amended 2026-10-28: .NET 10), ASP.NET Core Web API | Direct instruction, not a debate; unblocks real code for AI-agent assignment |
+| [0001 — Fulfillment Strategy Extensibility](../../architecture/adr/0001-fulfillment-strategy-extensibility.md) | ✅ Accepted | Pickup v1; delivery deferred behind an Anticorruption Layer | ACL-for-deferred-scope |
+| [0002 — Cache Strategy](../../architecture/adr/0002-cache-strategy.md) | ✅ Accepted | Environment-conditional managed Redis, local fallback | Adapter + fallback + chaos |
+| [0003 — Event-Driven Backbone](../../architecture/adr/0003-event-driven-backbone.md) | ✅ Accepted | Event Grid (cloud) / Redis Streams (local), at-least-once + per-aggregate sequencing | Adapter + contract tests + chaos |
+| [0004 — Data Store Choice](../../architecture/adr/0004-data-store-choice.md) | ✅ Accepted | Cosmos DB, container-per-bounded-context, accepted shared-account tradeoffs | Isolate-in-code, allow-split-later |
+| [0005 — Payments Buy-vs-Build](../../architecture/adr/0005-payments-buy-vs-build.md) | ✅ Accepted | Stripe Connect (Express accounts) | Buy-vs-build reasoning shape |
+| [0006 — Auth/Authz Model](../../architecture/adr/0006-auth-authz-model.md) | ✅ Accepted | Azure AD B2C; role + resource-ownership authorization | Deliberately outside adapter/chaos pattern |
+| [0007 — Secrets Management](../../architecture/adr/0007-secrets-management.md) | ✅ Accepted | Key Vault + managed identity | Eliminate-the-secret-before-managing-it |
+| [0008 — API Gateway](../../architecture/adr/0008-api-gateway.md) | ✅ Accepted | Azure API Management (Consumption), zero-trust dual validation | Explicit departure from the adapter/chaos pattern, with a stated reason |
+| [0009 — Bounded-Context-to-Service Mapping](../../architecture/adr/0009-bounded-context-service-mapping.md) | ✅ Accepted | 13 bounded contexts grouped onto the 4 existing services | Modular monolith — same "isolate in code, split later" posture as ADR-0001/0004 |
+| [0010 — Service Language & Framework](../../architecture/adr/0010-service-language-framework.md) | ✅ Accepted | C# / .NET 8 (amended 2026-10-28: .NET 10), ASP.NET Core Web API | Direct instruction, not a debate; unblocks real code for AI-agent assignment |
 
 All ten are cross-referenced in `architecture/adr/README.md`. General ADR discipline (state-assumptions-first, pattern-reuse-or-name-deviation, periodic audits) is documented in `peer-A/domains/software-systems/adr-template.md` — this repo is where that discipline was actually exercised.
 

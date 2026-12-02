@@ -93,7 +93,7 @@ Every tracked Markdown file, plus the config and script files that make claims. 
 - [ ] `apps/web-queue-display/README.md` (5)
 
 ### docs/(root)
-- [ ] `docs/history/ACTIVITY-LOG.md` (391)
+- [ ] `docs/history/project/ACTIVITY-LOG.md` (391)
 - [ ] `docs/index.md` (3)
 - [ ] `docs/project-log.md` (120)
 
@@ -246,7 +246,7 @@ Every tracked Markdown file, plus the config and script files that make claims. 
 - [ ] `docs/process/quality-gates.md` (65)
 
 ### docs/product/backlog/(root)
-- [ ] `docs/history/planning-sept-2026/BATCH-5-CURATION.md` (62)
+- [ ] `docs/history/september-2026/planning/BATCH-5-CURATION.md` (62)
 - [ ] `docs/product/backlog/EPIC-CACHING.md` (20)
 - [ ] `docs/product/backlog/EPIC-PORTFOLIO-SLICE.md` (24)
 - [ ] `docs/product/backlog/EPIC-WEB-CUSTOMER.md` (18)
@@ -254,7 +254,7 @@ Every tracked Markdown file, plus the config and script files that make claims. 
 - [ ] `docs/product/backlog/MASTER-BACKLOG-OUTLINE.md` (429)
 - [ ] `docs/product/backlog/PARKING-LOT.md` (11)
 - [ ] `docs/product/backlog/README.md` (12)
-- [ ] `docs/history/planning-sept-2026/RECONCILIATION-2026-09-28.md` (44)
+- [ ] `docs/history/september-2026/planning/RECONCILIATION-2026-09-28.md` (44)
 - [ ] `docs/product/backlog/WI-ARCH-001.md` (49)
 - [ ] `docs/product/backlog/WI-ARCH-002.md` (45)
 - [ ] `docs/product/backlog/WI-ARCH-003.md` (48)
@@ -324,24 +324,24 @@ Every tracked Markdown file, plus the config and script files that make claims. 
 - [ ] `docs/product/backlog/WI-WEB-001.md` (54)
 
 ### docs/product/backlog/delegation-packets
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-01-dev-001.md` (34)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-02-data-cache.md` (39)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-03-evt-auth.md` (38)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-04-auth-005.md` (41)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-05-auth-005-rebuild.md` (44)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-06-ord-004.md` (35)
-- [ ] `docs/history/sept-2026-delegation/DELEGATION-PACKET-07-domain-models.md` (53)
-- [ ] `docs/history/sept-2026-delegation/README.md` (44)
-- [ ] `docs/history/sept-2026-delegation/WAVE-2-NOTES.md` (36)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-01-dev-001.md` (34)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-02-data-cache.md` (39)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-03-evt-auth.md` (38)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-04-auth-005.md` (41)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-05-auth-005-rebuild.md` (44)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-06-ord-004.md` (35)
+- [ ] `docs/history/september-2026/delegation/DELEGATION-PACKET-07-domain-models.md` (53)
+- [ ] `docs/history/september-2026/delegation/README.md` (44)
+- [ ] `docs/history/september-2026/delegation/WAVE-2-NOTES.md` (36)
 
 ### docs/product/backlog/worklog
-- [ ] `docs/history/worklogs/README.md` (6)
-- [ ] `docs/product/backlog/reconciliation/README.md` (4)
-- [ ] `docs/product/backlog/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-25.md` (47)
-- [ ] `docs/product/backlog/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md` (80)
-- [ ] `docs/history/worklogs/supersession-2026-09-28.md` (19)
-- [ ] `docs/history/worklogs/worklog-bakery-extract-2026-09-28.md` (519)
-- [ ] `docs/history/worklogs/worklog-coordination-2026-09-28.md` (1152)
+- [ ] `docs/history/september-2026/worklogs/README.md` (6)
+- [ ] `docs/history/project/reconciliation/README.md` (4)
+- [ ] `docs/history/project/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-25.md` (47)
+- [ ] `docs/history/project/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md` (80)
+- [ ] `docs/history/september-2026/worklogs/supersession-2026-09-28.md` (19)
+- [ ] `docs/history/september-2026/worklogs/worklog-bakery-extract-2026-09-28.md` (519)
+- [ ] `docs/history/september-2026/worklogs/worklog-coordination-2026-09-28.md` (1152)
 
 ### docs/product/okrs.md
 - [ ] `docs/product/okrs.md` (3)

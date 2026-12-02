@@ -28,7 +28,7 @@ docs/
       epic-catalog.md           (the outline's epic sections, kept as the catalog)
       STATUS.md              +  generated status table
       EPIC-*.md, WI-*.md                                 (banner only; DEV-003 removed or replaced)
-      docs/history/sept-2026-delegation/    →  history/sept-2026-delegation/
+      docs/history/september-2026/delegation/    →  history/sept-2026-delegation/
       worklog/               →  history/worklogs/
       BATCH-5-CURATION.md, RECONCILIATION-2026-09-28.md, PARKING-LOT.md   → history/planning-sept-2026/
   architecture/
@@ -55,14 +55,14 @@ tools/event-schemas/, tools/logging-helper/  -  (empty folders)
 
 | From | To | Condition before moving | Inbound references now |
 |---|---|---|---|
-| `docs/history/sept-2026-delegation/` (9 files) | `docs/history/sept-2026-delegation/` | Packets 01 to 07 recorded Historical in `STATUS.md`; the "origin of the lesson" paragraph for packet 05 lifted into `method/ai-collaboration.md` | 2 |
-| `docs/product/backlog/worklog/` (7 files, including the two dispositions records) | `docs/history/worklogs/` (keep the two dispositions records in `docs/product/backlog/reconciliation/`, because they are live method evidence and the plans cite them) | Worklog statuses swept; V2 disposition note added (lead's disposition, 2026-10-29); live items (BAK-012, BAK-014, STD-002/003/004) lifted into the next-phases plan | 24 |
-| `docs/history/planning-sept-2026/BATCH-5-CURATION.md` | `docs/history/planning-sept-2026/` | Items `PREF-001/002`, `VEN-001/002` carry their own status | 2 |
-| `docs/history/planning-sept-2026/RECONCILIATION-2026-09-28.md` | `docs/history/planning-sept-2026/` (its dispositions stay live) | Closing pointer to its dispositions record | 1 |
-| `docs/product/backlog/PARKING-LOT.md` | `docs/history/planning-sept-2026/` | The three live items (APIM versioning, refresh token = register 24, shared package) moved to the register | 16 |
-| `local-demo-execution-plan.md` (repo root) | `docs/history/planning-sept-2026/` | `docs/product/demo-milestones.md` exists | 5 |
-| `docs/history/ACTIVITY-LOG.md` | `docs/history/ACTIVITY-LOG.md` | The log is closed (header note); `CLAUDE.md` and `mkdocs.yml` references updated | 21 |
-| `docs/governance/doc-review/`, ledger, copy-in register | `docs/history/review-2026-10/` | The review is closed and its findings are dispositioned; scrub internal and peer material first (public-readiness) | 0 |
+| `docs/history/september-2026/delegation/` (9 files) | `docs/history/september-2026/delegation/` | Packets 01 to 07 recorded Historical in `STATUS.md`; the "origin of the lesson" paragraph for packet 05 lifted into `method/ai-collaboration.md` | 2 |
+| `docs/product/backlog/worklog/` (7 files, including the two dispositions records) | `docs/history/september-2026/worklogs/` (keep the two dispositions records in `docs/history/project/reconciliation/`, because they are live method evidence and the plans cite them) | Worklog statuses swept; V2 disposition note added (lead's disposition, 2026-10-29); live items (BAK-012, BAK-014, STD-002/003/004) lifted into the next-phases plan | 24 |
+| `docs/history/september-2026/planning/BATCH-5-CURATION.md` | `docs/history/september-2026/planning/` | Items `PREF-001/002`, `VEN-001/002` carry their own status | 2 |
+| `docs/history/september-2026/planning/RECONCILIATION-2026-09-28.md` | `docs/history/september-2026/planning/` (its dispositions stay live) | Closing pointer to its dispositions record | 1 |
+| `docs/product/backlog/PARKING-LOT.md` | `docs/history/september-2026/planning/` | The three live items (APIM versioning, refresh token = register 24, shared package) moved to the register | 16 |
+| `local-demo-execution-plan.md` (repo root) | `docs/history/september-2026/planning/` | `docs/product/demo-milestones.md` exists | 5 |
+| `docs/history/project/ACTIVITY-LOG.md` | `docs/history/project/ACTIVITY-LOG.md` | The log is closed (header note); `CLAUDE.md` and `mkdocs.yml` references updated | 21 |
+| `docs/governance/doc-review/`, ledger, copy-in register | `docs/history/project/review-2026-10/` | The review is closed and its findings are dispositioned; scrub internal and peer material first (public-readiness) | 0 |
 
 ## Merges and splits
 

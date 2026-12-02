@@ -1,6 +1,6 @@
 # Secret scan and sanitization search (2026-11-08)
 
-> **Status:** Snapshot · 2026-11-08, branch `feature/docs-front-door` at `062977e`. Step 1 of the pre-publish pass (register item 93, `docs/history/pre-publish-review-2026-11.md`). **Current result:** no leak found in the git history; no key, certificate, state or environment file is tracked; local paths were found in five records and removed; the author name and e-mail address on every commit were reviewed and accepted by the lead.
+> **Status:** Snapshot · 2026-11-08, branch `feature/docs-front-door` at `062977e`. Step 1 of the pre-publish pass (register item 93, `docs/history/project/pre-publish-review-2026-11.md`). **Current result:** no leak found in the git history; no key, certificate, state or environment file is tracked; local paths were found in five records and removed; the author name and e-mail address on every commit were reviewed and accepted by the lead.
 
 ## What was run
 
@@ -14,7 +14,7 @@
 | `.env` | Git-ignored; never committed |
 | E-mail addresses in the tree | Seed and test addresses only (`*.local`, `*.test`, `example.test`) |
 | Commit authors | One person and one address on every commit (`git log --all`; a few commits are authored or committed through GitHub's web interface); accepted by the lead (the `LICENSE` names the same person) |
-| Windows paths and the Windows user name (tree and history) | Found in five records: the two raw NuGet outputs in `docs/evidence/WI-SEC-004/raw/`, `docs/evidence/test-reliability/findings.md`, `docs/history/review-2026-10/60-resume-here.md` and `peer-copy-in-register.md`. Replaced with relative or home-relative paths in the working tree; **the earlier commits still contain them** (the history is not rewritten) |
+| Windows paths and the Windows user name (tree and history) | Found in five records: the two raw NuGet outputs in `docs/evidence/WI-SEC-004/raw/`, `docs/evidence/test-reliability/findings.md`, `docs/history/project/review-2026-10/60-resume-here.md` and `peer-copy-in-register.md`. Replaced with relative or home-relative paths in the working tree; **the earlier commits still contain them** (the history is not rewritten) |
 | Employer, client or colleague names | Not searched for: none were supplied. The peer repositories are already labelled peer-A to peer-C (`docs/history/README.md`) |
 | `_incoming/` | Not in the tree; present only in two early commits |
 

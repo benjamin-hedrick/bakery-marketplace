@@ -10,7 +10,7 @@ Process terms used in this repository. Domain terms (listing, order, vendor) are
 - **Status banner:** the one-line status at the top of a spec or document (see `status-and-supersession.md`).
 - **Outcome note:** a note above a built spec saying what was built, how it differs, and how it was verified.
 - **Reconciliation note:** a dated note above a spec recording that it was adjusted, superseded or made obsolete, and why.
-- **Reconciliation record:** a file under `docs/product/backlog/reconciliation/` listing the dispositions of one reconciliation pass.
+- **Reconciliation record:** a file under `docs/history/project/reconciliation/` listing the dispositions of one reconciliation pass.
 - **Amendment note:** a dated note appended to an ADR that changes context without altering the decision text.
 - **Evidence record:** a snapshot under `docs/evidence/` showing what was run and what happened; begins with a Current result line.
 - **Register item:** one numbered entry in the register, with a type, source, hat and a status (Open, Tracking, Accepted, Deferred, Resolved); see `register-item-template.md`.

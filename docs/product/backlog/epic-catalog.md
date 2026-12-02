@@ -2,7 +2,7 @@
 
 > **Status:** Current · the epics and their planned items. The hand-written status words that used to sit in these lines were removed on 2026-11-08 because they drifted (register 87): the status of every item that has a spec is in `STATUS.md`, generated from the spec banners, and the epic lines below say which items exist and what they are for. The icons in the legend mark how much detail an item had when it was written, not its state. Supersession is kept where it is a fact about the item.
 
-Where the work stands now: `current-plan.md`. Earlier versions of this file also held the agent-ready queue, the batches, the build order and nine "gaps" notes; those are in `docs/history/backlog-outline-2026-10-29.md`.
+Where the work stands now: `current-plan.md`. Earlier versions of this file also held the agent-ready queue, the batches, the build order and nine "gaps" notes; those are in `docs/history/project/backlog-outline-2026-10-29.md`.
 
 Legend: 🟢 detail known now (from an existing ADR/decision) · ⚪ title only, detail TBD when picked up · ✅ detailed (Ready or Done; see `STATUS.md`)
 

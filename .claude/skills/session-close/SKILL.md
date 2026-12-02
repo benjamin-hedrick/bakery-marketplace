@@ -7,7 +7,7 @@ description: Closes a Claude Code session in this repository - writes and commit
 
 Each session leaves one file in `docs/sessions/` that the next session, on any model and with no memory of this one, resumes from (`node scripts/docs/resume.mjs` prints its handoff). The format, the naming and the rules are in `docs/sessions/README.md`; read its template before writing. The file is public: no account or subscription details, e-mail addresses, local user paths, dollars, wall time or plan limits.
 
-Records written before 2026-11-30's third session are frozen where they are: do **not** add to `docs/evidence/ai-usage/`, the cost table in `docs/method/ai-collaboration.md` or register item 201's per-session entries.
+Records written before 2026-11-30's third session are frozen where they are: do **not** add to `docs/history/ai-usage/`, the cost table in `docs/method/ai-collaboration.md` or register item 201's per-session entries.
 
 ## 1. Find the file, or make it
 

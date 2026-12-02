@@ -1,6 +1,6 @@
 # Project Plan (Execution-Level)
 
-Distinct from `docs/product/scope.md` (scope, MVP-line legend, artifact ownership, each with its state), `docs/product/roadmap.md` (now, next, later) and `docs/product/demo-milestones.md` (what a person can do locally) and `docs/product/backlog/epic-catalog.md` (the epics; the September build order is in `docs/history/backlog-outline-2026-10-29.md`). This document is the phase/milestone view a lead would actually track progress against — it references those two rather than restating them.
+Distinct from `docs/product/scope.md` (scope, MVP-line legend, artifact ownership, each with its state), `docs/product/roadmap.md` (now, next, later) and `docs/product/demo-milestones.md` (what a person can do locally) and `docs/product/backlog/epic-catalog.md` (the epics; the September build order is in `docs/history/project/backlog-outline-2026-10-29.md`). This document is the phase/milestone view a lead would actually track progress against — it references those two rather than restating them.
 
 **Sequencing is relative, not calendar-dated** — phases are ordered "this before that," not scheduled to specific dates. Actual pace depends on available hours/week, which hasn't been decided; adding fabricated dates here would be worse than no dates at all. See `WI-MGMT-001`'s Open Points.
 
@@ -8,7 +8,7 @@ Distinct from `docs/product/scope.md` (scope, MVP-line legend, artifact ownershi
 
 **As of 2026-11-08** (the phase statuses were last written on 2026-10-28; this pass brings them to the code and the evidence). Phase 0 is done. Phase 1 (shared infrastructure) is built and tested locally, except the cloud adapters and the gateway. **Phase 2 is built locally:** the customer journey (web and Android), the vendor's live queue with its actions, and the allergen profile with matching all run on the real local stack. Phase 3 has started in part: notifications are built (no real provider); vendor onboarding, admin, advertising, reviews and a real payment have not. Phase 4 has the local environment, a ten-job pipeline (the first run of three of its jobs on Azure is still to come) and a deployment path that is written and checked locally but never applied. Phase 5 has observability, rate limits and a security pass; feature flags, data privacy and backup are not started. Phase 6 runs in parallel. Nothing has been deployed anywhere, and nothing has run against real Azure Cosmos, a managed Redis or Application Insights.
 
-For the detail behind this summary, in order of usefulness: `docs/product/backlog/current-plan.md` (what is built, in flight and next), `docs/management/slice-1/01-project-status.md` (slice 1 only, as of 2026-10-30), `docs/governance/open-items-register.md` (what is unreconciled), `docs/product/backlog/STATUS.md` (the status of each work item, generated from the spec banners) and git history. `docs/history/ACTIVITY-LOG.md` is paused for new entries (open item 50). If this summary ever drifts from those, trust them.
+For the detail behind this summary, in order of usefulness: `docs/product/backlog/current-plan.md` (what is built, in flight and next), `docs/management/slice-1/01-project-status.md` (slice 1 only, as of 2026-10-30), `docs/governance/open-items-register.md` (what is unreconciled), `docs/product/backlog/STATUS.md` (the status of each work item, generated from the spec banners) and git history. `docs/history/project/ACTIVITY-LOG.md` is paused for new entries (open item 50). If this summary ever drifts from those, trust them.
 
 ## Phase 0 — Planning & Architecture *(Done)*
 
@@ -45,7 +45,7 @@ For the detail behind this summary, in order of usefulness: `docs/product/backlo
 **Constituent epics**: `EPIC-LOCAL-DEV`, `EPIC-CI-CD`, `EPIC-CLOUD-INFRA`, `EPIC-REPO-OPS`.
 **Entry criteria**: can start in parallel with Phase 2/3 once Phase 1 is done — not strictly sequential.
 **Exit criteria**: a real deploy pipeline exists; `docker compose up` reflects the actual architecture, not the current stub.
-**Status**: **Local dev: done** (compose with the event backbone, Cosmos emulator, mock issuer, optional trace tools and an `apps` profile that runs the services, the BFF and the web containers; seed; secret tooling; a script that runs the pipeline's .NET job on Linux). **CI: a ten-job baseline exists** (`azure-pipelines.yml`: secrets, docs, Terraform, .NET, BFF, web, queue display, session, mobile and the real-stack smoke); the secrets, docs, .NET, BFF, web, skeleton and Terraform jobs have been seen green on Azure, and the first run of the `queue`, `session` and `mobile` jobs is still to come (`docs/history/pre-publish-review-2026-11.md`, item 4). It is a soft gate, not a required check (open item 45). **Deployment path: written and checked locally, never applied** (`WI-DEP-001`, ADR-0020): container images, two Terraform stacks (a foundation and a dev environment, with mocked-provider tests), a dev pipeline and a gate rehearsal. **Not done:** applying any of it to Azure (the bootstrap and the Entra and IAM approvals are the lead's), a production environment, and the hosting decision in full (item 25).
+**Status**: **Local dev: done** (compose with the event backbone, Cosmos emulator, mock issuer, optional trace tools and an `apps` profile that runs the services, the BFF and the web containers; seed; secret tooling; a script that runs the pipeline's .NET job on Linux). **CI: a ten-job baseline exists** (`azure-pipelines.yml`: secrets, docs, Terraform, .NET, BFF, web, queue display, session, mobile and the real-stack smoke); the secrets, docs, .NET, BFF, web, skeleton and Terraform jobs have been seen green on Azure, and the first run of the `queue`, `session` and `mobile` jobs is still to come (`docs/history/project/pre-publish-review-2026-11.md`, item 4). It is a soft gate, not a required check (open item 45). **Deployment path: written and checked locally, never applied** (`WI-DEP-001`, ADR-0020): container images, two Terraform stacks (a foundation and a dev environment, with mocked-provider tests), a dev pipeline and a gate rehearsal. **Not done:** applying any of it to Azure (the bootstrap and the Entra and IAM approvals are the lead's), a production environment, and the hosting decision in full (item 25).
 
 ## Phase 5 — Quality / Hardening *(Started)*
 
@@ -58,7 +58,7 @@ For the detail behind this summary, in order of usefulness: `docs/product/backlo
 
 **Constituent epics**: `EPIC-ARCH-DOCS`, `EPIC-OPS-ARTIFACTS`, `EPIC-GOVERNANCE`, `EPIC-PM-ARTIFACTS`, `EPIC-PRODUCT-STRATEGY`.
 **Entry criteria**: none — explicitly parallel to everything else, not blocked by build progress.
-**Exit criteria**: every artifact in the archived `docs/history/project-log-2026-10-29.md` by-hat tables is ✅ (that log is no longer maintained; this criterion needs restating against `docs/index.md`), not 🟡/⬜.
+**Exit criteria**: every artifact in the archived `docs/history/project/project-log-2026-10-29.md` by-hat tables is ✅ (that log is no longer maintained; this criterion needs restating against `docs/index.md`), not 🟡/⬜.
 **Status**: In progress — `NFR-001`, `ARCH-001` (C4), `OPS-001` (SLA/SLO) done; the open-items register is maintained as the work goes; `roadmap.md` and `okrs.md` are written; the testing, performance and delivery hubs and the AI-collaboration record exist (`docs/index.md`). The slice 1 status, plan and backlog documents are a snapshot of 2026-10-30; `current-plan.md` is the maintained status.
 
 ## Phase 7 — Launch
@@ -71,8 +71,8 @@ For the detail behind this summary, in order of usefulness: `docs/product/backlo
 ## Related
 
 - `docs/product/scope.md` — scope and MVP-line legend this plan executes against
-- `docs/product/backlog/epic-catalog.md` — the epic list this plan's phases are built from (the Suggested Build Order is in `docs/history/backlog-outline-2026-10-29.md`)
+- `docs/product/backlog/epic-catalog.md` — the epic list this plan's phases are built from (the Suggested Build Order is in `docs/history/project/backlog-outline-2026-10-29.md`)
 - `docs/management/slice-1/` — the first slice's status, plan and critical path, and prioritized backlog with estimates
 - `docs/governance/open-items-register.md` — what is unreconciled, and which items are needed before a deployment
-- `docs/history/ACTIVITY-LOG.md` — history up to 2026-10-28 (closed 2026-10-30)
+- `docs/history/project/ACTIVITY-LOG.md` — history up to 2026-10-28 (closed 2026-10-30)
 - `docs/product/backlog/current-plan.md` — tracks the current specific next work, at a finer grain than this phase-level plan

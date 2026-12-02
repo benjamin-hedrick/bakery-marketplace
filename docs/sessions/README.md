@@ -1,6 +1,6 @@
 # Session files
 
-> **Status:** Current · 2026-11-30 (`WI-AGENT-003`, step 1). Sessions from 2026-11-30 on are recorded here. Earlier records stay where they were written and are not converted: `docs/evidence/ai-usage/`, the cost table in `docs/method/ai-collaboration.md` and the per-session entries of register item 201.
+> **Status:** Current · 2026-11-30 (`WI-AGENT-003`, step 1). Sessions from 2026-11-30 on are recorded here. Earlier records stay where they were written and are not converted: `docs/history/ai-usage/`, the cost table in `docs/method/ai-collaboration.md` and the per-session entries of register item 201.
 
 One file per working session, written by that session and edited only by it. A file holds the session's **handoff** (where the work stands and what is next), the **decisions** the lead made, candidate **lessons**, the assistant's **mistakes** and the **usage** figures. Because every session writes a new file and no session edits another's, recording a session never causes a merge conflict.
 
