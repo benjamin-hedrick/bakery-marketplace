@@ -73,7 +73,7 @@ What differs from a team's agile practice: the stand-up is a written reconcile p
 - **D4, the plan.** `plan.md` replaces the documents listed above; it is drafted and reviewed before anything retires.
 - **D5, the releases.** What MVP (v1) contains and what follows is a product decision; the draft proposes one from `scope.md`'s legend and the state of each feature.
 - **D6, the cadence.** A reconcile at each pull request, at each session close, or every few sessions; grooming at each milestone or on request.
-- **D7, where rolled-off files go:** decided with `WI-AGENT-008`.
+- **D7, where rolled-off files go:** decided with `WI-AGENT-008`. 2026-12-02: `docs/history/` in this repository for now (the lead: the organization first, then a copy and purge); the options for the later destination are compared in [the D7 options](../../evidence/WI-AGENT-008/d7-options-2026-12-02.md).
 
 **Decisions recorded** (the lead, 2026-12-02)
 - **D1:** GitHub Issues. Set up after the other decisions are worked through, unless something is blocked by it.
