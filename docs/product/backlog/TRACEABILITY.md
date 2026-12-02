@@ -1,6 +1,6 @@
 # Traceability: work item to tests to evidence
 
-> **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`.
+> **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`. **Updated before each pull request and at a reconcile, not on every change:** between those, a newer banner, test or evidence record may not be shown here.
 
 Of 58 work items marked Done: 31 are named by a test file, 23 by an evidence record, 17 by neither.
 

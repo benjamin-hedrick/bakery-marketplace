@@ -31,7 +31,7 @@ State on 2026-11-08 (rows revised from 2026-10-30). The right-hand column is the
 | Money is integer cents; the server computes the price, never the client | Hard | Pricing and checkout tests | Automated |
 | Order and cart data are never cached (ADR-0014) | Hard | Review; the listing cache holds published listings only (`WI-CAT-003`) and the per-layer record is `WI-PORT-004` | Not automated |
 | A decision record's decision text is never edited | Hard | Reading the diff | Not automated |
-| Every spec has a status banner and the status table is current | Hard | `node scripts/docs/status.mjs --check` | Runs in `node-gates` and in the pipeline's `docs` job, a soft gate (register 90) |
+| Every spec has a status banner and the status table is current | Hard | `node scripts/docs/status.mjs --check` | Runs in the pipeline's `docs` job, a soft gate (register 90); `node-gates` runs `--banners`, because the table is regenerated before each pull request |
 | Do not describe anything as working unless it was run; report passed, failed, skipped and not run separately | Hard | Review; the results summarizer keeps the counts separate | Partly automated |
 | Security, auth logic, IAM and RBAC changes and scope expansion need the lead's approval (`CLAUDE.md`) | Hard | The assistant stops; the lead reviews | A process rule; nothing enforces it mechanically |
 | Authenticated or personalized responses are `private, no-store` unless a reviewed policy shows otherwise (ADR-0014) | Default | Review; browser and BFF tests for the cases built | Departure needs a reviewed policy |

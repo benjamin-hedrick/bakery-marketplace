@@ -9,6 +9,9 @@
 // Needs `npm ci` done in packages/chaos (the BFF links to it), services/graphql-bff, apps/web-customer, apps/web-queue-display, apps/mobile-customer, packages/web-session and packages/customer-core. Every step runs even if an earlier one fails, so one run lists
 // everything to fix. Not covered here (run them separately): .NET (`node scripts/ci/linux-check.mjs`), secrets
 // (`node scripts/ci/secret-scan.mjs`), the browser suites and the real-stack smoke (`node scripts/ci/skeleton-smoke.mjs`).
+// One difference from the pipeline: the docs status step checks the banners only (`status.mjs --banners`) and there is no traceability step,
+// because STATUS.md and TRACEABILITY.md are regenerated before each pull request, not on every change (WI-AGENT-006 D3); the pipeline's
+// docs job checks both tables are current.
 // Exit code 0 when every step passes, 1 when any fails.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -36,12 +39,11 @@ const steps = [
   { name: 'queue display: format', ...npm('apps/web-queue-display', 'format:check') },
   { name: 'queue display: lint', ...npm('apps/web-queue-display', 'lint') },
   { name: 'queue display: typecheck (runs relay-compiler)', ...npm('apps/web-queue-display', 'typecheck') },
-  { name: 'docs: status check', cwd: root, cmd: process.execPath, args: ['scripts/docs/status.mjs', '--check'] },
   {
-    name: 'docs: traceability table',
+    name: 'docs: status banners (the tables are regenerated before a pull request)',
     cwd: root,
     cmd: process.execPath,
-    args: ['scripts/docs/traceability.mjs', '--check'],
+    args: ['scripts/docs/status.mjs', '--banners'],
   },
   {
     name: 'docs: scripts index',
