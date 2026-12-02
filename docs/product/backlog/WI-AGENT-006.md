@@ -1,4 +1,4 @@
-> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: a design for the lead's decisions D1 to D7 below; nothing moves until they are made
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); next: the draft plan and the D3, D6 and D7 options, nothing moved yet
 
 ```
 WI ID:                AGENT-006
@@ -7,7 +7,7 @@ Type:                 Process
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Manager/Lead
-Status:               Proposed
+Status:               In progress
 Size:                 L
 Verification class:   V0
 ADRs and NFRs affected: none
@@ -74,6 +74,15 @@ What differs from a team's agile practice: the stand-up is a written reconcile p
 - **D5, the releases.** What MVP (v1) contains and what follows is a product decision; the draft proposes one from `scope.md`'s legend and the state of each feature.
 - **D6, the cadence.** A reconcile at each pull request, at each session close, or every few sessions; grooming at each milestone or on request.
 - **D7, where rolled-off files go:** decided with `WI-AGENT-008`.
+
+**Decisions recorded** (the lead, 2026-12-02)
+- **D1:** GitHub Issues. Set up after the other decisions are worked through, unless something is blocked by it.
+- **D2:** agreed. The register's items leave this repository for a second one: out of here, not gone, because lessons can still be mined from them. Found the same day: live files cite register items by number 1,259 times (411 in code, script, infrastructure and pipeline comments), so the numbers must stay resolvable after the move: either this repository keeps a small index (number to tracker issue or archive), or the citations are rewritten as items move. To choose with the plan.
+- **D3:** agreed in direction, with a second part to decide: regenerate `STATUS.md` and `TRACEABILITY.md` only occasionally, or remove them; the lead is not yet sure what removing them loses. The facts: the scripts are documented in their own headers, in `docs/operations/scripts.md` (the docs table) and in `.claude/rules/docs.md`; both run with `--check` in the pipeline's docs job and in `node scripts/ci/node-gates.mjs`. `status.mjs --check` also validates every spec banner against its header and each epic's banner against its items; that check is worth keeping either way, and only the committed table is in question. `STATUS.md` is linked from 72 live files, `TRACEABILITY.md` from 18. Removing them would lose a status table readable on GitHub without running anything, the register counts, and the list of Done items that no test or evidence record names (17 of 58 today); it would end their churn (228 and 144 commits since 2026-11-01). A middle option: keep the banner check on every change, and write the tables only at a reconcile or a release.
+- **D4:** draft, analyze and prepare the plan before anything retires.
+- **D5:** the first releases are retroactive: the locally runnable product, then the extended, testable features. The next release target comes from mapping the planned features. Drafted in `plan.md`.
+- **D6:** design the steps as separate concerns, each able to run on its own: summarizing the sessions (reconcile), applying approved tracker updates, rolling off reconciled session files, grooming, and revising the plan. Which of them run together is a business, process and audit decision made afterwards, accounting for the reasonable combinations. The lead's starting point: not every session; a reconcile before each pull request; grooming weekly.
+- **D7:** a separate repository. Whether it is a new one or the material breaks out into the process and AI-collaboration repositories is reviewed first: a separate repository removes every dependency and gives freedom, but the options are compared before taking the easy route (`WI-AGENT-008`).
 
 **Steps, after the decisions**
 1. The decisions recorded here.
