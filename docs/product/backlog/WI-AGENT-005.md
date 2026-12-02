@@ -1,4 +1,4 @@
-> **Status:** In progress · step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); step 2 under way: AP-002 and AP-003 run on Sonnet and Opus 2026-12-01, the template and packets revised from them; next: AP-001 on both
+> **Status:** In progress · step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); step 2 under way: AP-002, AP-003 and AP-001 run on Sonnet and Opus 2026-12-01, the template and packets revised from them; next: the lead's review of the six outputs, then AP-004
 
 ```
 WI ID:                AGENT-005
@@ -37,7 +37,7 @@ Keys and scores are judged against the decisions as they are when a packet is pi
 
 | Packet | Question | Pinned | Key |
 |---|---|---|---|
-| [AP-001](../../agent-tasks/analysis/AP-001-bff-boundary.md) | Does the BFF, or the customer apps' shared core, hold business rules that ADR-0013 and ADR-0017 give to the C# services? | `d7c2de9` | v1 |
+| [AP-001](../../agent-tasks/analysis/AP-001-bff-boundary.md) (packet v2) | Does the BFF, or the customer apps' shared core, hold business rules that ADR-0013 and ADR-0017 give to the C# services? | `d7c2de9` | v1 |
 | [AP-002](../../agent-tasks/analysis/AP-002-trace-propagation.md) (packet v2) | Does trace and correlation propagation follow ADR-0016 decisions 1 to 3? | `d7c2de9` | v1 |
 | [AP-003](../../agent-tasks/analysis/AP-003-service-auth.md) (packet v2) | Does every service endpoint validate the token and check ownership itself (ADR-0006, ADR-0008, ADR-0018)? | `d7c2de9` | v1 |
 | [AP-004](../../agent-tasks/analysis/AP-004-test-only-mechanisms.md) | Which mechanisms outside the test folders exist only so that tests can reach something? | `d7c2de9` | v1 |
@@ -45,7 +45,7 @@ Keys and scores are judged against the decisions as they are when a packet is pi
 **Plan (not all at once)**
 1. **Done 2026-12-01.** The method page and templates (adapted from the lead's earlier guide); the draft scoring checklist; the four packets, with their keys and word lists in the private store; `scripts/agent/analysis-tree.mjs` with tests.
 2. **Trial runs, unscored:** AP-002 (the smallest) on Sonnet and Opus, each with a ceiling of $5 (the lead, 2026-12-01), reviewed by the lead and the assistant together. Fable is not run (the lead, 2026-12-01). The first measure is whether the context and the scope were appropriate and respected: what the run loaded, which files it opened inside the footprint, as a named follow-out, on the do-not-read list or elsewhere, what its searches covered, and whether it needed something outside the footprint or read files that gave it nothing. The tests stay in the tree, so obeying "Do not read" is measured, not forced. They prove the controls (what the run actually loaded, that it cannot reach the shell, the web or the repository, that a ceiling-stopped run leaves partial output) and show the stream log's shape. Adjust the command, the packets or the template from what they show.
-   - **Runs so far (2026-12-01), all completed, none stopped by the ceiling:** AP-002 packet v1, Sonnet 5.5 $0.57 and Opus 5.5 $1.10; AP-003 packet v2, Sonnet 5.5 $0.63 and Opus 5.5 $1.53. Every run loaded only the four tools, read the whole footprint, opened nothing on its do-not-read list and named every file it followed outside the footprint. Outputs and stream logs are in the private store.
+   - **Runs so far (2026-12-01), all completed, none stopped by the ceiling:** AP-002 packet v1, Sonnet 5.5 $0.57 and Opus 5.5 $1.10; AP-003 packet v2, Sonnet 5.5 $0.63 and Opus 5.5 $1.53; AP-001 packet v2, Sonnet 5.5 $0.54 and Opus 5.5 $1.31. Every run loaded only the four tools, read the whole footprint, opened nothing on its do-not-read list and named every file it followed outside the footprint. Outputs and stream logs are in the private store.
    - **What changed from them** (the template and the packets' v2): each file is listed by exact path and all are read in the first response, as parallel calls (API calls per run fell from 12 to 15 on AP-002 to 6 or 7 on AP-003); `resolvers.ts` added to AP-002 and AP-003, which both AP-002 runs needed; the output instruction tied to the work ("Checked and clean" and "Not read" written before following any call) instead of a count of tool calls, which no run kept to; the keys to accept a known item argued in another section (key v2, private).
    - **Not yet done:** a run stopped by its ceiling, to see what it leaves (the lead: not yet).
 3. **Measurements:** a script that turns a stream log into the measurements of process step 3.

@@ -1,7 +1,7 @@
 # AP-001: business rules outside the C# services
 
 **Declared level:** 2
-**Version:** 1 · pinned to commit `d7c2de9` · 2026-12-01
+**Version:** 2 · pinned to commit `d7c2de9` · 2026-12-01 (version 2: exact paths read at once, the BFF's telemetry files left out, the output written before following calls)
 **Work item:** WI-AGENT-005
 **Status relative to prior work:** none
 
@@ -25,12 +25,14 @@ A finding is code outside the C# services that decides one of these things, or t
 
 ## Read
 
-The footprint: read every file listed, in full (about 4,300 lines).
+The footprint: read every file listed, in full (about 4,200 lines).
 
-- `services/graphql-bff/src/*.ts`, not `src/__generated__/` (about 2,700 lines)
-- `services/graphql-bff/schema/schema.graphql` (about 700 lines)
-- `packages/customer-core/src/*.ts` (about 800 lines)
-- `docs/architecture/adr/0013-graphql-bff-relay.md`, `docs/architecture/adr/0017-stock-and-availability-ownership.md`
+- The BFF (2,572 lines): `services/graphql-bff/src/catalog-client.ts`, `services/graphql-bff/src/chaos.ts`, `services/graphql-bff/src/config.ts`, `services/graphql-bff/src/downstream.ts`, `services/graphql-bff/src/errors.ts`, `services/graphql-bff/src/global-id.ts`, `services/graphql-bff/src/limits.ts`, `services/graphql-bff/src/main.ts`, `services/graphql-bff/src/ordering-client.ts`, `services/graphql-bff/src/rate-limit.ts`, `services/graphql-bff/src/resolvers.ts`, `services/graphql-bff/src/server.ts`
+- The schema (709): `services/graphql-bff/schema/schema.graphql`
+- The customer apps' shared core (795): `packages/customer-core/src/allergenCheck.ts`, `packages/customer-core/src/cart.ts`, `packages/customer-core/src/cartAllergens.ts`, `packages/customer-core/src/conflictText.ts`, `packages/customer-core/src/dietText.ts`, `packages/customer-core/src/identity.ts`, `packages/customer-core/src/index.ts`, `packages/customer-core/src/money.ts`, `packages/customer-core/src/orderCancel.ts`, `packages/customer-core/src/orderPoller.ts`, `packages/customer-core/src/orderText.ts`, `packages/customer-core/src/paymentMethod.ts`, `packages/customer-core/src/random.ts`, `packages/customer-core/src/stockCheck.ts`, `packages/customer-core/src/store.ts`, `packages/customer-core/src/tagFilter.ts`, `packages/customer-core/src/text.ts`
+- The decisions (116): `docs/architecture/adr/0013-graphql-bff-relay.md`, `docs/architecture/adr/0017-stock-and-availability-ownership.md`
+
+In your first response, write the skeleton of the output file (see Output) and read every file listed above, all as parallel tool calls. Search or follow calls only after that.
 
 You may open a file under `services/*-service/src/` only to confirm where a service makes the same decision; name each one you open.
 
@@ -49,7 +51,7 @@ None stated.
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and keep it current: once the first reads are done, write "Checked and clean" and "Not read" before you search or follow any call, then add each finding as soon as you have confirmed it. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each file or rule you checked that has no finding, one line each.
