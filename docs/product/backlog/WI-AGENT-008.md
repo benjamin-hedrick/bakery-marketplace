@@ -1,4 +1,4 @@
-> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); next: the peer repositories' overlap (requirement 3), the destination options (D7) with the lead's notes, then the plan
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); requirement 3 (the peers' overlap, by name and size, read only) and the D7 options compared the same day: [D7 options](../../evidence/WI-AGENT-008/d7-options-2026-12-02.md) (recommended: `docs/history/` organized by kind now, one archive repository later, distilled lessons into the practice repositories separately); next: the lead's decision on D7, then the plan
 
 ```
 WI ID:                AGENT-008
