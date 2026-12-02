@@ -7,6 +7,9 @@
 // "Names it" means the file contains the id (`ORD-005` or `WI-ORD-005`) as a whole word. A test file that does not mention an id is not
 // counted, so the table shows where the link between a work item and its tests is missing; it does not prove coverage. Files come from
 // `git ls-files`, so the result is the same on every machine.
+//
+// When it is written (WI-AGENT-006 D3, the lead 2026-12-02): before each pull request (the pre-push skill) and at a reconcile, not on every
+// change. node-gates does not check it; the pipeline's docs job runs --check, so a pull request whose table was not regenerated fails there.
 import { execSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -57,7 +60,7 @@ const withNeither = done.filter((r) => !r.tests.length && !r.evidence.length);
 const lines = [
   '# Traceability: work item to tests to evidence',
   '',
-  `> **Status:** Generated · do not edit; \`node scripts/docs/traceability.mjs\` regenerates it and \`--check\` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under \`tests/\` and \`test/\` folders; evidence is \`docs/evidence/\`.`,
+  `> **Status:** Generated · do not edit; \`node scripts/docs/traceability.mjs\` regenerates it and \`--check\` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under \`tests/\` and \`test/\` folders; evidence is \`docs/evidence/\`. **Updated before each pull request and at a reconcile, not on every change:** between those, a newer banner, test or evidence record may not be shown here.`,
   '',
   `Of ${done.length} work items marked Done: ${withTests.length} are named by a test file, ${withEvidence.length} by an evidence record, ${withNeither.length} by neither.`,
   '',

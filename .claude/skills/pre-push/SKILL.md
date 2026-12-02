@@ -18,7 +18,7 @@ A commit is not a push. "Commit this", "save", "end the session" mean commit wit
 
 ## 2. Rebase on `origin/main`
 
-Rebase when the branch is behind. A conflict in a shared file (the register, spec banners that feed `STATUS.md`, `epic-catalog.md`, `mkdocs.yml`, `CLAUDE.md`, pipeline YAML) is the lead's call: stop and report it. After a rebase, regenerate `STATUS.md` and `TRACEABILITY.md` if specs, ADRs, the register or evidence changed.
+Rebase when the branch is behind. A conflict in a shared file (the register, spec banners that feed `STATUS.md`, `epic-catalog.md`, `mkdocs.yml`, `CLAUDE.md`, pipeline YAML) is the lead's call: stop and report it. Then regenerate `STATUS.md` and `TRACEABILITY.md` (`node scripts/docs/status.mjs`, `node scripts/docs/traceability.mjs`) and commit them if they changed: they are updated before each pull request, not on every change, and the pipeline's docs job fails when they are stale.
 
 ## 3. Choose the gates from the paths
 
@@ -26,7 +26,7 @@ List the changed paths with `git diff --name-only origin/main...HEAD`, then:
 
 | Changed | Gate |
 |---|---|
-| anything (always) | `node scripts/ci/node-gates.mjs --tests`: format, lint, typecheck of every Node project, the docs status, traceability, scripts index and link checks, the unit and script tests |
+| anything (always) | `node scripts/ci/node-gates.mjs --tests`: format, lint, typecheck of every Node project, the docs banner, scripts index and link checks, the unit and script tests; then `node scripts/docs/status.mjs --check` and `node scripts/docs/traceability.mjs --check` (the pipeline's table checks) |
 | anything (always) | `node scripts/ci/secret-scan.mjs`: gitleaks over the **committed** history in Docker, so commit first |
 | `services/**`, `tools/**` (.NET) | `dotnet format whitespace BakeryMarketplace.slnx --verify-no-changes` and `style`, the same for `tools/BakeryMarketplace.slnx`; then `node scripts/ci/linux-check.mjs` (the pipeline's .NET steps on Linux, from the committed tree) |
 | Redis or Cosmos adapters | their tests with `REDIS_CONNECTION_STRING=127.0.0.1:6379` and `COSMOS_CONNECTION_STRING` set and the containers up; a green run without them does not prove the real adapters |

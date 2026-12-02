@@ -115,8 +115,8 @@ Ports: 3000 customer web, 3100 queue display, 4000 mock BFF (browser suites), 41
 
 | Command | What it does |
 |---|---|
-| `node scripts/docs/status.mjs [--check]` | Regenerates `docs/product/backlog/STATUS.md` from the spec banners, ADRs and the register; `--check` fails when out of date. Run after changing a banner. |
-| `node scripts/docs/traceability.mjs [--check]` | Regenerates `TRACEABILITY.md` (which test files and evidence name each work item). |
+| `node scripts/docs/status.mjs [--check \| --banners]` | Regenerates `docs/product/backlog/STATUS.md` from the spec banners, ADRs and the register, before each pull request and at a reconcile (`WI-AGENT-006` D3); `--check` also fails when it is out of date (the pipeline); `--banners` checks the banners and headers only, after any banner change. |
+| `node scripts/docs/traceability.mjs [--check]` | Regenerates `TRACEABILITY.md` (which test files and evidence name each work item), before each pull request and at a reconcile; `--check` fails when it is out of date (the pipeline). |
 | `node scripts/docs/linkcheck.mjs . --fail-on-broken-links` | Broken relative links and backtick paths in the Markdown. |
 | `node scripts/docs/scripts-index.mjs [--check]` | Fails when a script under `scripts/` has no row on this page. |
 | `node scripts/docs/resume.mjs [--branch <name>] [--fetch] [--list] [--new-path]` | Where to pick up (`WI-AGENT-003`): the handoff of the latest session file in `docs/sessions/` for the branch (or the latest overall), and the git state now, including commits made after the head the handoff names. `--new-path` prints a fresh session file path. Reads only; `--fetch` runs `git fetch --prune` first. Format: `docs/sessions/README.md`. Tests: `node --test scripts/ci/tests/resume.test.mjs`. |
