@@ -81,3 +81,7 @@ The amendment's DEV row ("Application Insights, through the collector") is built
 ## Amendment 2026-11-23 (collector version)
 
 The collector image moved from `0.164.0` to `0.165.0` (`docker-compose.yml` and the default of `otel_collector_version`), because the first image scan found two high findings with fixes in `0.164.0`'s binary (`go-jose` and `golang.org/x/net`; register 240). With `0.165.0` run in Docker, `otelcol-contrib validate` accepts `local.yaml`, `local-jaeger.yaml` and `cloud.yaml` (with a dummy connection string), and the `azure_monitor` exporter is still Beta for traces, metrics and logs. Not shown: that spans reach Application Insights with `0.165.0` (that needs a deployed run).
+
+## Correction 2026-12-02 (a citation in the note of 2026-11-22)
+
+The note of 2026-11-22 cites register 36 for the C# services' need for `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. That hazard is register 82, item (1); register 36 is the Node tiers' hand-rolled OTLP export. Found by an analysis run of packet AP-002 (`WI-AGENT-005`), checked against the register, and applied through the reconcile of 2026-12-02 (R20261202-2). The note's text is left as written.
