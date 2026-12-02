@@ -1,46 +1,49 @@
-# Vision One-Pager
+# Vision
 
-> **Status:** Current · the principles were written 2026-09-07 and have not changed; the section "Where the product stands" is dated 2026-10-30 and is read against the code on 2026-11-08 in [scope](scope.md).
+> **Status:** Current · rewritten 2026-12-02 as a high-level, stable statement (the lead: a vision, a mission and an "about", with no current state or plan). The problem, the users, the value and the principles are the September 2026 originals, lightly trimmed. What is built and what is next is in the [plan](plan.md).
+
+## Vision
+
+Anyone with a food allergy or dietary need can order from the small bakery or coffee shop around the corner as confidently as from a big chain.
+
+## Mission
+
+A pickup-first marketplace that puts dietary safety at the centre of discovery, and gives small shops and home-based makers a simple, verified way to sell and run their orders.
+
+## About
+
+A marketplace connecting customers with local bakeries and coffee shops and with independent or homemade vendors: dietary preference matching, order customization, a live order queue for the vendor, and sponsored placement in search. Customers order ahead and pick up; delivery can be added later without reworking the core.
 
 ## Problem
 
-Generic delivery marketplaces optimize for speed and coverage, not for trust and discovery. Customers with allergies or specific dietary preferences face real friction — and real risk — ordering from small local bakeries and coffee shops that don't run sophisticated systems. Meanwhile, small shops and home-based food makers have no accessible path to reach these customers online without adopting a heavyweight POS or delivery-platform stack built for a different problem.
+Generic delivery marketplaces optimize for speed and coverage, not for trust and discovery. Customers with allergies or specific dietary preferences face real friction, and real risk, ordering from small local bakeries and coffee shops that don't run sophisticated systems. Meanwhile, small shops and home-based food makers have no accessible path to reach these customers online without adopting a heavyweight point-of-sale or delivery-platform stack built for a different problem.
 
 ## Who it's for
 
-- **Customers with dietary constraints** (allergies, preferences) who want to discover and order from local bakeries/coffee shops safely and confidently
-- **Small shops** (bakeries, coffee shops) who want simple digital storefront, ordering, and pickup management without adopting enterprise POS tooling
-- **Independent/home-based vendors** who want a legitimate, verified path to list and sell niche or homemade goods
+- **Customers with dietary constraints** (allergies, preferences) who want to discover and order from local bakeries and coffee shops safely and confidently.
+- **Small shops** (bakeries, coffee shops) who want a simple digital storefront, ordering and pickup management without enterprise point-of-sale tooling.
+- **Independent and home-based vendors** who want a legitimate, verified path to list and sell niche or homemade goods.
 
 ## Value proposition
 
-A pickup-first marketplace that puts dietary safety and preference-matching at the center of discovery, gives small and home-based vendors a low-friction path to reach real customers, and gives shop owners real-time order visibility without heavyweight tooling.
+A pickup-first marketplace that puts dietary safety and preference matching at the centre of discovery, gives small and home-based vendors a low-friction path to real customers, and gives shop owners real-time order visibility without heavyweight tooling.
 
-## What success looks like (feeds `okrs.md`)
+## What success looks like
 
-- Time-to-first-order for a newly onboarded vendor
-- Percentage of orders with zero allergy-related incidents (this is the north-star safety metric — see SLA)
-- Order cycle time: placed → ready for pickup
-- Vendor retention / repeat-listing rate
+The measures behind the [OKRs](okrs.md):
+- Time to first order for a newly onboarded vendor.
+- Share of orders with zero allergy-related incidents: the north-star safety measure.
+- Order cycle time, from placed to ready for pickup.
+- Vendor retention and repeat listing.
 
 ## Guiding principles
 
-1. **Dietary safety is first-class, not an afterthought.** Allergy/preference data is surfaced at browse, at customization, and at cart — not buried in a profile page.
-2. **Extensible by design.** Fulfillment, ranking, and payments are modeled so delivery, ad auctions, and other v2 capabilities can be added without reworking the core domain.
-3. **Small and home-based vendors are first-class actors**, not an edge case bolted onto a shop-centric model.
-4. **Ship a small, real thing before a big, theoretical one.** MVP scope beats speculative generality — see `docs/product/scope.md` for the explicit MVP line.
-5. **Zero trust: no security decision relies on network position alone.** Every service authoritatively validates its own auth and authorization, regardless of what sits in front of it (a gateway, a load balancer, an internal network boundary). This was an implicit assumption from early in the project that was never written down until ADR-0008 needed it explicitly — recorded here now so it's available to justify every future decision that touches it, instead of being rediscovered piecemeal. See `docs/architecture/adr/0006-auth-authz-model.md` and `docs/architecture/adr/0008-api-gateway.md`.
+1. **Dietary safety is first-class, not an afterthought.** Allergy and preference data is surfaced at browse, at customization and at cart, not buried in a profile page.
+2. **Extensible by design.** Fulfillment, ranking and payments are modelled so delivery, ad auctions and other later capabilities can be added without reworking the core domain.
+3. **Small and home-based vendors are first-class actors,** not an edge case bolted onto a shop-centric model.
+4. **Ship a small, real thing before a big, theoretical one.** A deliberate MVP line beats speculative generality.
+5. **Zero trust: no security decision relies on network position alone.** Every service validates its own authentication and authorization, whatever sits in front of it ([ADR-0006](../architecture/adr/0006-auth-authz-model.md), [ADR-0008](../architecture/adr/0008-api-gateway.md)).
 
-## Explicitly out of scope for v1
+## Non-goals, for now
 
-Delivery/dispatch, B2B ingredient-supplier flow, full ad-bidding platform, multi-region scale — each documented as a deferred decision (see ADRs), not simply omitted.
-
-## Where the product stands against these principles (read against the code 2026-11-08)
-
-Nothing is deployed and no customer has used it, so none of the success measures above has been measured (`docs/product/okrs.md`). Against the principles, in the local build:
-
-1. **Dietary safety first-class:** built locally and In review (2026-11-08). A closed allergen list owned by the catalog (ADR-0022), allergen flags and tags at browse and on the detail page, a customer's allergen profile, conflict warnings with an optional hide toggle on browse, detail and cart, an acknowledgement at checkout, and the allergens carried onto the order and shown on the vendor's order card, on the web and on Android (`TAG-*`, `PREF-001`, `SRCH-001`, `CUST-005` to `CUST-008`, `ORD-009`, `QUE-005`, `MOB-002`).
-2. **Extensible by design:** the fulfillment seam is built and `PickupFulfillment` runs behind it as its own event consumer (events only, ADR-0001, `ORD-003`, In review); delivery is not built. Payments sit behind an interface with a named stub, judging a saved payment method's token; ad auctions are not modelled beyond a flag.
-3. **Small and home-based vendors first-class:** the data model and the seed include both a shop and an independent vendor, and the vendor has a live queue screen with accept, decline, start, ready, hand over and cancel. There is no screen for managing listings and no onboarding flow (`VEN-001`, `VEN-002`).
-4. **Ship a small, real thing first:** slice 1 is the small real thing; see `docs/product/scope.md`.
-5. **Zero trust:** built. Every service validates tokens and ownership itself; one test gap is recorded (register item 85).
+Delivery and dispatch, a business-to-business ingredient-supplier flow, a full ad-bidding platform, and multi-region scale. Each is a deferred decision recorded in the ADRs, not an omission.
