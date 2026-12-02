@@ -5,7 +5,10 @@ head: 15676a5
 pushed: false
 work_items: [WI-SEC-004, WI-SEC-007, WI-AGENT-003, WI-AGENT-004, WI-AGENT-005, WI-AGENT-006, WI-AGENT-007, WI-AGENT-008, WI-AGENT-009, WI-AGENT-010, WI-ARCH-005, WI-OBS-001]
 register: [162, 201, 240, 244, 245, 246, 247]
-usage: not read
+relative_cost: 10.28
+api_minutes: 42
+lines_added: 1701
+lines_removed: 169
 ---
 
 # Session 2026-12-02T2211Z: security fixes, the planning and tracking reorganization, the first reconcile and the history move
@@ -68,4 +71,16 @@ All 2026-12-02, by the lead:
 
 ## Usage
 
-Not read: the lead has not pasted the usage screen yet.
+Figures copied by the lead from the Claude Code usage screen; approximate. Relative cost is the screen's cost divided by 2.00: a size, not a price.
+
+| Measure | Value |
+|---|---|
+| Relative cost | 10.28 |
+| API time | 42 minutes (41m 32s) |
+| Lines added / removed | 1,701 / 169 |
+| Main model | Opus 5.5: 12.1k input, 262.5k output, 52.2M cache read, 603.7k cache write; relative cost 10.28 |
+| Small model | Haiku 5.5: 1.9k input, 310 output; relative cost under 0.01 |
+| Requests and cache share | 254 requests; 99% of input tokens from the cache |
+| Cache misses | None; 2 expected rebuilds (compaction or tool-result clearing) |
+| Subagents | None |
+| Skills' share of usage (last 24 hours, this computer) | `session-close` 5%, `reconcile` 5%, `pre-push` 2% |
