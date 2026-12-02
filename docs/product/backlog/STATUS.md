@@ -6,16 +6,16 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 
 ## Work items
 
-131 specs.
+134 specs.
 
 | Status | Count |
 |---|---|
-| Done | 58 |
-| In progress | 13 |
+| Done | 59 |
+| In progress | 12 |
 | In review | 38 |
 | Built | 2 |
-| Ready | 2 |
-| Proposed | 5 |
+| Ready | 3 |
+| Proposed | 7 |
 | Deferred | 11 |
 | Superseded | 2 |
 
@@ -49,8 +49,8 @@ Superseded and obsolete items are not counted.
 | EPIC-QUALITY-EVIDENCE | 2 of 10 | CHAOS-001, CHAOS-002, CHAOS-003, CHAOS-004, CHAOS-005, CHAOS-006, MOB-003, QA-001, QA-002, QA-003 |
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
-| EPIC-REPO-OPS | 2 of 11 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, AGENT-007, AGENT-008, DOC-001, EVID-001, REPO-003 |
-| EPIC-SEARCH | 0 of 1 | SRCH-001 |
+| EPIC-REPO-OPS | 3 of 13 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, AGENT-007, AGENT-008, AGENT-009, AGENT-010, DOC-001, EVID-001, REPO-003 |
+| EPIC-SEARCH | 0 of 2 | ARCH-005, SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
 | EPIC-TAGS | 0 of 5 | TAG-001, TAG-002, TAG-003, TAG-004, TAG-005 |
@@ -66,16 +66,19 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | EPIC-REPO-OPS | Done | enabled for the repository's sessions in `.claude/settings.json` (the lead, 2026-11-30); tests, a live check and plugin evals on two models: [evidence](../../evidence/WI-AGENT-001/plugin-evals-2026-11-30.md). Not run in the pipeline |
 | [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | EPIC-REPO-OPS | Done | both skills built and evaluated on two models, every check passed with the skill ([evidence](../../evidence/WI-AGENT-002/skill-evals-2026-11-30.md)); the memory notes they replace removed or trimmed 2026-11-30 after the lead's review; `session-close` since reworked under `WI-AGENT-003`, which re-evaluates it; first live use of each skill still to record (open point) |
 | [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | EPIC-REPO-OPS | In progress | step 1 built 2026-11-30 (the session file format in `docs/sessions/README.md`, `scripts/docs/resume.mjs`, the adjusted `session-close`, the `CLAUDE.md` line, the first session file); remaining: step 2 (a fresh resume on another model, the eval cases), step 3 (the cost view and the freeze), step 4 (decided then) |
-| [AGENT-004](WI-AGENT-004.md) | Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`); remaining: step 3 (seeing the rules load in a fresh session) |
+| [AGENT-004](WI-AGENT-004.md) | Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory | EPIC-REPO-OPS | Done | 2026-12-02: step 3 seen (`.claude/rules/front-door.md` and `docs.md` loaded into a session on `feature/security-fixes-and-reorg` when files under their paths were read or edited; accepted by the lead through the reconcile of 2026-12-02, R20261202-1). Step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`) |
 | [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); step 2 under way: all four packets run on Sonnet and Opus 2026-12-01, AP-002 twice, the template and packets revised from them; next: the lead's review of the outputs |
-| [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); next: the draft plan and the D3, D6 and D7 options, nothing moved yet |
+| [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); the D6 design drafted the same day ([`working-cycle.md`](../../method/working-cycle.md), Draft), the lead's answers on it, and the reconcile step built (the `reconcile` skill, `scripts/docs/reconcile.mjs`, two eval cases not yet run) with the grooming and release checklists; next: the D7 options, nothing moved yet |
 | [AGENT-007](WI-AGENT-007.md) | The evals in one folder ready to become their own repository; packet v3; a baseline eval of CLAUDE.md | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: separate the eval work into one folder that can become its own repository, make packet v3 without the batch read, and eval `CLAUDE.md` before it changes again; the folder's layout and the `CLAUDE.md` eval cases are the lead's to agree |
-| [AGENT-008](WI-AGENT-008.md) | Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); next: the peer repositories' overlap (requirement 3), the destination options (D7) with the lead's notes, then the plan |
+| [AGENT-008](WI-AGENT-008.md) | Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap | EPIC-REPO-OPS | In progress | written 2026-12-02 from the lead's direction the same day; requirements 1, 2 and 4 done the same day as a first pass (metadata, banners and links; no file read in full): [inventory](../../evidence/WI-AGENT-008/inventory-2026-12-02.md); requirement 3 (the peers' overlap, by name and size, read only) and the D7 options compared the same day: [D7 options](../../evidence/WI-AGENT-008/d7-options-2026-12-02.md) (recommended: `docs/history/` organized by kind now, one archive repository later, distilled lessons into the practice repositories separately). **D7 decided by the lead the same day:** the recommendation accepted, the archive repository private (not linked from this one), the layout approved, and the move made: `docs/history/` organized into `project/`, `sessions/`, `ai-usage/` and `september-2026/`, with the usage records and the reconciliation records moved in (82 files; links rewritten, none broken). Next: the lesson-mining pass (requirement 2, reading the history in full), then the later moves as their decisions land (the retired plans, the gap catalog, the register) |
+| [AGENT-009](WI-AGENT-009.md) | Sizing and delegating AI-paced work: new measures, the delegation decision, and the line between a work item and a delegation packet | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: keep relative sizing, and work out new measures and a process for AI-paced work (whether and how to delegate, what context is passed, what access is allowed), re-examining the line between a work item and a delegation packet against the evidence collected |
+| [AGENT-010](WI-AGENT-010.md) | The guard hook also denies multi-line scripts passed inline to an interpreter, and here-strings | EPIC-REPO-OPS | Ready | written 2026-12-02 from the reconcile of 2026-12-02 (R20261202-5, approved by the lead); the extension the lead decided on 2026-12-01 as an open point of `WI-AGENT-001`, which is Done |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
 | [ARCH-003](WI-ARCH-003.md) | Data Model / API Contracts (per service) | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/data-model-api-contracts.md` |
 | [ARCH-004](WI-ARCH-004.md) | Formal Event-Storming Session Output | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/ddd/event-storming.md` |
+| [ARCH-005](WI-ARCH-005.md) | Search and discovery: the target-state design and its low-cost local and MVP implementation | EPIC-SEARCH | Proposed | written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause |
 | [AUTH-001](WI-AUTH-001.md) | JWT validation middleware + resource-ownership helper (/tools/auth-middleware equivalent) | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.Auth` and `tools/tests/BakeryMarketplace.Auth.Tests` |
 | [AUTH-002](WI-AUTH-002.md) | Per-service resource-ownership check pattern + reference application | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.Auth/ResourceOwnershipHandler.cs` and its tests |
 | [AUTH-005](WI-AUTH-005.md) | Local mock OIDC issuer — token minting + PKCE authorization-code flow | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.MockOidcHost` and the `MockOidc*` tests in `tools/tests/BakeryMarketplace.Auth.Tests` |
@@ -230,7 +233,7 @@ Accepted: 23 · Superseded: 1
 
 ## Open-items register
 
-245 numbered items in `docs/governance/open-items-register.md` (highest number 245).
+247 numbered items in `docs/governance/open-items-register.md` (highest number 247).
 
 | Type | Count |
 |---|---|
@@ -239,9 +242,9 @@ Accepted: 23 · Superseded: 1
 | Defect | 29 |
 | Deferred scope | 26 |
 | Verification gap | 24 |
+| Process | 24 |
 | Limitation | 23 |
-| Process | 23 |
-| Documentation drift | 11 |
+| Documentation drift | 12 |
 | Other | 10 |
 | Tracking | 8 |
 | Risk | 5 |
@@ -250,6 +253,6 @@ Accepted: 23 · Superseded: 1
 |---|---|
 | Deferred | 15 |
 | Resolved | 130 |
-| Accepted | 8 |
+| Accepted | 9 |
 | Tracking | 14 |
-| Open | 78 |
+| Open | 79 |
