@@ -8,13 +8,13 @@ The one plan for the product: the releases, what each delivers, the milestones a
 
 ## Releases
 
-Releases are cumulative. R1 and R2 are retroactive: they name what was already built, so the history has a shape and the next target has a baseline.
+Releases are cumulative. R1 and R2 are retroactive: they name what was already built, so the history has a shape and the next target has a baseline. **A release ends with a git tag on its last commit** (the lead, 2026-12-02; the tag step joins the working cycle in `WI-AGENT-006`, and pushing a tag is the lead's). The tags `r1` and `r2` are not yet made.
 
 | Release | Theme | State | Ends at |
 |---|---|---|---|
-| **R1** | **Runnable locally:** one customer journey end to end on a developer machine | Built, 2026-10-29 | `a79531c2` ("slice 1 is complete"; the pipeline run of that day passed). Proposed tag `r1` |
-| **R2** | **Extended and testable:** both sides of an order, dietary safety, an Android app, and the test, chaos, security and deployment machinery that shows it works | Built; 38 of its work items still In review | Proposed: `main` once the In review items are reviewed, or accepted as they are (open point 1). Proposed tag `r2` |
-| **R3** | **Proposed: a two-sided marketplace without the seed script, on a reviewed baseline** | Not started | The milestones under R3 below |
+| **R1** | **Runnable locally:** one customer journey end to end on a developer machine | Complete, 2026-10-29 | `a79531c2` ("slice 1 is complete"; the pipeline run of that day passed); tag `r1` |
+| **R2** | **Extended and testable:** both sides of an order, dietary safety, an Android app, and the test, chaos, security and deployment machinery that shows it works | Complete (the lead, 2026-12-02): the functional scope is met; the adjustments and minor defects the 38 In review items may still need are accepted and handled in M6 | `1e1d4780` (`main` on 2026-12-02); tag `r2` |
+| **R3** | **A two-sided marketplace without the seed script, on a reviewed baseline** | Not started; M6 and M7 agreed (the lead, 2026-12-02) | The milestones under R3 below |
 | **Later** | MVP-lite remainder, the go-live pass, then the deferred extensions | Not started | Re-planned at grooming |
 
 ### R1: runnable locally (retroactive)
@@ -33,21 +33,22 @@ On top of R1:
 - **Shown to work:** browser sessions on the server (ADR-0019), rate limits, a threat model, a soak, a ZAP scan, a dependency audit and image scan; seeded chaos scenarios that found and fixed defects (ADR-0024); the listing cache; tracing across the web server, the BFF, ordering and catalog; the deployment path run against a DEV environment on Azure through the pipelines, then torn down (ADR-0020).
 **Milestones:** M4 preferences and dietary filtering; the vendor queue and screens (the built part of M5's area). **Not in R2:** vendor onboarding, the admin console, a real payment, reviews, sponsored placement, a deployment that stays up.
 
-### R3 (proposed): a two-sided marketplace without the seed script, on a reviewed baseline
+### R3: a two-sided marketplace without the seed script, on a reviewed baseline
 
-The largest product gap is that a vendor exists only because the seed script made one, and verification is a seeded event (vision principle 3). Proposed milestones, in order:
+The largest product gap is that a vendor exists only because the seed script made one, and verification is a seeded event (vision principle 3). Milestones, in order (agreed by the lead, 2026-12-02):
 
 | Milestone | A person can | Work (existing specs or epics) |
 |---|---|---|
 | **M6 Reviewed baseline** | Trust R2: the In review items decided, the design and code reviewed area by area, the findings tracked | Register 244, the 38 In review items, the open register items moved to issues (`WI-AGENT-006`) |
-| **M7 Vendor self-service** | Sign up as a vendor, submit for verification, manage listings and stock in the browser | `VEN-001`, `VEN-002` (Ready), `CAT-007`, `CAT-008` (built) |
-| **M8 Verification by an admin** | An admin approves or rejects a vendor and moderates a listing | `EPIC-ADMIN` (`ADM-001`, `ADM-002`, `ADM-003`: catalog lines, no spec); `admin-service` is an empty scaffold |
+| **M7 Vendor self-service** | Apply as a vendor, be verified, manage listings and stock in the browser | `VEN-001` (the vendor profile and application), `VEN-002` (the verification workflow: `Pending` to `Verified` or `Suspended`, an admin API with the Admin role, and the `VendorVerified` and `VendorSuspended` events), both Ready and both needing `admin-service` built from its scaffold; `CAT-007`, `CAT-008` (built) |
 
-Not proposed for R3, to keep it small: free-text search, sponsored placement, reviews, a real payment (each in Later).
+**Deferred to Later (the lead, 2026-12-02): the admin's screens** (`ADM-001` a vendor verification queue, `ADM-002` listing moderation; catalog lines, no spec). M7 does not need them: an admin verifies a vendor through `VEN-002`'s API.
+
+**Under review: whether search joins R3** (open point 3). Not in R3 so far, to keep it small: sponsored placement, reviews, a real payment (each in Later).
 
 ### Later
 
-- **MVP-lite remainder** (scope's legend): sponsored placement as a flag, reviews, a real payment (`PAY-001`, Stripe Connect; a catalog line with no spec, needing a design pass and ADR-0005's amendment), free-text search.
+- **MVP-lite remainder** (scope's legend): the admin's screens (`ADM-001`, `ADM-002`), sponsored placement as a flag, reviews, a real payment (`PAY-001`, Stripe Connect; a catalog line with no spec, needing a design pass and ADR-0005's amendment), free-text search.
 - **Go-live pass** (the project plan's phase 7): SLOs measured, monitoring wired, more runbooks, an incident drill and postmortem (`LAUNCH-002`), one feature-flagged iteration; feature flags, data privacy and deletion, backup and recovery (`EPIC-FEATURE-FLAGS`, `EPIC-DATA-PRIVACY`, `EPIC-BACKUP-DR`).
 - **Deferred, each with its trigger in the ADRs:** delivery and dispatch (the seam exists, ADR-0001), the ad-bidding platform, the B2B supplier flow, multi-region scale, refunds and chargebacks, vendor staff accounts, iOS.
 
@@ -65,8 +66,8 @@ Every product feature, the scope label it was given in September 2026 ([scope](s
 | Notifications and background processing | MVP | Built locally, no real provider | R2 |
 | Android customer app | (not in the September scope) | Built (In review) | R2 |
 | Vendor listing and stock management | (not in the September scope) | Built (In review) | R2 |
-| Vendor onboarding and verification | MVP | Stub: seeded vendors, a seeded verification event | R3 (proposed) |
-| Admin and moderation console | MVP-lite | Not started | R3 (proposed) |
+| Vendor onboarding and verification | MVP | Stub: seeded vendors, a seeded verification event | R3 (M7) |
+| Admin and moderation console | MVP-lite | Not started | Later |
 | Payments and vendor payouts | MVP-lite | Stub; saved payment methods built | Later |
 | Sponsored placement in search | MVP-lite | Not started | Later |
 | Reviews and trust | MVP-lite | Not started | Later |
@@ -103,12 +104,12 @@ Read in full for this draft: [vision](vision.md), [scope](scope.md), [roadmap](r
 
 ## Open points
 
-1. **R2's end:** tag `main` as it is, or after the 38 In review items are reviewed (they are R2's work, so the reviews may be M6's first step instead).
-2. **Tags:** whether R1 and R2 get git tags (pushing a tag is the lead's).
-3. **R3's content:** the three milestones, their order, and whether M8 (admin) belongs in R3.
-4. **Points and dates:** none here; the slice 1 estimates are history. Whether R3 is sized at grooming.
-5. **`vision.md`'s "where the product stands"** section duplicates this plan's state; keep it or point here.
+1. [x] **R2's end. Resolved 2026-12-02:** complete at `main` as it is; the In review items' follow-ups go to M6.
+2. [x] **Tags. Resolved 2026-12-02:** yes, and tagging becomes a step of the working cycle (`WI-AGENT-006`).
+3. [ ] **R3's content:** M6 and M7 agreed and the admin's screens deferred (2026-12-02); open: whether search joins R3.
+4. [ ] **Sizing R3:** whether its work items get a relative size at grooming (S, M or L, the field the work item template already has), and whether a milestone is then cut to fit. No points and no dates either way.
+5. [ ] **`vision.md`:** the lead (2026-12-02): keep it high level and aspirational (a vision, a mission statement, an "about"), with no current state or plan; its "where the product stands" section leaves. The rewrite is reviewed separately.
 
 ## Revision log
 
-- 2026-12-02: first draft from the sources above (`WI-AGENT-006` D4, D5).
+- 2026-12-02: first draft from the sources above (`WI-AGENT-006` D4, D5); the same day, the lead's answers: R2 complete, release tags, M6 and M7 agreed, the admin's screens deferred.
