@@ -20,7 +20,7 @@ Releases are cumulative. R1 and R2 are retroactive: they name what was already b
 ### R1: runnable locally (retroactive)
 
 A customer signs in with the mock issuer, browses seeded listings with stock, customizes an item, chooses a pickup window, places a test order (the payment is a named stub: no money moves) and sees it Placed or Confirmed. The local stack is Docker Compose (Redis Streams, the Cosmos emulator, the mock issuer), three C# services, the GraphQL BFF and the customer web app; the real-stack journeys run locally and in the pipeline.
-**Milestones:** M1 environment up, M2 backend walking skeleton, M3 browser-visible demo (all three in [`demo-milestones.md`](demo-milestones.md)). **Record:** [`docs/evidence/slice-1/`](../evidence/slice-1/), the [slice 1 documents](../management/slice-1/).
+**Milestones:** M1 environment up, M2 backend walking skeleton, M3 browser-visible demo (all three in [`demo-milestones.md`](demo-milestones.md)). **Record:** [the slice 1 findings](../evidence/slice-1/findings.md), the [slice 1 status](../management/slice-1/01-project-status.md) and the documents beside it.
 
 ### R2: extended and testable (retroactive)
 
@@ -106,9 +106,9 @@ Read in full for this draft: [vision](vision.md), [scope](scope.md), [roadmap](r
 
 1. [x] **R2's end. Resolved 2026-12-02:** complete at `main` as it is; the In review items' follow-ups go to M6.
 2. [x] **Tags. Resolved 2026-12-02:** yes, and tagging becomes a step of the working cycle (`WI-AGENT-006`).
-3. [ ] **R3's content:** M6 and M7 agreed and the admin's screens deferred (2026-12-02); open: whether search joins R3.
-4. [ ] **Sizing R3:** whether its work items get a relative size at grooming (S, M or L, the field the work item template already has), and whether a milestone is then cut to fit. No points and no dates either way.
-5. [ ] **`vision.md`:** the lead (2026-12-02): keep it high level and aspirational (a vision, a mission statement, an "about"), with no current state or plan; its "where the product stands" section leaves. The rewrite is reviewed separately.
+3. [ ] **R3's content:** M6 and M7 agreed and the admin's screens deferred (2026-12-02). Search: its target state is designed first (`WI-ARCH-005`, register 246), and the release that builds it is decided after; the lead's aim is to close the design gap and learn from it, not to pull search into R3.
+4. [x] **Sizing. Resolved 2026-12-02:** relative sizing (S, M, L) continues; new measures for AI-paced work (usage, unattended risk, quality risk) and the delegation decision are worked out in `WI-AGENT-009`. No points and no dates.
+5. [x] **`vision.md`. Resolved 2026-12-02:** rewritten high level (vision, mission, about, problem, users, value, success measures, principles, non-goals), with no current state or plan.
 
 ## Revision log
 
