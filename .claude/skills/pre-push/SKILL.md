@@ -15,6 +15,7 @@ A commit is not a push. "Commit this", "save", "end the session" mean commit wit
 - Whether the branch is already on the remote: `git ls-remote --heads origin <branch>`. An un-pruned `origin/...` ref is not proof; say only what `ls-remote` shows.
 - Whether a pull request is open or under review for this branch: `gh` is not signed in here, so **ask the lead** unless they already said. Do not push to a branch with an open or reviewed pull request unless the lead asks for that push.
 - If the push ends the session, the session's usage record comes first (the `session-close` skill), so the gates below cover its commit too.
+- A reconcile is **expected, not required**, before a pull request (`docs/method/working-cycle.md`): if `node scripts/docs/reconcile.mjs` lists session files on this branch that no reconcile record covers, say so in the report and offer the `reconcile` skill. Never block the push on it.
 
 ## 2. Rebase on `origin/main`
 

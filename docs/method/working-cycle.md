@@ -1,6 +1,6 @@
 # The working cycle: separate steps, combined by cadence
 
-> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6), for the lead's review. Nothing here is built yet beyond the session close; the tracker is GitHub Issues (D1) and not yet set up. The lead's starting cadence: not every session; a reconcile before each pull request; grooming weekly.
+> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6); the lead's answers on the open points the same day. Built: the session close, and the reconcile (the `reconcile` skill and `scripts/docs/reconcile.mjs`; its evals not run yet). Not built: apply (waits for the tracker, GitHub Issues, D1) and roll-off (waits for the destination, D7). The lead's starting cadence: not every session; a reconcile expected before each pull request; grooming weekly.
 
 The cycle that keeps the plan, the tracker and the repository current is split into **separate steps**. Each step has one job, its own inputs and outputs, its own trigger, and leaves its own record, so each can run alone, be repeated safely, and be audited. **Which steps run together is decided separately** (the cadences below), as a process and audit choice, and can change without changing the steps.
 
@@ -23,7 +23,7 @@ Generated tables (`STATUS.md`, `TRACEABILITY.md`) are refreshed before each pull
 - **Session file** (`docs/sessions/`): as now. A session never edits another's file, so **coverage is recorded in the reconcile record** (the files it covers), not by marking the session file.
 - **Reconcile record:** the period and branch it covers; the session files and commits it read; done, in progress, blocked; decisions waiting on the lead; surprises and mistakes; candidate lessons; **proposed changes**, each with an id (`R<date>-<n>`): a new issue, a status change, a closure, or a plan impact for grooming; after step 2, the applied list.
 - **Grooming record:** the inputs read; the decisions (rank, split, size and the `WI-AGENT-009` measures, milestone, close); the tracker changes, with ids (`G<date>-<n>`); any plan impact for step 5.
-- Where the records live (proposed): `docs/coordination/`, one file per record, named by date and kind. They roll off with the session files (step 3).
+- Where the records live: `docs/coordination/<YYYY-MM>/<YYYY-MM-DD>T<HHMM>Z-<kind>-<branch slug>-<4 hex>.md` (`node scripts/docs/reconcile.mjs --new-path reconcile|grooming`). They stay in the repository to start (the lead, 2026-12-02), unless a GitHub feature (Projects, items) replaces them when the tracker is set up; session files roll off (step 3).
 
 ## The cadences (combinations of steps)
 
@@ -44,17 +44,37 @@ Other combinations the design allows, not chosen: a reconcile at every session c
 - **A step that cannot run says so and stops** (for example, the tracker unreachable or `gh` not signed in): the reconcile still runs and its changes wait for step 2.
 - **Delegated and unattended runs** are inputs to a reconcile like session files: their outputs and logs are read, and their findings become proposed changes, not direct tracker writes.
 
-## To build, after the lead's review
+## Grooming checklist (step 4)
 
-1. The reconcile step as a skill, with evals like the `pre-push` skill's (`WI-AGENT-002`).
-2. The apply step, once the tracker exists (D1).
-3. The roll-off step, once the destination exists (D7, `WI-AGENT-008`).
-4. A grooming checklist; the release checklist with the tag.
-5. `docs/sessions/README.md`, `document-lifecycles.md` and `CLAUDE.md` updated to name the records.
+Together, with the lead deciding. Write the record at `node scripts/docs/reconcile.mjs --new-path grooming`.
+
+1. **Inputs:** the reconcile records since the last grooming (their proposed changes and plan impacts), the open issues (once the tracker exists; until then the specs' banners and the register's Open items), `plan.md`'s current milestone, and any feedback since: eval results, reviews (register 244), analysis, market or scope changes.
+2. **Decide each proposed change:** accept, change or drop. Accepted tracker changes get a `G<date>-<n>` id for step 2.
+3. **Rank** the next milestone's items; **split** any too large to finish and check in one branch.
+4. **Size** each item about to start: the relative size (S, M, L) and, once `WI-AGENT-009` defines them, its usage, unattended-risk and quality-risk measures and the delegation decision.
+5. **Ready:** an item starts only when its spec meets the definition of ready (`docs/process/definition-of-ready.md`).
+6. **Plan impact:** if a milestone or release changes, note it for step 5; grooming does not edit `plan.md` itself.
+7. **Close:** the record lists the decisions and the tracker changes; the lead commits it.
+
+## Release checklist (step 6)
+
+1. Every milestone of the release is met in `plan.md` (or the lead accepts the release with named follow-ups, as for R2).
+2. A reconcile covers every session on the release's branches.
+3. Release notes: written from the reconcile records since the last release (what was built, with links to the evidence; the follow-ups), in the tag's annotation or a release page.
+4. The tag: `git tag -a r<n> <commit> -F <notes file>` on the release's last commit. **The lead pushes it** (`git push origin r<n>`); the assistant never pushes a tag.
+5. `plan.md`: the release's state, the commit and the tag; a revision-log line.
+6. Then apply (step 2) and roll-off (step 3) for what the release covered.
+
+## Still to build
+
+1. The apply step, once the tracker exists (D1); it is also where approvals are worked out (open point 2).
+2. The roll-off step, once the destination exists (D7, `WI-AGENT-008`).
+3. A run of the reconcile skill's evals (`.claude/skills/reconcile/evals/`, run as in `WI-AGENT-002`).
+4. `CLAUDE.md`'s resume line to name the reconcile, after its baseline eval (`WI-AGENT-007`).
 
 ## Open points
 
-1. Whether a pull request requires a reconcile (a hard check in `pre-push`) or only expects one.
-2. Approval of applied changes: the whole record at once, or change by change.
-3. The records' folder name (`docs/coordination/` proposed).
-4. Whether the reconcile and grooming records roll off, or a short summary of each stays as the project's visible history.
+1. [x] **A reconcile before a pull request is expected, not required** (the lead, 2026-12-02): depending on the work, a pull request, or even a deploy, may go ahead first. `pre-push` reminds; it does not block.
+2. [ ] **Approval of applied changes:** worked out at approval time, when the apply step exists (the lead, 2026-12-02: not pictured well enough to lock in).
+3. [x] **The folder:** `docs/coordination/` for now (the lead, 2026-12-02); adjusted as the process is reconciled with the tools, coordination and evidence.
+4. [x] **The records stay to start** (the lead, 2026-12-02), unless GitHub Projects or items replace them; revisit when the tracker is set up.

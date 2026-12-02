@@ -22,6 +22,7 @@ It prints the handoff of the latest session file for the branch you are on (or t
 - **One session, one file.** Write it at the end of the session (the `session-close` skill), and update the same file if the session goes on or the usage figures come later. Never edit another session's file; correct an earlier file's mistake in your own.
 - **The handoff stands alone.** A session with only the repository must be able to continue from it: the branch and head, pushed or not, the gates run on that head with their results, what is owed before a push, the decisions waiting for the lead, and the next step.
 - **A mistake or a finding that needs action** also becomes its own item in `docs/governance/open-items-register.md`; the session file names it.
+- **A reconcile reads them** (the `reconcile` skill, `docs/method/working-cycle.md`): its record in `docs/coordination/` lists the session files it covers, so a session file is never marked as reconciled.
 - **Lessons are candidates.** They are promoted to `docs/method/lessons.md`, with an `L-` number, only in an occasional review.
 - **Archiving** (later, `WI-AGENT-003` step 4) moves whole month folders to `docs/history/sessions/`; `resume.mjs` reads both.
 

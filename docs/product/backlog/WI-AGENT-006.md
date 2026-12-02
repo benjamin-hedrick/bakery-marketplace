@@ -1,4 +1,4 @@
-> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); the D6 design drafted the same day ([`working-cycle.md`](../../method/working-cycle.md), Draft); next: the lead's review of the D6 design, then the D7 options, nothing moved yet
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); the D6 design drafted the same day ([`working-cycle.md`](../../method/working-cycle.md), Draft), the lead's answers on it, and the reconcile step built (the `reconcile` skill, `scripts/docs/reconcile.mjs`, two eval cases not yet run) with the grooming and release checklists; next: the D7 options, nothing moved yet
 
 ```
 WI ID:                AGENT-006
