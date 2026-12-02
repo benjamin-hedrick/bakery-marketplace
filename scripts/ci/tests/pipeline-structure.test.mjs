@@ -84,6 +84,11 @@ describe('azure-pipelines.yml (the pull-request checks)', () => {
       'the scan step is marked continueOnError until the lead makes it blocking',
     );
     assert.match(job, /PublishPipelineArtifact@1[\s\S]*artifact: image-scan/);
+    assert.match(
+      job,
+      /- script: df -h \/ && docker system df\n\s+displayName: [^\n]+\n\s+condition: succeededOrFailed\(\)/,
+      'the disk use is logged after the scan',
+    );
   });
 
   test('has no Azure service connection and no deploy step: pull-request runs reach nothing in Azure', () => {
