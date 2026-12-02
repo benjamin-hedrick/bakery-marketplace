@@ -43,7 +43,7 @@
 
 ## AI usage
 
-The folder `ai-usage/` holds one record per Claude Code session (for example [the first](ai-usage/ai-usage-2026-10-31.md)): the figures copied from the usage screen at the end of the session, shown as a relative cost (the screen's figure divided by a base of 2.00, never money), with notes on how to read them. The table of every session, and the only place their figures are summed, is [What the sessions cost](../method/ai-collaboration.md#what-the-sessions-cost).
+The usage records, one per Claude Code session from 2026-10-31 to 2026-11-30, moved to `docs/history/ai-usage/` on 2026-12-02 (for example [the first](../history/ai-usage/ai-usage-2026-10-31.md)); sessions since then record usage in their session file (`docs/sessions/`). Each record holds the figures copied from the usage screen at the end of the session, shown as a relative cost (the screen's figure divided by a base of 2.00, never money), with notes on how to read them. The table of every session, and the only place their figures are summed, is [What the sessions cost](../method/ai-collaboration.md#what-the-sessions-cost).
 
 ## Per work item
 

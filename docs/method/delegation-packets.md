@@ -1,6 +1,6 @@
 # Delegation packets: levels, rules and lifecycle
 
-> **Status:** Current · 2026-12-01 (`WI-AGENT-005`). Adapted into this repository from the lead's earlier delegation-packet guide (October 2026); the September packets in [`docs/history/sept-2026-delegation/`](../history/sept-2026-delegation/README.md) predate it.
+> **Status:** Current · 2026-12-01 (`WI-AGENT-005`). Adapted into this repository from the lead's earlier delegation-packet guide (October 2026); the September packets in [`docs/history/september-2026/delegation/`](../history/september-2026/delegation/README.md) predate it.
 
 A delegation packet hands one decided, bounded unit of work to an agent: a fresh session, another model or another tool. A work item ([template](work-item-template.md)) is the planning record; a packet is the brief made from it for one handoff ([context completeness](context-completeness.md), "Delegate"). Two kinds:
 

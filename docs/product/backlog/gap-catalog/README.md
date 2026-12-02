@@ -11,4 +11,4 @@ Each row has a **State** (Done, Partly, Open, Dropped) and a **Tracked in** colu
 
 The review also proposed a competitive scan, a monetization model, a RACI and a team plan (the end of the target map): those are `WI-PROD-002`, `WI-PROD-003`, `WI-MGMT-003` and `WI-MGMT-006`. Product breadth beyond the first slice (real payments, notifications, vendor onboarding, the admin console, reviews, advertising) is in the epic catalog and is not part of this catalog.
 
-The closing record of the review, with the disposition of every other finding, is `docs/history/review-2026-10/closing-record.md`.
+The closing record of the review, with the disposition of every other finding, is `docs/history/project/review-2026-10/closing-record.md`.

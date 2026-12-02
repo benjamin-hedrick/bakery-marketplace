@@ -4,7 +4,7 @@
 
 Implementation-approach documents for the portfolio vertical slice (Next.js SSR → GraphQL BFF → C# services, with CI, tracing and test evidence). Adopted 2026-10-26.
 
-**Source-of-truth rules**: ADRs own decisions (ADR-0012 to ADR-0016); these plans own the implementation approach; API/schema contracts own actual behavior; work items (`WI-PORT-*`, `EPIC-PORTFOLIO-SLICE.md`) own task acceptance; commit messages, pull request text, `docs/evidence/` and the register record what actually happened (`docs/history/ACTIVITY-LOG.md` takes no new entries). Avoid duplicate or contradictory copies.
+**Source-of-truth rules**: ADRs own decisions (ADR-0012 to ADR-0016); these plans own the implementation approach; API/schema contracts own actual behavior; work items (`WI-PORT-*`, `EPIC-PORTFOLIO-SLICE.md`) own task acceptance; commit messages, pull request text, `docs/evidence/` and the register record what actually happened (`docs/history/project/ACTIVITY-LOG.md` takes no new entries). Avoid duplicate or contradictory copies.
 
 | File | Purpose | State (2026-11-08) |
 |---|---|---|

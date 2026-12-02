@@ -5,7 +5,7 @@
 > - **Node:** `engines` in both packages say Node 24 or later; there is no `.nvmrc` and the exact LTS pin is open. The proof ran on 25.9.
 > - **Workspaces:** no root `package.json` or workspace exists; `apps/web-customer` and `services/graphql-bff` are separate packages with their own lockfiles.
 > - **Local trace viewer:** the Aspire dashboard is the default viewer; Jaeger is an opt-in compose profile (ADR-0016 amendment, 2026-10-28).
-> - **Evidence artifacts:** `docs/history/ACTIVITY-LOG.md` takes no new entries; use commit messages, pull request text, `docs/evidence/` and the register.
+> - **Evidence artifacts:** `docs/history/project/ACTIVITY-LOG.md` takes no new entries; use commit messages, pull request text, `docs/evidence/` and the register.
 > - **Branches:** themed branches are allowed; see `docs/process/branching-strategy.md`.
 
 > **Adopted 2026-10-26** as the "sensible defaults" for the open items in `06-open-items-before-delegation.md`. Any default here can be changed by the human lead; record the change as a dated note below the table.
@@ -36,7 +36,7 @@ This is a solo-led project, so the human lead is the accountable integrator for 
 | Browser tests | Playwright (TypeScript) | Test automation evidence goal |
 | .NET | `net10.0` (changed 2026-10-28 from `net8.0`; see the note below) | ADR-0010 |
 | Branches | `feature/<WI-ID>-short-description`, per `docs/process/branching-strategy.md` | Existing convention |
-| Evidence artifacts | Entries in `docs/history/ACTIVITY-LOG.md`; raw outputs (trace exports, test reports) under `docs/evidence/<WI-ID>/` | One log, no second ledger |
+| Evidence artifacts | Entries in `docs/history/project/ACTIVITY-LOG.md`; raw outputs (trace exports, test reports) under `docs/evidence/<WI-ID>/` | One log, no second ledger |
 
 > **Change 2026-10-28:** the .NET default moved from `net8.0` to `net10.0` by the human lead (ADR-0010 amendment).
 

@@ -26,7 +26,7 @@ This document records the dispositions for adopting the portfolio planning packe
 | **B1** | Packet README claimed an eight-item `WI-PORT` range; only 001–007 exist | Range stated as 001–007 everywhere persisted; the packet README was not imported (it is transient) |
 | **B2** | ADR drafts unnumbered | Numbered 0012–0016 (0011 already exists) |
 | **B3** | `WI-PORT-006` / plan 01 proposed a new register parallel to the existing reconciliation process | `WI-PORT-006` now uses this dispositions format; plan 01's rows were merged into `WI-PORT-006`'s pass-2 register; plan 01 was not imported separately |
-| **B4** | Plan 04's "evidence ledger" duplicated `docs/history/ACTIVITY-LOG.md` | Plan amended: evidence entries go in `ACTIVITY-LOG.md` |
+| **B4** | Plan 04's "evidence ledger" duplicated `docs/history/project/ACTIVITY-LOG.md` | Plan amended: evidence entries go in `ACTIVITY-LOG.md` |
 | **B5** | Cache plan/`WI-PORT-004` said "default to no server-side cache" | Amended to retain ADR-0002/`WI-CAT-003` as layer 1 (consistent with A3) |
 | **B6** | Draft ADR text said ADR-0011 "reportedly" chose Vite | Verified and stated as fact in ADR-0012 |
 | **B7** | Work items lacked the repo's standard header block | Header blocks added (ID, type, epic, shared epics, owner, status, size) |
@@ -81,4 +81,4 @@ C4 diagrams, `data-model-api-contracts.md` (GraphQL mapping section, after `WI-P
 
 ## G. Update 2026-11-08
 
-Section E (the deferred pass-2 rows) was carried out as the October documentation review: see `docs/history/review-2026-10/closing-record.md`. The paths named above for the outline and the activity log have moved: the outline is `docs/history/backlog-outline-2026-10-29.md` and `epic-catalog.md`, and the log is `docs/history/ACTIVITY-LOG.md`. The record itself is unchanged.
+Section E (the deferred pass-2 rows) was carried out as the October documentation review: see `docs/history/project/review-2026-10/closing-record.md`. The paths named above for the outline and the activity log have moved: the outline is `docs/history/project/backlog-outline-2026-10-29.md` and `epic-catalog.md`, and the log is `docs/history/project/ACTIVITY-LOG.md`. The record itself is unchanged.

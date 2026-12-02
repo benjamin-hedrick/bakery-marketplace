@@ -19,8 +19,8 @@ The lead, 2026-12-02: estimates are still needed, but for AI-paced work they are
 **Evidence to start from**
 - The analysis runs and their costs per model (`WI-AGENT-005`), and the packet v1 and v2 comparison.
 - The plugin and skill evals on two models (`WI-AGENT-001`, `WI-AGENT-002`).
-- The usage records and the cost table (`docs/evidence/ai-usage/`, `docs/method/ai-collaboration.md`), the session files' usage sections, and register item 201.
-- The delegation method (`docs/method/delegation-packets.md`, the two packet templates) and the September 2026 delegation packets (`docs/history/sept-2026-delegation/`).
+- The usage records and the cost table (`docs/history/ai-usage/`, `docs/method/ai-collaboration.md`), the session files' usage sections, and register item 201.
+- The delegation method (`docs/method/delegation-packets.md`, the two packet templates) and the September 2026 delegation packets (`docs/history/september-2026/delegation/`).
 - The mistakes recorded in the session files and the AI-collaboration error table.
 
 **Requirements**

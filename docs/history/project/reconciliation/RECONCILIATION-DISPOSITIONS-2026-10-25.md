@@ -2,7 +2,7 @@
 
 **Status:** Official reconciliation record  
 **Authority:** Bakery Marketplace repo agent  
-**Source:** `docs/history/planning-sept-2026/RECONCILIATION-2026-09-28.md` and repository verification  
+**Source:** `docs/history/september-2026/planning/RECONCILIATION-2026-09-28.md` and repository verification  
 
 This document records the verification results and final dispositions of findings raised in `RECONCILIATION-2026-09-28.md`. In accordance with repo governance, historical `WI-*.md` specification files are not edited directly.
 
@@ -36,12 +36,12 @@ This document records the verification results and final dispositions of finding
 
 ## C. Delegation Packets & Staged Files Disposition
 
-1. `DELEGATION-PACKET-05`, `DELEGATION-PACKET-06`, `DELEGATION-PACKET-07`, and `WAVE-2-NOTES` in `_incoming/` are 100% byte-for-byte identical to existing files in `docs/history/sept-2026-delegation/`. Existing repo files retained without changes.
+1. `DELEGATION-PACKET-05`, `DELEGATION-PACKET-06`, `DELEGATION-PACKET-07`, and `WAVE-2-NOTES` in `_incoming/` are 100% byte-for-byte identical to existing files in `docs/history/september-2026/delegation/`. Existing repo files retained without changes.
 2. `supersession-2026-09-28.md` mentions "minimum sufficient context" vs "targeted sufficient context". A full grep of the bakery repo revealed 0 occurrences of the deprecated phrasing; no supersession tags required.
 3. Incoming worklog files placed at:
-   - `docs/history/planning-sept-2026/RECONCILIATION-2026-09-28.md`
-   - `docs/history/worklogs/README.md`
-   - `docs/product/backlog/reconciliation/README.md`
-   - `docs/history/worklogs/worklog-bakery-extract-2026-09-28.md`
-   - `docs/history/worklogs/worklog-coordination-2026-09-28.md`
-   - `docs/history/worklogs/supersession-2026-09-28.md`
+   - `docs/history/september-2026/planning/RECONCILIATION-2026-09-28.md`
+   - `docs/history/september-2026/worklogs/README.md`
+   - `docs/history/project/reconciliation/README.md`
+   - `docs/history/september-2026/worklogs/worklog-bakery-extract-2026-09-28.md`
+   - `docs/history/september-2026/worklogs/worklog-coordination-2026-09-28.md`
+   - `docs/history/september-2026/worklogs/supersession-2026-09-28.md`

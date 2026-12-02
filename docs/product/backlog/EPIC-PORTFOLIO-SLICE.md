@@ -9,14 +9,14 @@ Goal:                Prove one production-shaped browse-to-order slice end to en
                      without domain ownership, explicit cache behavior, a trace across available hops, Azure Pipelines
                      gates, deterministic tests), with evidence linked to real commits, test output and traces.
 Related references:  ADR-0012 to ADR-0016; docs/management/portfolio-slice/ (implementation plans);
-                     docs/product/backlog/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md
+                     docs/history/project/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md
 Constituent work items:
   - WI-PORT-001 (Test/Mock/Chaos — Next.js Pages Router + Relay SSR proof) — Done 2026-10-26; proceed, in-repo Relay pattern (relay-nextjs rejected)
   - WI-PORT-002 (Integration — walking skeleton, one listing read path) — built 2026-10-28; evidence `docs/evidence/WI-PORT-002/`
   - WI-PORT-003 (Infra/Environment — quality + Azure Pipelines CI baseline) — built 2026-10-28; supersedes CI-001
   - WI-PORT-004 (Interface/Contract — cache contract for the listing path, three layers) — built 2026-11-07
   - WI-PORT-005 (Integration — trace propagation + safe logs) — built; supersedes OBS-002
-  - WI-PORT-006 (Document/Artifact — reconcile existing artifacts) — pass 1 2026-10-26; pass 2 was the October documentation review (`docs/history/review-2026-10/closing-record.md`)
+  - WI-PORT-006 (Document/Artifact — reconcile existing artifacts) — pass 1 2026-10-26; pass 2 was the October documentation review (`docs/history/project/review-2026-10/closing-record.md`)
   - WI-PORT-007 (Interface/Contract — first-slice contract + GraphQL mapping) — Done 2026-10-28 (D-1 to D-10 accepted; mapping moved into `data-model-api-contracts.md`); prerequisite to broad delegation
 Status:              6 of 7 items done (PORT-004 In review)
 ```

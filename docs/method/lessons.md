@@ -62,7 +62,7 @@
 
 ## L-04 Written records let a new session resume without the old one
 
-**Situation.** Sessions are separate, and the assistant does not remember the last one. **Lesson.** Durable records (status banners, the register, evidence, a written resume file) carry the continuity. **Evidence.** The latest session of this reconciliation resumed from `docs/history/review-2026-10/60-resume-here.md` and the repository state alone, and finished eleven steps of the plan from it. **Status.** Validated.
+**Situation.** Sessions are separate, and the assistant does not remember the last one. **Lesson.** Durable records (status banners, the register, evidence, a written resume file) carry the continuity. **Evidence.** The latest session of this reconciliation resumed from `docs/history/project/review-2026-10/60-resume-here.md` and the repository state alone, and finished eleven steps of the plan from it. **Status.** Validated.
 
 ## L-05 A complete local environment is both a delivery strategy and evidence
 
@@ -126,7 +126,7 @@
 
 ## L-20 Read everything before judging; keep a manifest and a facts sheet
 
-**Situation.** The first passes of the October review sampled documents (headers, searches, counts). Their findings stood, but "no finding" only meant "not checked", and the full read overturned several (a document wrongly flagged, one at the repository root missed and then wrongly called missing). **Lesson.** For a review, read every file and keep a manifest of what was read, so completeness is checkable; build a facts sheet from commands that were run (test counts, endpoints) so documents quote it and not memory. **Evidence.** `docs/history/review-2026-10/00-manifest.md`; `docs/evidence/facts-sheet-2026-10-29.md`. **Status.** Adopted.
+**Situation.** The first passes of the October review sampled documents (headers, searches, counts). Their findings stood, but "no finding" only meant "not checked", and the full read overturned several (a document wrongly flagged, one at the repository root missed and then wrongly called missing). **Lesson.** For a review, read every file and keep a manifest of what was read, so completeness is checkable; build a facts sheet from commands that were run (test counts, endpoints) so documents quote it and not memory. **Evidence.** `docs/history/project/review-2026-10/00-manifest.md`; `docs/evidence/facts-sheet-2026-10-29.md`. **Status.** Adopted.
 
 ## L-21 Tie each work item to the ADRs and NFRs it affects
 
@@ -196,7 +196,7 @@
 
 ## L-37 "Comprehensive" means every file read in full, with a finding or "no finding" for each
 
-**Situation.** The lead asked for a full pass over the repository before it is made public. The first folder pass read status lines, dates and numbers, sampled the specs and listed most of the remaining files for "a second pass", and the findings tables said "accept or read later". The lead corrected it: "we shouldn't be skimming or sampling, read and analyze them all". **Lesson.** When a task says comprehensive, full, every or all, build the inventory first (the count of files), read each file in full, record a finding or "no finding" per file, and say how many were read of how many. Do not defer files without the lead's agreement, and analyse every area before editing any of it. **Evidence.** The reading ledger of the pass (343 of 343 Markdown files read; the findings it produced are the commits that follow it), and the October review, whose own record says "sampling is not review" (`docs/history/review-2026-10/60-resume-here.md`, section 10). **Change.** The assistant's working notes; this entry. **Status.** Observation, corrected by the lead; the October review had already learned it once.
+**Situation.** The lead asked for a full pass over the repository before it is made public. The first folder pass read status lines, dates and numbers, sampled the specs and listed most of the remaining files for "a second pass", and the findings tables said "accept or read later". The lead corrected it: "we shouldn't be skimming or sampling, read and analyze them all". **Lesson.** When a task says comprehensive, full, every or all, build the inventory first (the count of files), read each file in full, record a finding or "no finding" per file, and say how many were read of how many. Do not defer files without the lead's agreement, and analyse every area before editing any of it. **Evidence.** The reading ledger of the pass (343 of 343 Markdown files read; the findings it produced are the commits that follow it), and the October review, whose own record says "sampling is not review" (`docs/history/project/review-2026-10/60-resume-here.md`, section 10). **Change.** The assistant's working notes; this entry. **Status.** Observation, corrected by the lead; the October review had already learned it once.
 
 ## L-33 A survival assertion passes with the fault off: assert from the record that the fault happened first
 

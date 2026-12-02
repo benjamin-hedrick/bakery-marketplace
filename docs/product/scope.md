@@ -1,6 +1,6 @@
 # Scope: features and artifacts, and where each stands
 
-> **Status:** Current · written 2026-10-30, state column refreshed 2026-11-05, two rows corrected 2026-11-08 (payments, `PickupFulfillment`). Moved from the repository's original `portfolio-plan.md` (September 2026, now in `docs/history/portfolio-plan-2026-09.md`): the scope decisions and the MVP legend are the original's; the "State" columns are new and say what exists in the repository on this date. "Built" means built and run locally. Nothing is deployed.
+> **Status:** Current · written 2026-10-30, state column refreshed 2026-11-05, two rows corrected 2026-11-08 (payments, `PickupFulfillment`). Moved from the repository's original `portfolio-plan.md` (September 2026, now in `docs/history/september-2026/portfolio-plan-2026-09.md`): the scope decisions and the MVP legend are the original's; the "State" columns are new and say what exists in the repository on this date. "Built" means built and run locally. Nothing is deployed.
 
 A pickup-based marketplace connecting customers with local bakeries and coffee shops and with independent or homemade vendors, with dietary preference matching, order customization, a live order-queue display and sponsored placement in search. Designed so delivery and dispatch can be added without building them in v1. The project exists to show end-to-end ownership across architecture, engineering lead, product, digital product management, operations and platform roles.
 

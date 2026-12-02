@@ -11,7 +11,7 @@ Status:               Done
 Size:                 M
 ```
 
-> **Reconciliation note (2026-10-26) — ADJUSTED.** (D-4) `GET /catalog/listings` and `GET /catalog/listings/{id}` allow **anonymous** callers and return `Published` listings only (listings of a non-`Verified` vendor are excluded); all other endpoints still require a token and role. (D-1) Money is integer cents, USD: fields `priceCents` and `modifiers[].priceDeltaCents`, replacing the unspecified `price`/`priceDelta`. Deterministic seed IDs for the first slice are in the contract's §7. See `docs/architecture/first-slice-contract.md` (decisions D-n) and `reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md`.
+> **Reconciliation note (2026-10-26) — ADJUSTED.** (D-4) `GET /catalog/listings` and `GET /catalog/listings/{id}` allow **anonymous** callers and return `Published` listings only (listings of a non-`Verified` vendor are excluded); all other endpoints still require a token and role. (D-1) Money is integer cents, USD: fields `priceCents` and `modifiers[].priceDeltaCents`, replacing the unspecified `price`/`priceDelta`. Deterministic seed IDs for the first slice are in the contract's §7. See `docs/architecture/first-slice-contract.md` (decisions D-n) and `docs/history/project/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md`.
 
 
 **Context / Why**

@@ -1,4 +1,4 @@
-> **Status:** Done · evidence: `docs/history/review-2026-10/closing-record.md` (pass 2: every tracked document read and reconciled; steps 0 to 11 of the edit plan done); the open findings are in `docs/product/backlog/gap-catalog/`
+> **Status:** Done · evidence: `docs/history/project/review-2026-10/closing-record.md` (pass 2: every tracked document read and reconciled; steps 0 to 11 of the edit plan done); the open findings are in `docs/product/backlog/gap-catalog/`
 
 # WI-PORT-006 — Reconcile existing project artifacts with the accepted portfolio-slice decisions
 
@@ -23,7 +23,7 @@ Make the existing repository consistent with the accepted portfolio decisions (A
 
 ## Method
 
-Use the repo's existing reconciliation format: a dated `RECONCILIATION-DISPOSITIONS-YYYY-MM-DD.md` record in `docs/product/backlog/reconciliation/`. Don't start a parallel register. Historical work-item specs aren't rewritten. Superseded, adjusted, obsolete or cancelled items get a dated reconciliation note at the top, plus a matching note in `epic-catalog.md`.
+Use the repo's existing reconciliation format: a dated `RECONCILIATION-DISPOSITIONS-YYYY-MM-DD.md` record in `docs/history/project/reconciliation/`. Don't start a parallel register. Historical work-item specs aren't rewritten. Superseded, adjusted, obsolete or cancelled items get a dated reconciliation note at the top, plus a matching note in `epic-catalog.md`.
 
 1. Inspect the current branch and working tree; capture the baseline commit and the available build/test commands.
 2. Read the current file and its linked ADR/backlog references before proposing a disposition.
@@ -33,11 +33,11 @@ Use the repo's existing reconciliation format: a dated `RECONCILIATION-DISPOSITI
 6. Do not delete `.github/workflows/ci.yml` or claim Azure Pipelines is authoritative until ADR-0015's exit criteria are met.
 7. Close only when every in-scope row has a disposition and verification. Unresolved rows stay explicitly deferred, with an owner and a trigger.
 
-**Source-of-truth rules**: ADRs own decisions; plans (`docs/management/portfolio-slice/`) own the implementation approach; API/schema contracts own actual behavior; work items own task acceptance; `docs/history/ACTIVITY-LOG.md` records what happened. Avoid duplicate or contradictory copies.
+**Source-of-truth rules**: ADRs own decisions; plans (`docs/management/portfolio-slice/`) own the implementation approach; API/schema contracts own actual behavior; work items own task acceptance; `docs/history/project/ACTIVITY-LOG.md` records what happened. Avoid duplicate or contradictory copies.
 
 ## Pass 1 — decision level (done 2026-10-26)
 
-Recorded in `reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md`: ADR-0012 to ADR-0016 accepted; ADR-0011 superseded; amendment notes on ADR-0002/0007/0008; ADR index and `tech-stack.md` updated; affected backlog items annotated; open-items register updated.
+Recorded in `docs/history/project/reconciliation/RECONCILIATION-DISPOSITIONS-2026-10-26.md`: ADR-0012 to ADR-0016 accepted; ADR-0011 superseded; amendment notes on ADR-0002/0007/0008; ADR index and `tech-stack.md` updated; affected backlog items annotated; open-items register updated.
 
 ## Pass 2 — document content (remaining register)
 

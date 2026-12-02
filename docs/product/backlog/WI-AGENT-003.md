@@ -20,7 +20,7 @@ Today several shared files are edited by every session: `current-plan.md` ("In f
 
 **Decisions (the lead, 2026-11-30)**
 - One combined file per session, holding the handoff, the decisions, the lessons, the mistakes and the usage.
-- The old records are frozen where they are (`docs/evidence/ai-usage/`, register 201's appended entries, the cost table rows up to 2026-11-30); only new sessions use the new format.
+- The old records are frozen where they are (`docs/history/ai-usage/`, register 201's appended entries, the cost table rows up to 2026-11-30); only new sessions use the new format.
 - Archive inside the repository for now (`docs/history/sessions/`); a separate archive repository may come later.
 - Build it over several sessions and test each step with a fresh session.
 

@@ -21,7 +21,7 @@ Size:                 M
 - *Interfaces*: none
 - *Environment/tooling*: not applicable
 - *Test/chaos methodology*: not applicable
-- *Business context*: `docs/product/scope.md` (scope/legend), `epic-catalog.md` (epic list + Suggested Build Order — this document should reference that ordering, not re-derive it), `docs/history/ACTIVITY-LOG.md` (what's actually been completed so far, to seed the "current status" marker accurately)
+- *Business context*: `docs/product/scope.md` (scope/legend), `epic-catalog.md` (epic list + Suggested Build Order — this document should reference that ordering, not re-derive it), `docs/history/project/ACTIVITY-LOG.md` (what's actually been completed so far, to seed the "current status" marker accurately)
 
 **You do not need to know about**
 - Any specific technical decision's internal rationale — reference the ADR by number, don't re-explain it
