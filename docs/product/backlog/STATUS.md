@@ -6,7 +6,7 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 
 ## Work items
 
-129 specs.
+130 specs.
 
 | Status | Count |
 |---|---|
@@ -15,7 +15,7 @@ Status words are defined in `docs/method/status-and-supersession.md`.
 | In review | 38 |
 | Built | 2 |
 | Ready | 2 |
-| Proposed | 5 |
+| Proposed | 6 |
 | Deferred | 11 |
 | Superseded | 2 |
 
@@ -49,7 +49,7 @@ Superseded and obsolete items are not counted.
 | EPIC-QUALITY-EVIDENCE | 2 of 10 | CHAOS-001, CHAOS-002, CHAOS-003, CHAOS-004, CHAOS-005, CHAOS-006, MOB-003, QA-001, QA-002, QA-003 |
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
-| EPIC-REPO-OPS | 2 of 9 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, DOC-001, EVID-001, REPO-003 |
+| EPIC-REPO-OPS | 2 of 10 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, AGENT-007, DOC-001, EVID-001, REPO-003 |
 | EPIC-SEARCH | 0 of 1 | SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
@@ -69,6 +69,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | [AGENT-004](WI-AGENT-004.md) | Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (what lived only in the assistant's memory moved into the repository: three path-scoped rules in `.claude/rules/`, the chaos-spec rules, the Android pitfalls, the front-door rule, the mock-customer line); step 2 done 2026-12-01 (the lead accepted the trim table: `CLAUDE.md` from 8,999 to 5,947 bytes, three more rules for .NET, Node and documents, the eval setup in `scripts/agent/README.md`); remaining: step 3 (seeing the rules load in a fresh session) |
 | [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | EPIC-REPO-OPS | In progress | step 1 done 2026-12-01 (the packet method and templates, a draft scoring checklist, the first four analysis packets, the run-tree script; the keys in the lead's private store); step 2 under way: all four packets run on Sonnet and Opus 2026-12-01, AP-002 twice, the template and packets revised from them; next: the lead's review of the outputs |
 | [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: a design for the lead's decisions D1 to D7 below; nothing moves until they are made |
+| [AGENT-007](WI-AGENT-007.md) | The evals in one folder ready to become their own repository; packet v3; a baseline eval of CLAUDE.md | EPIC-REPO-OPS | Proposed | written 2026-12-02 from the lead's direction the same day: separate the eval work into one folder that can become its own repository, make packet v3 without the batch read, and eval `CLAUDE.md` before it changes again; the folder's layout and the `CLAUDE.md` eval cases are the lead's to agree |
 | [API-001](WI-API-001.md) | Machine-readable API specification and contract tests | EPIC-ARCH-DOCS | Deferred | trigger: the services' public surface needs a stable specification (before a second consumer or a deployment) |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/c4/context.md`, `container.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
