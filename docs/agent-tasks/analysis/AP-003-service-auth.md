@@ -1,7 +1,7 @@
 # AP-003: token validation and ownership checks
 
 **Declared level:** 2
-**Version:** 1 · pinned to commit `d7c2de9` · 2026-12-01
+**Version:** 2 · pinned to commit `d7c2de9` · 2026-12-01 (version 2: exact paths read at once, the BFF's `resolvers.ts` added, the output written every third tool call)
 **Work item:** WI-AGENT-005
 **Status relative to prior work:** none
 
@@ -25,12 +25,16 @@ ADR-0018 (service to service), decision 3: catalog accepts service tokens only o
 
 ## Read
 
-The footprint: read every file listed, in full (about 2,700 lines).
+The footprint: read every file listed, in full (about 3,850 lines).
 
-- `tools/BakeryMarketplace.Auth/*.cs`, except the files whose names start with `Mock` (about 550 lines)
-- Every endpoint file and `Program.cs` of the three services: `services/catalog-service/src/Api/*.cs`, `Preferences/*Endpoints.cs`, `Tags/TagEndpoints.cs`, `Program.cs`; `services/ordering-service/src/Api/*.cs`, `Program.cs`; `services/notification-service/src/Program.cs` (about 1,400 lines)
-- `services/graphql-bff/src/server.ts` (where the token is read and forwarded)
-- `packages/web-session/src/claims.ts` and `service.ts`, which calls it (the web server's sign-in)
+- The shared auth library (538 lines): `tools/BakeryMarketplace.Auth/AuthServiceExtensions.cs`, `tools/BakeryMarketplace.Auth/ClaimsExtensions.cs`, `tools/BakeryMarketplace.Auth/ClientCredentialsTokenProvider.cs`, `tools/BakeryMarketplace.Auth/IResourceOwnershipChecker.cs`, `tools/BakeryMarketplace.Auth/IResourceWithOwnerId.cs`, `tools/BakeryMarketplace.Auth/LocalDevelopment.cs`, `tools/BakeryMarketplace.Auth/ResourceOwnershipChecker.cs`, `tools/BakeryMarketplace.Auth/ResourceOwnershipHandler.cs`, `tools/BakeryMarketplace.Auth/ResourceOwnershipRequirement.cs`, `tools/BakeryMarketplace.Auth/ServiceAuth.cs`, `tools/BakeryMarketplace.Auth/ServiceAuthExtensions.cs`
+- catalog-service (1,115): `services/catalog-service/src/Program.cs`, `services/catalog-service/src/Api/EditVersionHeader.cs`, `services/catalog-service/src/Api/ListingDtos.cs`, `services/catalog-service/src/Api/ListingEndpoints.cs`, `services/catalog-service/src/Api/ListingOwnership.cs`, `services/catalog-service/src/Api/ListingValidator.cs`, `services/catalog-service/src/Api/StockReservationEndpoints.cs`, `services/catalog-service/src/Api/StoreUnavailableResponse.cs`, `services/catalog-service/src/Api/ValidationErrors.cs`, `services/catalog-service/src/Preferences/PersonalizedListingEndpoints.cs`, `services/catalog-service/src/Preferences/PreferenceEndpoints.cs`, `services/catalog-service/src/Tags/TagEndpoints.cs`
+- ordering-service (613): `services/ordering-service/src/Program.cs`, `services/ordering-service/src/Api/CheckoutEndpoints.cs`, `services/ordering-service/src/Api/OrderActionEndpoints.cs`, `services/ordering-service/src/Api/PickupWindowEndpoints.cs`, `services/ordering-service/src/Api/VendorOrderEndpoints.cs`, `services/ordering-service/src/Api/VendorOrderStreamEndpoint.cs`
+- notification-service (60): `services/notification-service/src/Program.cs`
+- The BFF (1,206): `services/graphql-bff/src/server.ts` (where the token is read and forwarded), `services/graphql-bff/src/resolvers.ts` (where a field that needs a token is refused without one)
+- The web server's sign-in (313): `packages/web-session/src/claims.ts`, `packages/web-session/src/service.ts`
+
+In your first response, write the skeleton of the output file (see Output) and read every file listed above, all as parallel tool calls. Search or follow calls only after that.
 
 Follow a call out of an endpoint into the service class only far enough to see whether an ownership check is made; name each file you open.
 
@@ -50,7 +54,7 @@ The tests, the mock issuer (`tools/BakeryMarketplace.Auth/Mock*.cs`, `tools/Bake
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: at least every third time you call tools, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each endpoint you checked that has no finding, one line each, saying which role and which ownership check it has.

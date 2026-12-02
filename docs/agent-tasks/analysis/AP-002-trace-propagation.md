@@ -1,7 +1,7 @@
 # AP-002: trace and correlation propagation
 
 **Declared level:** 2
-**Version:** 1 · pinned to commit `d7c2de9` · 2026-12-01
+**Version:** 2 · pinned to commit `d7c2de9` · 2026-12-01 (version 2: exact paths read at once, `resolvers.ts` added, the output written before following calls)
 **Work item:** WI-AGENT-005
 **Status relative to prior work:** none
 
@@ -23,14 +23,16 @@ Decisions 4 to 6 (events, backends, data safety) are out of scope. Read the ADR'
 
 ## Read
 
-The footprint: read every file listed, in full (about 2,900 lines).
+The footprint: read every file listed, in full (about 3,900 lines).
 
-- `docs/architecture/adr/0016-opentelemetry-tracing.md`
-- `tools/BakeryMarketplace.Logging/*.cs` (about 120 lines)
-- `packages/web-session/src/trace.ts`, `graphql-proxy.ts`, `handlers.ts`, `runtime.ts` (about 1,000 lines)
-- `apps/web-customer/src/lib/relay/*.ts` (about 280 lines)
-- `services/graphql-bff/src/trace.ts`, `otlp.ts`, `server.ts`, `downstream.ts`, `catalog-client.ts`, `ordering-client.ts` (about 1,350 lines)
-- In `services/catalog-service/src/Program.cs`, `services/ordering-service/src/Program.cs` and `services/notification-service/src/Program.cs`: only the OpenTelemetry and middleware registration
+- `docs/architecture/adr/0016-opentelemetry-tracing.md` (83 lines)
+- `tools/BakeryMarketplace.Logging/CorrelationIdMiddleware.cs`, `tools/BakeryMarketplace.Logging/LoggingExtensions.cs`, `tools/BakeryMarketplace.Logging/TelemetryExtensions.cs` (118)
+- `packages/web-session/src/trace.ts`, `packages/web-session/src/graphql-proxy.ts`, `packages/web-session/src/handlers.ts`, `packages/web-session/src/runtime.ts` (996)
+- `apps/web-customer/src/lib/relay/environment.ts`, `apps/web-customer/src/lib/relay/otlp.ts`, `apps/web-customer/src/lib/relay/useHydratedEnvironment.ts`, `apps/web-customer/src/lib/relay/useNetworkQuery.ts` (284)
+- `services/graphql-bff/src/trace.ts`, `services/graphql-bff/src/otlp.ts`, `services/graphql-bff/src/server.ts`, `services/graphql-bff/src/downstream.ts`, `services/graphql-bff/src/catalog-client.ts`, `services/graphql-bff/src/ordering-client.ts`, `services/graphql-bff/src/resolvers.ts` (2,101)
+- `services/catalog-service/src/Program.cs`, `services/ordering-service/src/Program.cs`, `services/notification-service/src/Program.cs` (321; in these, only the OpenTelemetry and middleware registration is in question)
+
+In your first response, write the skeleton of the output file (see Output) and read every file listed above, all as parallel tool calls. Search or follow calls only after that.
 
 You may follow a call out of these files to where a header is read or set; name each file you open.
 
@@ -50,7 +52,7 @@ None stated.
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and keep it current: once the first reads are done, write "Checked and clean" and "Not read" before you search or follow any call, then add each finding as soon as you have confirmed it. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each file or rule you checked that has no finding, one line each.
