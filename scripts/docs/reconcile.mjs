@@ -8,9 +8,14 @@
 //   node scripts/docs/reconcile.mjs --branch <name>       the same for another branch
 //   node scripts/docs/reconcile.mjs --all                 uncovered session files on every branch (for a weekly or release reconcile)
 //   node scripts/docs/reconcile.mjs --new-path <kind>     a fresh record path for the current branch (kind: reconcile or grooming)
+//   node scripts/docs/reconcile.mjs --roll-off            the session files ready to roll off (step 3), and where each goes; changes nothing
+//   node scripts/docs/reconcile.mjs --roll-off --apply    moves them with `git mv` (staged, not committed)
+// Roll-off (the lead, 2026-12-02): a session file moves to docs/history/sessions/<YYYY-MM>/ once a reconcile record that covers it has
+// `status: applied`. The destination is a folder in this repository for now, so the organization is settled first and a later copy to
+// another repository and a purge stay simple. resume.mjs reads the history folder too. The records themselves stay in docs/coordination/.
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findSessionFiles, parseFrontMatter, readSession, slugify } from './resume.mjs';
@@ -46,16 +51,29 @@ export function findRecords(root) {
   return found.sort((a, b) => path.basename(b.file).localeCompare(path.basename(a.file)));
 }
 
-// The session files a reconcile record covers, across all reconcile records.
-export function coveredSessions(records) {
+// The session files reconcile records cover, by file name: a name is unique (UTC time and a random suffix) and stays the same when
+// roll-off moves the file to docs/history/sessions/, so a record written before the move still covers it. `status` filters the records.
+export function coveredSessions(records, status) {
   const covered = new Set();
-  for (const r of records) if (r.kind === 'reconcile') for (const f of [r.data.covers ?? []].flat()) covered.add(String(f));
+  for (const r of records)
+    if (r.kind === 'reconcile' && (status === undefined || r.data.status === status))
+      for (const f of [r.data.covers ?? []].flat()) covered.add(path.posix.basename(String(f)));
   return covered;
 }
 
 // Session files no reconcile record covers; with a branch, only that branch's (by the branch in the session's front matter).
 export function uncoveredSessions(sessions, covered, branch) {
-  return sessions.filter((s) => !covered.has(s.file) && (branch === undefined || s.data.branch === branch));
+  return sessions.filter(
+    (s) => !covered.has(path.posix.basename(s.file)) && (branch === undefined || s.data.branch === branch),
+  );
+}
+
+// Session files still under docs/sessions/ that an applied reconcile record covers, with where each goes.
+export function rollOffPlan(records, sessionFiles) {
+  const applied = coveredSessions(records, 'applied');
+  return sessionFiles
+    .filter((f) => f.startsWith('docs/sessions/') && applied.has(path.posix.basename(f)))
+    .map((from) => ({ from, to: from.replace(/^docs\/sessions\//, 'docs/history/sessions/') }));
 }
 
 function git(root, args, allowFail = false) {
@@ -80,8 +98,23 @@ function main() {
     console.log(newRecordPath(arg('--new-path'), branch));
     return;
   }
-  const all = process.argv.includes('--all');
   const records = findRecords(root);
+  if (process.argv.includes('--roll-off')) {
+    const plan = rollOffPlan(records, findSessionFiles(root));
+    const apply = process.argv.includes('--apply');
+    console.log(`Session files ready to roll off (covered by an applied reconcile record): ${plan.length}`);
+    for (const { from, to } of plan) {
+      console.log(`  ${from} -> ${to}`);
+      if (apply) {
+        mkdirSync(path.join(root, path.dirname(to)), { recursive: true });
+        git(root, ['mv', from, to]);
+      }
+    }
+    if (apply && plan.length > 0) console.log('Moved and staged; not committed.');
+    else if (plan.length > 0) console.log('Nothing moved: add --apply to move them.');
+    return;
+  }
+  const all = process.argv.includes('--all');
   const sessions = findSessionFiles(root).map((f) => readSession(root, f));
   const open = uncoveredSessions(sessions, coveredSessions(records), all ? undefined : branch);
   const last = records.find((r) => r.kind === 'reconcile' && (all || r.data.branch === branch));

@@ -4,7 +4,14 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { coveredSessions, findRecords, newRecordPath, RECORD_RE, uncoveredSessions } from '../../docs/reconcile.mjs';
+import {
+  coveredSessions,
+  findRecords,
+  newRecordPath,
+  RECORD_RE,
+  rollOffPlan,
+  uncoveredSessions,
+} from '../../docs/reconcile.mjs';
 
 describe('reconcile: records and coverage', () => {
   test('a new record path names the month, the UTC time, the kind, the branch slug and a suffix', () => {
@@ -21,11 +28,13 @@ describe('reconcile: records and coverage', () => {
       { kind: 'reconcile', data: { covers: 'docs/sessions/2026-12/d.md' } },
       { kind: 'reconcile', data: {} },
     ];
-    assert.deepEqual([...coveredSessions(records)].sort(), [
-      'docs/sessions/2026-12/a.md',
-      'docs/sessions/2026-12/b.md',
-      'docs/sessions/2026-12/d.md',
-    ]);
+    assert.deepEqual([...coveredSessions(records)].sort(), ['a.md', 'b.md', 'd.md']);
+  });
+
+  test('a session file rolled off to history is still covered by the record written before the move', () => {
+    const records = [{ kind: 'reconcile', data: { status: 'applied', covers: ['docs/sessions/2026-12/a.md'] } }];
+    const sessions = [{ file: 'docs/history/sessions/2026-12/a.md', data: { branch: 'feature/one' } }];
+    assert.deepEqual(uncoveredSessions(sessions, coveredSessions(records), undefined), []);
   });
 
   test('uncovered sessions are filtered by the branch in their front matter, or not at all', () => {
@@ -43,6 +52,26 @@ describe('reconcile: records and coverage', () => {
       uncoveredSessions(sessions, covered, undefined).map((s) => s.file),
       ['b.md', 'c.md'],
     );
+  });
+
+  test('roll-off takes only sessions covered by an applied reconcile record, still under docs/sessions, to the same month in history', () => {
+    const records = [
+      {
+        kind: 'reconcile',
+        data: { status: 'applied', covers: ['docs/sessions/2026-12/a.md', 'docs/history/sessions/2026-11/old.md'] },
+      },
+      { kind: 'reconcile', data: { status: 'proposed', covers: ['docs/sessions/2026-12/b.md'] } },
+      { kind: 'grooming', data: { status: 'applied', covers: ['docs/sessions/2026-12/c.md'] } },
+    ];
+    const files = [
+      'docs/sessions/2026-12/a.md',
+      'docs/sessions/2026-12/b.md',
+      'docs/sessions/2026-12/c.md',
+      'docs/history/sessions/2026-11/old.md',
+    ];
+    assert.deepEqual(rollOffPlan(records, files), [
+      { from: 'docs/sessions/2026-12/a.md', to: 'docs/history/sessions/2026-12/a.md' },
+    ]);
   });
 
   test('records are found under the coordination folders, newest first, and other files are ignored', () => {
