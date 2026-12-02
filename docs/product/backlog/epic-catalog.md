@@ -231,6 +231,7 @@ Scope: repo-level · Primary hat(s): Manager/Lead, Platform Engineering · Statu
 - ⚪ AGENT-006 (Process) — One explicit set of planning and tracking artifacts (plan, tracker, specs, sessions, reconcile) and the working cycle that keeps them current — added 2026-12-02; spec: `WI-AGENT-006.md`
 - ⚪ AGENT-007 (Tooling) — The evals in one folder ready to become their own repository; packet v3; a baseline eval of `CLAUDE.md` — added 2026-12-02; spec: `WI-AGENT-007.md`
 - ⚪ AGENT-008 (Process) — Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap — added 2026-12-02; spec: `WI-AGENT-008.md`
+- ✅ AGENT-010 (Tooling) — The guard hook also denies multi-line inline interpreter scripts and here-strings (`WI-AGENT-001`'s decided extension) — added 2026-12-02 (reconcile R20261202-5); spec: `WI-AGENT-010.md`
 - ⚪ AGENT-009 (Process) — Sizing and delegating AI-paced work: new measures, the delegation decision, and the line between a work item and a delegation packet — added 2026-12-02; spec: `WI-AGENT-009.md`
 - ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
 - ⚪ REPO-003 (Document/Artifact) — Review how deferred items, set-aside notes and ideas, and delegated-work findings are captured (parking lot, register, deferred specs, intake) — added 2026-10-30; spec: `WI-REPO-003.md`
