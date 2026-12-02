@@ -122,4 +122,68 @@ describe('resume: against a throwaway repository', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  test('a head rewritten by a rebase: the one commit with its subject stands in, and the output says so; none or several: not guessed', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'resume-test-'));
+    const run = () => spawnSync(process.execPath, [script], { cwd: dir, encoding: 'utf8' });
+    try {
+      git(dir, 'init', '-q', '-b', 'main');
+      writeFileSync(path.join(dir, 'base.txt'), 'base\n');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'base');
+      git(dir, 'checkout', '-q', '-b', 'feature/r');
+      writeFileSync(path.join(dir, 'a.txt'), 'one\n');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'the work');
+      const oldHead = git(dir, 'rev-parse', '--short', 'HEAD');
+      const writeSession = () => {
+        mkdirSync(path.join(dir, 'docs', 'sessions', '2026-11'), { recursive: true });
+        writeFileSync(
+          path.join(dir, 'docs/sessions/2026-11/2026-11-30T2300Z-feature-r-00aa.md'),
+          `---\nmodel: Opus 5.5\nbranch: feature/r\nhead: ${oldHead}\npushed: false\n---\n\n# S\n\n## Handoff\n\n- **Next:** more.\n`,
+        );
+        git(dir, 'add', '-A');
+        git(dir, 'commit', '-q', '-m', 'session file');
+      };
+      writeSession();
+
+      git(dir, 'checkout', '-q', 'main');
+      writeFileSync(path.join(dir, 'm.txt'), 'main moved\n');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'main moved');
+      git(dir, 'checkout', '-q', 'feature/r');
+      git(dir, 'rebase', '-q', 'main');
+      const newHead = git(dir, 'rev-parse', '--short', 'HEAD~1');
+      assert.notEqual(newHead, oldHead);
+
+      let r = run();
+      assert.equal(r.status, 0, r.stderr);
+      assert.match(
+        r.stdout,
+        new RegExp(
+          `its head ${oldHead} is not on this branch's history \\(rewritten by a rebase\\); ${newHead}, the one commit here with its subject, is used instead`,
+        ),
+      );
+      assert.match(r.stdout, /since the handoff: no commits outside docs\/sessions\//);
+      assert.doesNotMatch(r.stdout, /main moved/);
+
+      writeFileSync(path.join(dir, 'a.txt'), 'two\n');
+      git(dir, 'commit', '-q', '-am', 'the work');
+      r = run();
+      assert.match(
+        r.stdout,
+        /is not on this branch's history \(rewritten\) and 2 commits here have its subject; the commits since it are not known/,
+      );
+
+      git(dir, 'reset', '-q', '--hard', 'main');
+      writeFileSync(path.join(dir, 'a.txt'), 'one\n');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'the work, renamed');
+      writeSession();
+      r = run();
+      assert.match(r.stdout, /is not on this branch's history \(rewritten\) and no commit here has its subject/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

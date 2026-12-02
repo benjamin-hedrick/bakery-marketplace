@@ -29,7 +29,7 @@ status: proposed
 # Reconcile <date>: <branch or period, in a few words>
 
 ## Read
-The session files and the commit range, and anything else opened.
+The session files and the commit range, and anything else opened. When a session file's `head` is not on the branch read (a rebase, or a rebase merge, gave the work new ids), give the id it has now beside it: `88992e0` (now `8dab0a12`), matched by subject.
 
 ## Done
 ## In progress

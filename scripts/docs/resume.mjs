@@ -11,7 +11,8 @@
 //   node scripts/docs/resume.mjs --new-path         a fresh session file path for the current branch (UTC time and a random suffix)
 //
 // What the script cannot know: whether a gate was run. It prints the gates the handoff records, and warns when commits other than session
-// files were made after the head the handoff names, because those gates were not run on them.
+// files were made after the head the handoff names, because those gates were not run on them. When that head is no longer on the branch's
+// history (a rebase rewrote it), the one commit on the branch with the same subject stands in for it, and the output says so.
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -131,11 +132,35 @@ export function gitState(root, branch, recordedHead, ref = 'HEAD') {
     const known = git(root, ['cat-file', '-e', `${recordedHead}^{commit}`], { allowFail: true }) !== null;
     if (!known) state.sinceHandoff = { unknown: true };
     else {
-      const log = git(root, ['log', '--format=%h %s', `${recordedHead}..${ref}`, '--', '.', ':(exclude)docs/sessions']);
-      state.sinceHandoff = { commits: log === '' ? [] : log.split('\n') };
+      let base = recordedHead;
+      let rewrittenTo;
+      const onHistory = git(root, ['merge-base', '--is-ancestor', recordedHead, ref], { allowFail: true }) !== null;
+      if (!onHistory) {
+        // Rewritten by a rebase (before a push, or a rebase merge): the same work under a new id, found by its subject (WI-AGENT-003).
+        const matches = sameSubject(root, recordedHead, ref);
+        if (matches.length !== 1) {
+          state.sinceHandoff = { offHistory: true, matches: matches.length };
+          return state;
+        }
+        base = rewrittenTo = matches[0];
+      }
+      const log = git(root, ['log', '--format=%h %s', `${base}..${ref}`, '--', '.', ':(exclude)docs/sessions']);
+      state.sinceHandoff = { commits: log === '' ? [] : log.split('\n'), rewrittenTo };
     }
   }
   return state;
+}
+
+// The commits on ref's history whose subject is the same as the commit's, as short ids.
+export function sameSubject(root, commit, ref) {
+  const subject = git(root, ['log', '-1', '--format=%s', commit], { allowFail: true });
+  if (!subject) return [];
+  const log = git(root, ['log', '--format=%h%x1f%s', ref], { allowFail: true }) ?? '';
+  return log
+    .split('\n')
+    .map((l) => l.split('\x1f'))
+    .filter(([, s]) => s === subject)
+    .map(([h]) => h);
 }
 
 export function render({ picked, branch, state, fetched }) {
@@ -163,10 +188,20 @@ export function render({ picked, branch, state, fetched }) {
     const since = state.sinceHandoff;
     if (!since) out.push('  since the handoff: the session file names no head');
     else if (since.unknown) out.push(`  since the handoff: its head ${picked.session.data.head} is not in this clone (rewritten or not fetched)`);
-    else if (since.commits.length === 0) out.push('  since the handoff: no commits outside docs/sessions/');
+    else if (since.offHistory)
+      out.push(
+        `  since the handoff: its head ${picked.session.data.head} is not on this branch's history (rewritten) and ${since.matches === 0 ? 'no commit here has' : `${since.matches} commits here have`} its subject; the commits since it are not known`,
+      );
     else {
-      out.push(`  since the handoff: ${since.commits.length} commit(s) outside docs/sessions/; the gates it records were not run on them:`);
-      for (const c of since.commits) out.push(`    ${c}`);
+      if (since.rewrittenTo)
+        out.push(
+          `  its head ${picked.session.data.head} is not on this branch's history (rewritten by a rebase); ${since.rewrittenTo}, the one commit here with its subject, is used instead`,
+        );
+      if (since.commits.length === 0) out.push('  since the handoff: no commits outside docs/sessions/');
+      else {
+        out.push(`  since the handoff: ${since.commits.length} commit(s) outside docs/sessions/; the gates it records were not run on them:`);
+        for (const c of since.commits) out.push(`    ${c}`);
+      }
     }
   }
   if (picked.session) {
