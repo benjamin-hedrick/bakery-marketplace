@@ -20,7 +20,9 @@ An analysis packet has two parts. The packet, `docs/agent-tasks/analysis/AP-<NNN
 
 ## Read
 
-<The paths to read in full, with a rough line count. This is the footprint: read every file listed; anything else only to follow a call out of these files, and say which.>
+<Each file to read in full, by its exact path (no wildcards, so every read can be made at once), with a rough line count. This is the footprint: read every file listed; anything else only to follow a call out of these files, and say which.>
+
+In your first response, write the skeleton of the output file (see Output) and read every file listed above, all as parallel tool calls. Search or follow calls only after that.
 
 ## Do not read
 
@@ -36,7 +38,7 @@ An analysis packet has two parts. The packet, `docs/agent-tasks/analysis/AP-<NNN
 
 ## Output
 
-Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and update it as you go: after each file you finish reading, and each time you have a finding. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
+Write `analysis-output.md` at the root of the tree **first**, with the five headings below, and keep it current: once the first reads are done, write "Checked and clean" and "Not read" before you search or follow any call, then add each finding as soon as you have confirmed it. A run that stops early, at its cost ceiling or otherwise, must leave what it has found so far.
 
 1. **Findings**, one table row each: id (F1, F2, ...); the claim in one sentence; file and line; the rule it breaks (quote it); evidence (what the code does, quoted or described exactly); confidence (high, medium, low).
 2. **Checked and clean:** each file or rule you checked that has no finding, one line each.
