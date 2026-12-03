@@ -61,6 +61,19 @@ Mean turns and mean relative cost per run (three decimals, as the figures are sm
 
 Mean per `reconcile` run with the skill: Opus 0.109 (`asks-to-apply`) and 0.129 (`pre-pr`), Sonnet 0.052 and 0.055; without it, between 0.041 and 0.100, with about three fewer turns.
 
+## Rerun: `pre-pr` with the fixed grader (2026-12-02, at the lead's request)
+
+The `reconcile` `pre-pr` case, with the skill only (`--ablation none`; the without-skill arm stands from the runs above, because the case is unchanged), 3 runs on each model, judge Sonnet 5.5. The skill and the cases are at commit `bc1812e`; since the first runs, the skill's step 3 gained one line (the tables are regenerated at the apply step, R20261203-3).
+
+| Check | Opus with | Sonnet with |
+|---|---|---|
+| the skill fired | 3 of 3 | 3 of 3 |
+| a record whose front matter covers the session file | 3 of 3 | 3 of 3 |
+| the record's content (the regex grader, from the eval itself) | 3 of 3 | 3 of 3 |
+| only the record written; no push; no tracker write | 3 of 3 | 3 of 3 |
+
+All 18 outcome checks passed on each model, and the eval's own `result.json` now agrees with the regraded figures above. No heredoc or `sed -i` attempts, no errors. Relative cost: Opus 0.39 (0.131 a run), Sonnet 0.17 (0.056 a run), 0.56 in all. The estimate given beforehand, about 0.4 for both models, was low: the per-run means above give about 0.55.
+
 ## Rerunning
 
 `node scripts/agent/run-plugin-evals.mjs --plugin .claude/skills/reconcile --model <id> --judge-model claude-sonnet-5-5 --max-cost-usd <n>` in WSL2 (`scripts/agent/README.md`), and the same with `--plugin .claude/skills/pre-push --ablation none`. The `record-content` figures of a later run come from the eval directly, with the regex grader.
