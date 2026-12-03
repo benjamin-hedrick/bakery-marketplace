@@ -1,4 +1,4 @@
-> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); the D6 design drafted the same day ([`working-cycle.md`](../../method/working-cycle.md), Draft), the lead's answers on it, and the reconcile step built (the `reconcile` skill, `scripts/docs/reconcile.mjs`, two eval cases not yet run) with the grooming and release checklists; next: the D7 options, nothing moved yet
+> **Status:** In progress · written 2026-12-02 from the lead's direction the same day; the lead's first answers to D1 to D7 recorded the same day ("Decisions recorded"); D3 done; step 2 drafted the same day ([`plan.md`](../plan.md), Draft, for the lead's review); the D6 design drafted the same day ([`working-cycle.md`](../../method/working-cycle.md), Draft), the lead's answers on it, and the reconcile step built (the `reconcile` skill, `scripts/docs/reconcile.mjs`, two eval cases, [run 2026-12-02](../../evidence/WI-AGENT-006/skill-evals-2026-12-02.md) on two models) with the grooming and release checklists; next: the D7 options, nothing moved yet
 
 ```
 WI ID:                AGENT-006
@@ -89,7 +89,7 @@ What differs from a team's agile practice: the stand-up is a written reconcile p
 2. `plan.md` drafted from the existing pieces, for review.
 3. A trial: ten open register items moved to the tracker, and one reconcile run over real session files.
 4. The rest moved and the register frozen; `CLAUDE.md`, `.claude/rules/docs.md`, `register-item-template.md`, `document-lifecycles.md` and `docs/sessions/README.md` updated.
-5. The reconcile skill, with evals like the `pre-push` skill's; the session archive (`WI-AGENT-003` step 4) folds into it.
+5. The reconcile skill, with evals like the `pre-push` skill's; the session archive (`WI-AGENT-003` step 4) folds into it. **Evals run 2026-12-02** (the lead: a baseline on Sonnet and Opus, each within a ceiling of relative 2.50): with the skill every check passed on both models; without it both models closed register 12 when asked in two of three runs. One grader fault found and fixed (an `llm` grader cannot read a file; now a regex). The `pre-push` cases rerun after its edits, unchanged in result. [Evidence](../../evidence/WI-AGENT-006/skill-evals-2026-12-02.md).
 6. The replaced documents retired.
 
 **Out of scope**
