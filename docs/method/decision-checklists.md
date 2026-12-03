@@ -28,7 +28,7 @@
 | What happens when each dependency is down: what does the user see, and was that tested against the real dependency or only a fake? | The fallback review: [patterns](../architecture/patterns.md), sections 14 and 15 |
 | Which environment decisions are an environment target and which are a runtime fallback, and why? | Tests silently using fakes: [patterns](../architecture/patterns.md), "Two meanings of fallback" |
 | Money, time and identifiers: the representation of money, the time zone and daylight-saving rule for scheduled times, and who generates identifiers. | The first-slice contract: integer cents, UTC windows, an order id derived from the idempotency key |
-| Does every component a decision names have a work item that builds it, and does every core context have a target-state design (its scale, access patterns and cost) even where the first build is a cheap one? | The mock issuer, named in an ADR and the tech stack and built by no item (backlog outline of 2026-10-29, gaps 5 and 6); search, a core context with no design (register 246, `WI-ARCH-005`); [lesson L-02](lessons.md#l-02-settling-decisions-before-building-reduces-rework) |
+| Does every component a decision names have a work item that builds it, and does every core context have a target-state design (its scale, access patterns and cost) even where the first build is a cheap one? | The mock issuer, named in an ADR and the tech stack and built by no item (backlog outline of 2026-10-29, gaps 5 and 6); search, a core context with no design (register 246, `WI-ARCH-006`); [lesson L-02](lessons.md#l-02-settling-decisions-before-building-reduces-rework) |
 
 ## Business and product
 

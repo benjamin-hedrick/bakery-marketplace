@@ -1,7 +1,7 @@
-> **Status:** Ready · written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause. The lead gave the target scale and the cost approach the same day (open points resolved)
+> **Status:** Ready · written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause. The lead gave the target scale and the cost approach the same day (open points resolved). Numbered `ARCH-005` until 2026-12-02, an id the C4 component diagrams already had (register 249)
 
 ```
-WI ID:                ARCH-005
+WI ID:                ARCH-006
 Title:                Search and discovery: the target-state design and its low-cost local and MVP implementation
 Type:                 Decision
 Epic:                 EPIC-SEARCH
