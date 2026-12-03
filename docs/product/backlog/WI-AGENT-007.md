@@ -1,4 +1,4 @@
-> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: separate the eval work into one folder that can become its own repository, make packet v3 without the batch read, and eval `CLAUDE.md` before it changes again; the folder's layout and the `CLAUDE.md` eval cases are the lead's to agree
+> **Status:** Ready · written 2026-12-02 from the lead's direction the same day: separate the eval work into one folder that can become its own repository, make packet v3 without the batch read, and eval `CLAUDE.md` before it changes again; the folder's layout and the `CLAUDE.md` eval cases are the lead's to agree. Approved by the lead the same day, who expects some of it may need exploring together before it settles
 
 ```
 WI ID:                AGENT-007
@@ -7,7 +7,7 @@ Type:                 Tooling
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Engineering/Build
-Status:               Proposed
+Status:               Ready
 Size:                 M
 Verification class:   V1
 ADRs and NFRs affected: none
