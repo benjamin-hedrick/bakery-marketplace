@@ -53,6 +53,7 @@ This table was written before the film was run; the film was run, composed and c
 - It stops after 3 minutes, so the recorder writes chunks (about a second can be lost between two).
 - The last chunk is only pulled after it ends: the director stops the recorder and waits for it **before** stopping the emulator.
 - Early recordings failed while Android was still starting: the director starts the recorder after the app is on its first screen.
+- The general rule behind these (was lesson L-33, moved here 2026-12-02): stop and pull a recorder before tearing down what it records, re-time each chunk by its wall-clock start, and start recording once the system is ready.
 
 ## First runs, in order
 
