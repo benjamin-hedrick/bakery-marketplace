@@ -499,5 +499,5 @@ Every file under `docs/history/` was read in full: 87 of 87. "No finding" means 
 |---|---|
 | [`docs/method/lessons.md`](../../method/lessons.md) | Section 2 |
 | [The reconcile of 2026-12-02](../../coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md), "Candidate lessons" and "Surprises and mistakes" | Sections 1 and 5 |
-| [Session 2026-12-02T2211Z](../../sessions/2026-12/2026-12-02T2211Z-feature-security-fixes-and-reorg-f8d4.md) | Four candidates (section 5); its mistakes (`L-51`, `L-54`) |
-| [Session 2026-12-03T0025Z](../../sessions/2026-12/2026-12-03T0025Z-feature-lessons-and-session-tooling-8ca3.md) | Five candidates (section 5); its mistakes (`L-24` refused by the hook, `L-43`) |
+| [Session 2026-12-02T2211Z](../../history/sessions/2026-12/2026-12-02T2211Z-feature-security-fixes-and-reorg-f8d4.md) | Four candidates (section 5); its mistakes (`L-51`, `L-54`) |
+| [Session 2026-12-03T0025Z](../../history/sessions/2026-12/2026-12-03T0025Z-feature-lessons-and-session-tooling-8ca3.md) | Five candidates (section 5); its mistakes (`L-24` refused by the hook, `L-43`) |
