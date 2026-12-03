@@ -106,6 +106,7 @@ Seven of the ten test episodes recorded by 2026-10-30 were found by the clean Li
 What has worked in this repository, stated as practice:
 
 - State assumptions before drafting a decision, so I can redirect early.
+- On resume, and before acting on review findings, show the state, the plan and the decisions needed, then wait (lesson L-53).
 - Say whether a request is analysis (read and report) or generation (write files); do not edit during analysis.
 - Inspect before editing and run before claiming. Report failures and skips as plainly as passes.
 - Keep scope narrow. If something needs a larger change, stop and flag it.
@@ -116,7 +117,7 @@ What has worked in this repository, stated as practice:
 
 ## What the sessions cost
 
-Each Claude Code session's cost, model time and size were copied by me from the usage screen at its end and recorded under `docs/history/ai-usage/ai-usage-*.md`. The screen labels its figures approximate and the repository did not measure them. **Cost is shown as a relative cost, not as money:** the screen's figure divided by a base of 2.00 (the size of a small session), to two decimals, so a session of 12.00 was about twelve times that small one. The screen's dollar figures are not an accurate measure of what the work costs most users, and they were left out on purpose (register 175, 2026-11-11). Wall-clock time is not recorded: it is mostly me reading, deciding and waiting, and says little. The planning in chat before the repository and the September delegation packets are not in this table. **The model is named in both places:** the record's "Main model" line gives the model and its tokens, and the table has a Model column, so a change of model shows in the roll-up (added 2026-11-23, at the lead's request; the records already named it, the table did not).
+Each Claude Code session's cost, model time and size were copied by me from the usage screen at its end and recorded under `docs/history/ai-usage/ai-usage-*.md`. The screen labels its figures approximate and the repository did not measure them. **Cost is shown as a relative cost, not as money:** the screen's figure divided by a base of 2.00 (the size of a small session), to two decimals, so a session of 12.00 was about twelve times that small one. The screen's dollar figures are not an accurate measure of what the work costs most users, and they were left out on purpose (register 175, 2026-11-11). Wall-clock time is not recorded: it is mostly me reading, deciding and waiting, and says little. The planning in chat before the repository and the September delegation packets are not in this table. Delegated runs (the analysis packets, the plugin evals) count against the same plan limits as the session that starts them, though the usage screen does not show them; they report their own cost. **The model is named in both places:** the record's "Main model" line gives the model and its tokens, and the table has a Model column, so a change of model shows in the roll-up (added 2026-11-23, at the lead's request; the records already named it, the table did not).
 
 | Session | Model | Work | Relative cost | API time | Lines added |
 |---|---|---|---:|---:|---:|

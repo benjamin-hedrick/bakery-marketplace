@@ -34,9 +34,9 @@ List the changed paths with `git diff --name-only origin/main...HEAD`, then:
 | `infra/**` | `node scripts/ci/terraform-checks.mjs` |
 | behaviour of the apps, the BFF or the services | offer `node scripts/ci/skeleton-smoke.mjs` (minutes, needs the stack): ask the lead, do not start it unasked |
 
-`docs/operations/scripts.md` section 5 lists every gate; `docs/process/quality-gates.md` says what the pipeline enforces. Run heavy gates one at a time, say before starting anything that takes minutes, and read a long run's log for its result line instead of waiting on the shell.
+`docs/operations/scripts.md` section 5 lists every gate; `docs/process/quality-gates.md` says what the pipeline enforces. Run heavy gates one at a time, say before starting anything that takes minutes, and read a long run's log for its result line instead of waiting on the shell. Read each gate's exit code directly, never through a pipe (`| tail`, `| Select-Object` report the pipe's status, not the gate's; lesson L-23).
 
-**The gates must have run on the commit that will be pushed.** A commit made after the gates (a usage record, a fix, a regenerated `TRACEABILITY.md`) means the affected gates run again on the new HEAD. Before every commit, read `git diff --cached --stat`: a staged rename or a stray build folder rides along otherwise.
+**The gates must have run on the commit that will be pushed.** A commit made after the gates (a usage record, a fix, a regenerated `TRACEABILITY.md`) means the affected gates run again on the new HEAD. Before every commit, read `git diff --cached --stat`: a staged rename or a stray build folder rides along otherwise. Then read the staged diff's content, not only its file list, for material not meant to be public (review text, answer keys, dollar figures, private paths, clear-text values; lesson L-42), and reread each sentence of state in the commit message and any handoff or evidence record against the check that makes it true (done, pushed, exists, passed; lesson L-43).
 
 ## 4. Report, then wait
 
