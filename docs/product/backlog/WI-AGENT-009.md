@@ -1,4 +1,4 @@
-> **Status:** Proposed · written 2026-12-02 from the lead's direction the same day: keep relative sizing, and work out new measures and a process for AI-paced work (whether and how to delegate, what context is passed, what access is allowed), re-examining the line between a work item and a delegation packet against the evidence collected
+> **Status:** Ready · written 2026-12-02 from the lead's direction the same day: keep relative sizing, and work out new measures and a process for AI-paced work (whether and how to delegate, what context is passed, what access is allowed), re-examining the line between a work item and a delegation packet against the evidence collected. Approved by the lead the same day, who expects it may need exploring together before it settles
 
 ```
 WI ID:                AGENT-009
@@ -7,7 +7,7 @@ Type:                 Process
 Epic:                 EPIC-REPO-OPS
 Shared with epic(s):  none
 Hat/Owner:            Manager/Lead
-Status:               Proposed
+Status:               Ready
 Size:                 M
 Verification class:   V0
 ADRs and NFRs affected: none
