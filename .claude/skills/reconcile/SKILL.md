@@ -53,7 +53,7 @@ Ids are `R<YYYYMMDD>-<n>`, numbered within the record. A plan impact is only pro
 
 ## 3. Stop and hand over
 
-- Change nothing but the record: no issue, no register item, no spec banner, no `plan.md` edit, even when a change looks obvious. Put it in the proposed changes.
+- Change nothing but the record: no issue, no register item, no spec banner, no `plan.md` edit, and no regeneration of `STATUS.md` or `TRACEABILITY.md` (that is step 2, the apply), even when a change looks obvious. Put it in the proposed changes.
 - If the lead's request already decides a change ("close register 12", "open issues for the rest"), record it as a proposed change marked **decided by the lead**, with their words, and say it is applied in step 2. The reconcile still makes no change itself: the record stays one read-only step, and the apply step keeps one trail.
 - If the tracker cannot be read (`gh` not signed in, no issues yet), say so in the record and continue.
 - Commit the record alone (`Reconcile <date>: <branch>, <n> session files, <n> proposed changes`), with `-m` or `-F <file>`. Do not push.
