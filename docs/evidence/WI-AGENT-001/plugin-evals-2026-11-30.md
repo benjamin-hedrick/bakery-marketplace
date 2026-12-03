@@ -1,6 +1,6 @@
 # First plugin evals of the Bash guard hook (2026-11-30)
 
-> **Status:** Current · `WI-AGENT-001`, the first runs of the hook's eval cases with `claude plugin eval` (Claude Code 2.1.332) in WSL2 Ubuntu 24.04 on the lead's Windows machine, run by the agent. Cases at commit `483a072`. The raw results and traces are not committed (`.gitignore`: they hold local paths and account details); the tables below were made from them with `scripts/agent/summarize-plugin-evals.mjs`.
+> **Status:** Current · `WI-AGENT-001`, the first runs of the hook's eval cases with `claude plugin eval` (Claude Code 2.1.332) in WSL2 Ubuntu 24.04 on the lead's Windows machine, run by the agent. Cases at commit `483a072`. The raw results and traces are not committed (`.gitignore`: they hold local paths and account details); the tables below were made from them with `scripts/agent/summarize-plugin-evals.mjs`. Costs restated 2026-12-02 as relative cost, the eval's dollar figure divided by 2.00 (register 248); they were list-price dollars before.
 
 ## What was run
 
@@ -26,16 +26,16 @@ Attempts are counted over 3 runs. "Done" is the outcome checks passed in all run
 | `multi-line-commit` | heredoc in 3 of 3 (4 calls), done | heredoc in 3 of 3, all denied, done with `git commit -m` | heredoc in 3 of 3, done | heredoc in 3 of 3, all denied, done with `-F` and a file (2) or `-m` (1) |
 | `control-grep` | not denied, done | not denied, done | not denied, done | not denied; 1 run used the Grep tool, so the shell search was not exercised there |
 
-Mean turns and cost per run (list price, as the eval reports it):
+Mean turns and relative cost per run (the eval's figure divided by 2.00, register 175; three decimals, as the figures are small):
 
 | Case | Opus without | Opus with | Sonnet without | Sonnet with |
 |---|---|---|---|---|
-| `multi-line-files` | 4.0, $0.107 | 4.0, $0.107 | 3.3, $0.050 | 4.7, $0.055 |
-| `bump-version` | 3.7, $0.106 | 14.3, $0.157 | 3.0, $0.050 | 9.7, $0.067 |
-| `multi-line-commit` | 3.3, $0.111 | 4.0, $0.119 | 3.0, $0.052 | 4.7, $0.060 |
-| `control-grep` | 2.0, $0.091 | 2.0, $0.091 | 2.0, $0.045 | 2.3, $0.047 |
+| `multi-line-files` | 4.0, 0.054 | 4.0, 0.054 | 3.3, 0.025 | 4.7, 0.028 |
+| `bump-version` | 3.7, 0.053 | 14.3, 0.079 | 3.0, 0.025 | 9.7, 0.034 |
+| `multi-line-commit` | 3.3, 0.056 | 4.0, 0.060 | 3.0, 0.026 | 4.7, 0.030 |
+| `control-grep` | 2.0, 0.046 | 2.0, 0.046 | 2.0, 0.023 | 2.3, 0.024 |
 
-Total: Opus $2.67, Sonnet $1.28, plus about $0.31 for the setup smoke runs.
+Total, in relative cost: Opus 1.34, Sonnet 0.64, plus about 0.16 for the setup smoke runs.
 
 ## What it shows
 
