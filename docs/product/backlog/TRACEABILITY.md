@@ -1,17 +1,17 @@
 # Traceability: work item to tests to evidence
 
-> **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`. **Updated before each pull request and at a reconcile, not on every change:** between those, a newer banner, test or evidence record may not be shown here.
+> **Status:** Generated · do not edit; `node scripts/docs/traceability.mjs` regenerates it and `--check` verifies it. Files are matched by naming the work item id as a whole word, so a missing entry means the link is not written down, not that nothing tests it, and a work item that is a document has no test by nature. Tests are the files under `tests/` and `test/` folders; evidence is `docs/evidence/`. **Updated before each pull request and at a reconcile's apply step, not on every change:** between those, a newer banner, test or evidence record may not be shown here.
 
 Of 59 work items marked Done: 31 are named by a test file, 22 by an evidence record, 18 by neither.
 
 | Item | Title | Status | Test files naming it | Evidence records naming it |
 |---|---|---|---|---|
-| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `skill-evals-2026-11-30.md` |
-| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | Done | *none* | `skill-evals-2026-11-30.md` |
-| [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | In progress | `resume.test.mjs` | *none* |
+| [AGENT-001](WI-AGENT-001.md) | A hook that denies Bash heredocs and sed -i | Done | `bakery-guard.test.mjs` | `plugin-evals-2026-11-30.md`, `skill-evals-2026-11-30.md`, `lesson-mining-2026-12-02.md` |
+| [AGENT-002](WI-AGENT-002.md) | Project skills for the push and the session close | Done | *none* | `skill-evals-2026-11-30.md`, `skill-evals-2026-12-02.md`, `lesson-mining-2026-12-02.md` |
+| [AGENT-003](WI-AGENT-003.md) | One file per session for the handoff, decisions, lessons, mistakes and usage | In progress | `resume.test.mjs` | `lesson-mining-2026-12-02.md` |
 | [AGENT-004](WI-AGENT-004.md) | Streamline the assistant's context: CLAUDE.md, path-scoped rules and memory | Done | *none* | *none* |
-| [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | In progress | `analysis-tree.test.mjs` | *none* |
-| [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | In progress | `reconcile.test.mjs` | `inventory-2026-12-02.md` |
+| [AGENT-005](WI-AGENT-005.md) | Bounded analysis packets, run on several models and scored against answer keys | In progress | `analysis-tree.test.mjs` | `lesson-mining-2026-12-02.md` |
+| [AGENT-006](WI-AGENT-006.md) | One explicit set of planning and tracking artifacts, and the working cycle that keeps them current | In progress | `reconcile.test.mjs` | `skill-evals-2026-11-30.md`, `skill-evals-2026-12-02.md`, `inventory-2026-12-02.md` and 1 more |
 | [AGENT-008](WI-AGENT-008.md) | Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap | In progress | *none* | `d7-options-2026-12-02.md`, `inventory-2026-12-02.md` |
 | [ARCH-001](WI-ARCH-001.md) | C4 Diagrams — System Context + Container | Done | *none* | `baseline-2026-10-30.md` |
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | Done | *none* | *none* |
@@ -30,8 +30,8 @@ Of 59 work items marked Done: 31 are named by a test file, 22 by an evidence rec
 | [CAT-003](WI-CAT-003.md) | Cache-aside for the published listings that browse and detail read | In review | `ListingCacheConfigTests.cs`, `ListingCacheRedisTests.cs`, `ListingCacheTests.cs` | `README.md`, `after-2026-11-07.md`, `baseline-2026-11-07.md` and 1 more |
 | [CAT-005](WI-CAT-005.md) | Listing stock fields and vendor stock controls | Done | `ListingStockTests.cs`, `ConcurrencyContractTests.cs` | *none* |
 | [CAT-006](WI-CAT-006.md) | Stock reservation and release endpoints | Done | `StockReservationTests.cs`, `BatchContractTests.cs` | `catalog-record-kinds-2026-11-18.md` |
-| [CAT-007](WI-CAT-007.md) | Safe listing writes for the vendor's screens: an edit precondition, stock settings without the quantity, an idempotent create, and the BFF operations | In review | `listings.test.ts`, `CosmosCatalogTests.cs`, `ListingEditPreconditionTests.cs` and 4 more | `real-stack-2026-11-18.md`, `real-stack-2026-11-18.md` |
-| [CAT-008](WI-CAT-008.md) | The vendor's listing and stock screens: list, create, edit, publish and adjust stock in the vendor's web app | In review | `vendor-listings.spec.ts`, `helpers.ts`, `listings.spec.ts` and 1 more | `real-stack-2026-11-18.md`, `real-stack-2026-11-18.md` |
+| [CAT-007](WI-CAT-007.md) | Safe listing writes for the vendor's screens: an edit precondition, stock settings without the quantity, an idempotent create, and the BFF operations | In review | `listings.test.ts`, `CosmosCatalogTests.cs`, `ListingEditPreconditionTests.cs` and 4 more | `lesson-mining-2026-12-02.md`, `real-stack-2026-11-18.md`, `real-stack-2026-11-18.md` |
+| [CAT-008](WI-CAT-008.md) | The vendor's listing and stock screens: list, create, edit, publish and adjust stock in the vendor's web app | In review | `vendor-listings.spec.ts`, `helpers.ts`, `listings.spec.ts` and 1 more | `lesson-mining-2026-12-02.md`, `real-stack-2026-11-18.md`, `real-stack-2026-11-18.md` |
 | [CHAOS-001](WI-CHAOS-001.md) | Chaos scenarios, phase 1: the foundation, the events and cache layers, the C# services | In review | `ChaosHostTests.cs` | *none* |
 | [CHAOS-002](WI-CHAOS-002.md) | Chaos scenarios, phase 2: the repository, broadcast, payment, catalog-gateway and notification-sender layers | In review | `ChaosSenderTests.cs`, `ChaosHostTests.cs`, `ChaosRepositoryTests.cs` and 1 more | *none* |
 | [CHAOS-003](WI-CHAOS-003.md) | Chaos scenarios: the lost response, and the TypeScript library with the BFF's gate and client layers | In review | `chaos-outcomes.test.ts` | `README.md`, `README.md`, `flows-07-11-2026-11-11.md` and 1 more |
@@ -71,7 +71,7 @@ Of 59 work items marked Done: 31 are named by a test file, 22 by an evidence rec
 | [NFR-001](WI-NFR-001.md) | Draft the Non-Functional Requirements document | Done | *none* | *none* |
 | [NOT-001](WI-NOT-001.md) | Notification service: consume order events and dispatch through a sender adapter | In review | `RedisBatchDeliveryTests.cs` | *none* |
 | [NOT-002](WI-NOT-002.md) | Notification templates for the order lifecycle | In review | *none* | *none* |
-| [OBS-001](WI-OBS-001.md) | Traces in deployed DEV: an OpenTelemetry collector to Application Insights, and the chaos scenarios' spans in the evidence | In progress | `proxy-trace.test.ts`, `dev-deploy.test.mjs`, `pipeline-structure.test.mjs` | `dev-and-uat-teardown-2026-11-22.md`, `dev-tracing-2026-11-22.md`, `dev-tracing-2026-11-23.md` |
+| [OBS-001](WI-OBS-001.md) | Traces in deployed DEV: an OpenTelemetry collector to Application Insights, and the chaos scenarios' spans in the evidence | In progress | `proxy-trace.test.ts`, `dev-deploy.test.mjs`, `pipeline-structure.test.mjs` | `lesson-mining-2026-12-02.md`, `dev-and-uat-teardown-2026-11-22.md`, `dev-tracing-2026-11-22.md` and 1 more |
 | [OPS-001](WI-OPS-001.md) | Draft the SLA/SLO document | Done | *none* | *none* |
 | [OPS-002](WI-OPS-002.md) | Runbook: first scenario and the template | Done | *none* | `runbook-event-broker-2026-10-30.md` |
 | [OPS-003](WI-OPS-003.md) | Draft the monitoring/alerting plan | Done | *none* | *none* |

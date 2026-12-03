@@ -3,7 +3,7 @@ kind: reconcile
 branch: all
 head: c61b4900
 covers: [docs/sessions/2026-12/2026-12-02T2211Z-feature-security-fixes-and-reorg-f8d4.md, docs/sessions/2026-12/2026-12-03T0025Z-feature-lessons-and-session-tooling-8ca3.md, docs/sessions/2026-12/2026-12-03T0109Z-feature-lessons-and-session-tooling-1d5c.md]
-status: proposed
+status: applied
 ---
 
 # Reconcile 2026-12-02: `feature/security-fixes-and-reorg` and the stacked `feature/lessons-and-session-tooling`
@@ -160,4 +160,33 @@ From this reconcile:
 
 ## Applied
 
-Not yet (step 2).
+2026-12-02: the lead approved R20261203-1 to -5 "as you proposed". The tracker is not set up yet, so they were applied by hand.
+
+**After this record was written**, the pull request for `feature/security-fixes-and-reorg` merged by rebase, so `8e6eae31` is now `3155baaf` on `main`. This branch was rebased onto `origin/main`, which rewrote the ids this record names. Matched by subject:
+
+| Id in this record | Now |
+|---|---|
+| head `c61b4900` | `bd9e4a63` |
+| `0aade91` (0109Z's head) | `625fb40c` |
+| `333d09f` (0025Z's head) | `a8e5cc74` |
+| `15676a5` (2211Z's head) | `3811f306`, on `main` |
+| `a3ab520d` | `a782f30e` |
+| `375e8a60` | `fbb5e47e` |
+
+| Id | Where |
+|---|---|
+| R20261203-1 | The `session-close` skill: divide every cost figure; a dollar figure without its sign is not relative. Also a case in lesson L-54. |
+| R20261203-2 | `reconcile.mjs` (`dd5067cd`). For one branch it counts the records and session files whose head is on the branch's history, and matches a head a rebase rewrote by its subject. It has two tests, one of them a stacked branch in a throwaway repository. It now finds this record after the rebase. |
+| R20261203-3 | "At a reconcile's apply step" in the docs rule, `working-cycle.md`, the reconcile skill, the lifecycles, the scripts index and both generators' header text, with a dated note on D3 (`75ffa772`). That commit broke `status.mjs` (an unescaped apostrophe), and `f68e15af` fixed it. `STATUS.md` and `TRACEABILITY.md` are regenerated in this apply. |
+| R20261203-4 | `WI-AGENT-008`'s candidate-lessons open point closed, with R20261202-9 (`7f9e052d`), once the lead approved the lesson-mining proposal as written. |
+| R20261203-5 | The three session files roll off to `docs/history/sessions/2026-12/` in the commit after this one. |
+| R20261203-6 | **Withdrawn** (the lead, 2026-12-02): the first pull request has merged, and no pull request is scheduled for this branch yet, so the order it would have recorded does not apply now. |
+
+**The lead's other decisions the same day,** applied as well:
+
+- the lesson-mining proposal, as written (`4c718ef5`, `146a00da`, `f3535fa8`; registers 245 and 248 resolved);
+- `WI-ARCH-005` Ready with its scale and cost inputs (`c2a8acaa`, register 246 updated);
+- `WI-AGENT-007` and `WI-AGENT-009` Ready (`c847549a`);
+- `WI-AGENT-008`'s notes and archive points (`7f9e052d`).
+
+**Found while applying:** `ARCH-005` names two items (register 249, `c2a8acaa`).
