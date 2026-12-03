@@ -32,7 +32,7 @@ Scope: Search & Discovery · Primary hat(s): Architect, Digital PM · Status: se
 - 🔶 SRCH-001 (Service Implementation) — see `WI-SRCH-001.md` — matching listings and carts against the customer's allergen profile (customer-only endpoints; the public browse is unchanged)
 - 🟢 SRCH-002 (Integration) — Blend sponsored placement into results (Partnership relationship w/ Advertising, per bounded context map)
 - ⚪ SRCH-003 (Service Implementation) — Ranking logic, organic vs. sponsored
-- ⚪ ARCH-005 (Decision) — Search and discovery: the target-state design and its low-cost local and MVP implementation (use cases, access patterns, target scale, costs; an ADR) — added 2026-12-02 (register 246); spec: `WI-ARCH-005.md`
+- ✅ ARCH-005 (Decision) — Search and discovery: the target-state design and its low-cost local and MVP implementation (use cases, access patterns, target scale, costs; an ADR) — added 2026-12-02 (register 246); spec: `WI-ARCH-005.md`
 
 ### EPIC-PREFERENCES — Preferences & Dietary Safety
 Scope: Preferences & Dietary Safety · Primary hat(s): Architect, Digital PM · Status: see [STATUS.md](STATUS.md)
@@ -229,10 +229,10 @@ Scope: repo-level · Primary hat(s): Manager/Lead, Platform Engineering · Statu
 - ⚪ AGENT-004 (Tooling) — Streamline the assistant's context: `CLAUDE.md`, path-scoped rules and memory — added 2026-12-01; spec: `WI-AGENT-004.md`
 - ⚪ AGENT-005 (Tooling) — Bounded analysis packets, run on several models and scored against answer keys — added 2026-12-01; spec: `WI-AGENT-005.md`
 - ⚪ AGENT-006 (Process) — One explicit set of planning and tracking artifacts (plan, tracker, specs, sessions, reconcile) and the working cycle that keeps them current — added 2026-12-02; spec: `WI-AGENT-006.md`
-- ⚪ AGENT-007 (Tooling) — The evals in one folder ready to become their own repository; packet v3; a baseline eval of `CLAUDE.md` — added 2026-12-02; spec: `WI-AGENT-007.md`
+- ✅ AGENT-007 (Tooling) — The evals in one folder ready to become their own repository; packet v3; a baseline eval of `CLAUDE.md` — added 2026-12-02; spec: `WI-AGENT-007.md`
 - ⚪ AGENT-008 (Process) — Inventory of the history, lessons and process artifacts that should leave this repository, and the peer repositories' overlap — added 2026-12-02; spec: `WI-AGENT-008.md`
 - ✅ AGENT-010 (Tooling) — The guard hook also denies multi-line inline interpreter scripts and here-strings (`WI-AGENT-001`'s decided extension) — added 2026-12-02 (reconcile R20261202-5); spec: `WI-AGENT-010.md`
-- ⚪ AGENT-009 (Process) — Sizing and delegating AI-paced work: new measures, the delegation decision, and the line between a work item and a delegation packet — added 2026-12-02; spec: `WI-AGENT-009.md`
+- ✅ AGENT-009 (Process) — Sizing and delegating AI-paced work: new measures, the delegation decision, and the line between a work item and a delegation packet — added 2026-12-02; spec: `WI-AGENT-009.md`
 - ⚪ REPO-002 (Infra/Environment) — GitHub Projects board setup (`Backlog → Ready → In Progress → Review → Done`, per docs/product/scope.md) (Open Item #12)
 - ⚪ REPO-003 (Document/Artifact) — Review how deferred items, set-aside notes and ideas, and delegated-work findings are captured (parking lot, register, deferred specs, intake) — added 2026-10-30; spec: `WI-REPO-003.md`
 - ⚪ DOC-001 (Document/Artifact) — Method documents, templates, checklists and standards not yet written — added 2026-10-30 to track gaps found by the documentation review; spec: `WI-DOC-001.md`
