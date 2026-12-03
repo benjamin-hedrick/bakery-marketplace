@@ -106,7 +106,7 @@ Read in full for this draft: [vision](vision.md), [scope](scope.md), [roadmap](r
 
 1. [x] **R2's end. Resolved 2026-12-02:** complete at `main` as it is; the In review items' follow-ups go to M6.
 2. [x] **Tags. Resolved 2026-12-02:** yes, and tagging becomes a step of the working cycle (`WI-AGENT-006`).
-3. [ ] **R3's content:** M6 and M7 agreed and the admin's screens deferred (2026-12-02). Search: its target state is designed first (`WI-ARCH-005`, register 246), and the release that builds it is decided after; the lead's aim is to close the design gap and learn from it, not to pull search into R3.
+3. [ ] **R3's content:** M6 and M7 agreed and the admin's screens deferred (2026-12-02). Search: its target state is designed first (`WI-ARCH-006`, register 246), and the release that builds it is decided after; the lead's aim is to close the design gap and learn from it, not to pull search into R3.
 4. [x] **Sizing. Resolved 2026-12-02:** relative sizing (S, M, L) continues; new measures for AI-paced work (usage, unattended risk, quality risk) and the delegation decision are worked out in `WI-AGENT-009`. No points and no dates.
 5. [x] **`vision.md`. Resolved 2026-12-02:** rewritten high level (vision, mission, about, problem, users, value, success measures, principles, non-goals), with no current state or plan.
 

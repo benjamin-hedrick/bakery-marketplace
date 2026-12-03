@@ -50,7 +50,7 @@ Superseded and obsolete items are not counted.
 | EPIC-QUEUE-DISPLAY | 3 of 5 | QUE-001, QUE-002, QUE-003, QUE-004, QUE-005 |
 | EPIC-RATE-LIMITING | 0 of 1 | RATE-001 |
 | EPIC-REPO-OPS | 3 of 13 | AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, AGENT-007, AGENT-008, AGENT-009, AGENT-010, DOC-001, EVID-001, REPO-003 |
-| EPIC-SEARCH | 0 of 2 | ARCH-005, SRCH-001 |
+| EPIC-SEARCH | 0 of 2 | ARCH-006, SRCH-001 |
 | EPIC-SECRETS | 1 of 2 | SEC-001, SEC-003 |
 | EPIC-SHARED-TOOLING | 2 of 2 | TOOL-001, TOOL-002 |
 | EPIC-TAGS | 0 of 5 | TAG-001, TAG-002, TAG-003, TAG-004, TAG-005 |
@@ -78,7 +78,7 @@ Epics with no spec yet are listed, with their planned items, in `epic-catalog.md
 | [ARCH-002](WI-ARCH-002.md) | Capability Map / Business Architecture View | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/capability-map.md` |
 | [ARCH-003](WI-ARCH-003.md) | Data Model / API Contracts (per service) | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/data-model-api-contracts.md` |
 | [ARCH-004](WI-ARCH-004.md) | Formal Event-Storming Session Output | EPIC-ARCH-DOCS | Done | evidence: `docs/architecture/ddd/event-storming.md` |
-| [ARCH-005](WI-ARCH-005.md) | Search and discovery: the target-state design and its low-cost local and MVP implementation | EPIC-SEARCH | Ready | written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause. The lead gave the target scale and the cost approach the same day (open points resolved) |
+| [ARCH-006](WI-ARCH-006.md) | Search and discovery: the target-state design and its low-cost local and MVP implementation | EPIC-SEARCH | Ready | written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause. The lead gave the target scale and the cost approach the same day (open points resolved). Numbered `ARCH-005` until 2026-12-02, an id the C4 component diagrams already had (register 249) |
 | [AUTH-001](WI-AUTH-001.md) | JWT validation middleware + resource-ownership helper (/tools/auth-middleware equivalent) | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.Auth` and `tools/tests/BakeryMarketplace.Auth.Tests` |
 | [AUTH-002](WI-AUTH-002.md) | Per-service resource-ownership check pattern + reference application | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.Auth/ResourceOwnershipHandler.cs` and its tests |
 | [AUTH-005](WI-AUTH-005.md) | Local mock OIDC issuer — token minting + PKCE authorization-code flow | EPIC-AUTH | Done | evidence: `tools/BakeryMarketplace.MockOidcHost` and the `MockOidc*` tests in `tools/tests/BakeryMarketplace.Auth.Tests` |
@@ -252,7 +252,7 @@ Accepted: 23 · Superseded: 1
 | Item status | Count |
 |---|---|
 | Deferred | 15 |
-| Resolved | 132 |
+| Resolved | 133 |
 | Accepted | 9 |
 | Tracking | 14 |
-| Open | 79 |
+| Open | 78 |
