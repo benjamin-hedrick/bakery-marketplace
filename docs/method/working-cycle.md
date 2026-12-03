@@ -1,6 +1,6 @@
 # The working cycle: separate steps, combined by cadence
 
-> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6); the lead's answers on the open points the same day. Built: the session close, and the reconcile (the `reconcile` skill and `scripts/docs/reconcile.mjs`; its evals not run yet). Roll-off built 2026-12-02 to a history folder in this repository (the lead: the organization first; a copy to another repository and a purge later). Apply by hand until the tracker (GitHub Issues, D1) is set up: the lead approves, the accepted changes are made where the lead says (a spec, its open points, the register), and the record gets its applied list and `status: applied`. The first reconcile record: `docs/coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md`. The lead's starting cadence: not every session; a reconcile expected before each pull request; grooming weekly.
+> **Status:** Draft · 2026-12-02 (`WI-AGENT-006` D6); the lead's answers on the open points the same day. Built: the session close, and the reconcile (the `reconcile` skill and `scripts/docs/reconcile.mjs`; its evals run 2026-12-02, `docs/evidence/WI-AGENT-006/skill-evals-2026-12-02.md`). The tag rule amended 2026-12-02 (the lead): the assistant may push a tag when the lead says so. Roll-off built 2026-12-02 to a history folder in this repository (the lead: the organization first; a copy to another repository and a purge later). Apply by hand until the tracker (GitHub Issues, D1) is set up: the lead approves, the accepted changes are made where the lead says (a spec, its open points, the register), and the record gets its applied list and `status: applied`. The first reconcile record: `docs/coordination/2026-12/2026-12-02T2018Z-reconcile-all-8ea8.md`. The lead's starting cadence: not every session; a reconcile expected before each pull request; grooming weekly.
 
 The cycle that keeps the plan, the tracker and the repository current is split into **separate steps**. Each step has one job, its own inputs and outputs, its own trigger, and leaves its own record, so each can run alone, be repeated safely, and be audited. **Which steps run together is decided separately** (the cadences below), as a process and audit choice, and can change without changing the steps.
 
@@ -14,7 +14,7 @@ The cycle that keeps the plan, the tracker and the repository current is split i
 | 3 | **Roll-off** | Move covered session files to history | Session files an applied reconcile record covers | `docs/history/sessions/<YYYY-MM>/` (`reconcile.mjs --roll-off --apply`, staged by `git mv`) | The lead (it removes files) | Yes: moves only what is fully applied |
 | 4 | **Grooming** | Decide, together, what is next | The tracker, `plan.md`, the reconcile records since the last grooming, the feedback (evals, reviews, analysis, market) | A grooming record: decisions and the tracker changes they need (applied by step 2) | The lead decides | Yes: decisions are dated |
 | 5 | **Plan revision** | Change releases, milestones or features | Grooming decisions that touch the plan | `plan.md` and a line in its revision log | The lead | Yes |
-| 6 | **Release** | Close a release | The release's milestones met (`plan.md`) | A git tag on the last commit, release notes from the reconcile records, `plan.md`'s state | The lead pushes the tag | Yes: a tag exists once |
+| 6 | **Release** | Close a release | The release's milestones met (`plan.md`) | A git tag on the last commit, release notes from the reconcile records, `plan.md`'s state | The lead pushes the tag, or says the assistant may | Yes: a tag exists once |
 
 Generated tables (`STATUS.md`, `TRACEABILITY.md`) are refreshed before each pull request (`WI-AGENT-006` D3); that is part of the push, not of this cycle.
 
@@ -61,7 +61,7 @@ Together, with the lead deciding. Write the record at `node scripts/docs/reconci
 1. Every milestone of the release is met in `plan.md` (or the lead accepts the release with named follow-ups, as for R2).
 2. A reconcile covers every session on the release's branches.
 3. Release notes: written from the reconcile records since the last release (what was built, with links to the evidence; the follow-ups), in the tag's annotation or a release page.
-4. The tag: `git tag -a r<n> <commit> -F <notes file>` on the release's last commit. **The lead pushes it** (`git push origin r<n>`); the assistant never pushes a tag.
+4. The tag: `git tag -a r<n> <commit> -F <notes file>` on the release's last commit. **The lead pushes it** (`git push origin r<n>`), or says the assistant may; the assistant never pushes a tag unasked, and pushes it as a command of its own (the lead, 2026-12-02, after `r1` and `r2` were pushed that way).
 5. `plan.md`: the release's state, the commit and the tag; a revision-log line.
 6. Then apply (step 2) and roll-off (step 3) for what the release covered.
 
