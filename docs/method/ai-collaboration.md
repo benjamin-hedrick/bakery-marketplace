@@ -113,7 +113,11 @@ What has worked in this repository, stated as practice:
 - When a PR check fails, do not push a fix per error: reproduce locally, run every gate on the final tree, and push once.
 - Record what was found and not fixed, in the same change.
 - Do not push a branch whose earlier commits contain material that should not be public: a merge or a rebase merge keeps every pushed commit in `main`, so clean the commits first (rewrite or squash). The October review branch was handled that way (decision D-17); later branches were pushed and rebase-merged as they were.
-- On a Windows development machine with a bash-like shell: write a long script to a file and run it, because long heredocs containing quotes fail to parse; the shell may reset to the repository root between commands, so use absolute paths; Git warns that line endings will change, which is expected (`.gitattributes` normalizes them).
+- On a Windows development machine with a bash-like shell: write a long script to a file and run it, because long heredocs containing quotes fail to parse; the shell may reset to the repository root between commands, so use absolute paths; Git warns that line endings will change, which is expected (`.gitattributes` normalizes them). Traps still worth watching there, each of which cost a command or a run (register 201):
+  - **Windows PowerShell 5.1 can split a native command's argument at a dot** (Terraform's `-var-file=<name>.tfvars`, 2026-11-19): quote the whole argument, or pass the rest literally with `--%`.
+  - **An edit script can write Windows line endings** (2026-11-18), which `dotnet format` and the formatters then reject: write with `\n` explicitly, and check the files before the commit.
+  - **Check line endings with `git ls-files --eol`,** not a byte count through Git Bash, which once suggested committed files were affected when only the working copy was (2026-11-21).
+  - **A command passed through two shells is expanded by the outer one first:** a profile line written through Git Bash and `wsl.exe` unquoted froze the whole Windows `PATH` into the WSL profile (2026-11-30). Put anything with variables in a script file and run that (`scripts/agent/README.md`, Setup).
 
 ## What the sessions cost
 
