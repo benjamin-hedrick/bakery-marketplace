@@ -5,7 +5,10 @@ head: 0aade91
 pushed: false
 work_items: [WI-AGENT-008]
 register: [248]
-usage: not read
+relative_cost: 4.91
+api_minutes: 16
+lines_added: 682
+lines_removed: 9
 ---
 
 # Session 2026-12-03T0109Z: the lesson-mining pass (WI-AGENT-008 requirement 2)
@@ -95,4 +98,18 @@ None needs a register item beyond 248.
 
 ## Usage
 
-Not read: the lead will paste the usage screen next.
+Figures copied by the lead from the Claude Code usage screen; approximate. Relative cost is the screen's cost divided by 2.00, to two decimals: a size, not a price. Wall time and plan limits are not recorded.
+
+| | This session (`feature/lessons-and-session-tooling`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 4.91 |
+| API time | 15 min 38 s |
+| Lines added / removed (the screen's count; includes documents) | 682 / 9 |
+| Main model (Opus 5.5): tokens | 12.2k input, 103.0k output, 15.8M cache read, 568.0k cache write |
+| Main model relative cost | 4.91 |
+| Small model (Haiku 5.5) relative cost | under 0.01 (1.2k input, 15 output) |
+| Requests to the main model; share of input served from the prompt cache | 85; 96% |
+| Prompt cache misses | none; 1 expected rebuild (compaction or tool-result clearing) |
+| Subagents | none |
+
+Most of the session was reading: 87 history files (about 710 KB) and the other sources, before one evidence record was written. The screen's "what's contributing" panel covers the last 24 hours across sessions on this computer, not this session, so it is not recorded here. The figures were read after the session file's first commit (`514dad6`), so this update is not in them.
