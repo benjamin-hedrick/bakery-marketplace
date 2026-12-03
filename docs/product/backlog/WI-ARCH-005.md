@@ -1,4 +1,4 @@
-> **Status:** Proposed · written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause
+> **Status:** Ready · written 2026-12-02 at the lead's request: design search's target state (use cases, access patterns, target scale, costs) before deciding which release builds it; register 246 records the gap and its cause. The lead gave the target scale and the cost approach the same day (open points resolved)
 
 ```
 WI ID:                ARCH-005
@@ -7,7 +7,7 @@ Type:                 Decision
 Epic:                 EPIC-SEARCH
 Shared with epic(s):  EPIC-CATALOG, EPIC-ADVERTISING
 Hat/Owner:            Architect
-Status:               Proposed
+Status:               Ready
 Size:                 M
 Verification class:   V0
 ADRs and NFRs affected: ADR-0002, ADR-0004, ADR-0009, ADR-0014, ADR-0022; NFRs section 1; a new ADR
@@ -45,5 +45,5 @@ See `docs/process/definition-of-done.md`. Done when the ADR is accepted by the l
 Partial: the use cases, access patterns and option comparison can be drafted (and the option research can be a bounded analysis packet); the target scale, the budget and the decision are the lead's.
 
 **Open Points (working)**
-- [ ] The target scale's figures (the lead).
-- [ ] The budget ceiling for search at MVP scale (the lead).
+- [x] The target scale's figures (the lead). **Resolved 2026-12-02 (the lead):** hundreds of thousands of listings across thousands of bakeries, and hundreds of searches a minute, up to tens or more a second.
+- [x] The budget ceiling for search at MVP scale (the lead). **Resolved 2026-12-02 (the lead):** no hard budget. The design evaluates its options with estimated scale and cost for when it is built, and the lead selects from them. What matters is a reasonable path to scale without a painful redesign or migration; past some cost, a phased design with a migration plan is acceptable. The gap today is a design that can only say "that won't scale".
