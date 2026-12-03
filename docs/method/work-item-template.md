@@ -1,6 +1,6 @@
 # Work item template
 
-> **Status:** Current · defined 2026-10-30; the "Verification class", "ADRs and NFRs affected" and Verification fields are proposed 2026-11-02 (register item 130) until the lead adopts them. Statuses are defined in `status-and-supersession.md`.
+> **Status:** Current · defined 2026-10-30; the "Verification class", "ADRs and NFRs affected" and Verification fields were proposed 2026-11-02 (register item 130); the lead adopted "ADRs and NFRs affected" on 2026-12-02 (lesson L-21), and the other two stay proposed until adopted. Statuses are defined in `status-and-supersession.md`.
 
 Copy this into `docs/product/backlog/WI-<AREA>-<NNN>.md`. Check the backlog for ID collisions first (`git grep "WI-<AREA>-<NNN>"`).
 

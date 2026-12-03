@@ -1495,9 +1495,10 @@ Reconciled when every area has been reviewed with its findings tracked, the prac
 
 **245. Four lesson numbers are used twice in `docs/method/lessons.md`**
 Type: Documentation drift · Source: `WI-AGENT-008` inventory, 2026-12-02 · Hat: Manager/Lead
-Status: Open
+Status: Resolved 2026-12-02 (the lead approved the lesson-mining proposal as written, its decision 3)
 `docs/method/lessons.md` has 41 lessons numbered `L-01` to `L-37`: `L-33` to `L-36` appear twice, first at lines 181 to 193 (a recorder, never-run marking, test state in seed data, the test harness) and again at lines 201 to 213 (a survival assertion, the ambiguous failure, environment configuration, two languages in step). The second set was added by the 2026-11-11 session wrap-up (`f5add324`) after the first set (2026-11-09). Four files outside it cite `L-33` to `L-36` (`docs/method/ai-collaboration.md`, `docs/product/okrs.md`, `WI-QA-003`, and `docs/history/project/pre-publish-review-2026-11.md`), so a citation may point at either lesson. Not fixed here: renumbering the second set to `L-38` to `L-41` needs each citation checked first.
 Reconciled when every lesson has its own number and every citation names the lesson it means.
+**Resolved 2026-12-02:** the second set is now `L-38` to `L-41`, each entry noting its old number, and the index says so. The lesson-mining pass checked every citation outside `lessons.md` before the change: all four files mean the first set (`ai-collaboration.md` and `WI-QA-003` cite L-35 and L-36, seed data and the harness; the pre-publish review L-35 to L-37; `okrs.md` the range L-24 to L-34, written before the chaos set), so no citation changed. `L-37` was merged into `L-20` and stays as a pointer.
 
 **246. Search was never designed, and the design rule behind that gap was never written down: design the target state for large scale, build locally and for the MVP cheaply**
 Type: Design gap; Process · Source: the lead, 2026-12-02, reviewing the plan draft (`WI-AGENT-006`); checked against the repository the same day · Hat: Architect

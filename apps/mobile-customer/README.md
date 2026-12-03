@@ -66,6 +66,8 @@ reached. There is no test build, switch or hook. Log in as Alice Customer on the
 - **Finding a test id:** `adb shell uiautomator dump` lists the resource ids on screen.
 - **Watching a run:** delete `artifacts/mobile/flows-run.log` first, or a watch on the log matches the previous run's result line; read the log's result line instead of waiting on the shell.
 - **After a run:** `gradlew --stop` in `android/`. A Gradle daemon once kept a shell's output open for 75 minutes after the flows had finished.
+- **Wait for whatever moves the layout before tapping below it, and choose an option explicitly.** In `13-cancel-order.yaml` the saved payment methods loaded a moment after the checkout opened and pushed "Place order" down, so the tap chose the refused test card (register 161). Same family: a locator that matched a label, and a checkbox locator that failed on the label's leading space. (Was lesson L-27.)
+- **Size a fixed placeholder from the data's real maximum, keep it to the states that need it, and run the flows through the neighbouring states after the change.** Reserving room for three payment methods (the seed has at most two) pushed "Place order" below the fold when the rejection notice showed, and flow 11 failed; Maestro cannot assert a position, so "the button no longer moves" is not shown (register 161). (Was lesson L-32.)
 
 ## Checks
 
