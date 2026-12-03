@@ -4,7 +4,8 @@
 // Records are docs/coordination/<YYYY-MM>/<YYYY-MM-DD>T<HHMM>Z-<kind>-<branch slug>-<4 hex>.md, kind `reconcile` or `grooming`; a reconcile
 // record's front matter lists the session files it covers (`covers`), which is how coverage is known: session files are never marked.
 //
-//   node scripts/docs/reconcile.mjs                       the inputs for the current branch
+//   node scripts/docs/reconcile.mjs                       the inputs for the current branch: the records and session files that name
+//                                                         it or whose head is on its history (a stacked branch included; R20261203-2)
 //   node scripts/docs/reconcile.mjs --branch <name>       the same for another branch
 //   node scripts/docs/reconcile.mjs --all                 uncovered session files on every branch (for a weekly or release reconcile)
 //   node scripts/docs/reconcile.mjs --new-path <kind>     a fresh record path for the current branch (kind: reconcile or grooming)
@@ -18,7 +19,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findSessionFiles, parseFrontMatter, readSession, slugify } from './resume.mjs';
+import { findSessionFiles, parseFrontMatter, readSession, sameSubject, slugify } from './resume.mjs';
 
 export const COORDINATION_DIRS = ['docs/coordination', 'docs/history/coordination'];
 export const KINDS = ['reconcile', 'grooming'];
@@ -61,11 +62,34 @@ export function coveredSessions(records, status) {
   return covered;
 }
 
-// Session files no reconcile record covers; with a branch, only that branch's (by the branch in the session's front matter).
-export function uncoveredSessions(sessions, covered, branch) {
-  return sessions.filter(
-    (s) => !covered.has(path.posix.basename(s.file)) && (branch === undefined || s.data.branch === branch),
-  );
+// The scope test for a record or session file: everything (undefined), the branch in its front matter (a name), or a function.
+function scopeTest(scope) {
+  if (scope === undefined) return () => true;
+  if (typeof scope === 'function') return scope;
+  return (x) => x.data.branch === scope;
+}
+
+// Session files no reconcile record covers, within the scope (see scopeTest).
+export function uncoveredSessions(sessions, covered, scope) {
+  const inScope = scopeTest(scope);
+  return sessions.filter((s) => !covered.has(path.posix.basename(s.file)) && inScope(s));
+}
+
+// The newest reconcile record within the scope (records come newest first from findRecords).
+export function lastRecord(records, scope) {
+  const inScope = scopeTest(scope);
+  return records.find((r) => r.kind === 'reconcile' && inScope(r));
+}
+
+// The commit on ref's history that stands for a recorded head: the head itself, or, when a rebase rewrote it, the one commit on
+// ref's history with its subject (as resume.mjs does, WI-AGENT-003). Null when the head is unknown here or no single commit matches.
+export function headOnHistory(root, head, ref) {
+  if (head === undefined || head === null || head === '') return null;
+  const h = String(head);
+  if (git(root, ['cat-file', '-e', `${h}^{commit}`], true) === null) return null;
+  if (git(root, ['merge-base', '--is-ancestor', h, ref], true) !== null) return h;
+  const matches = sameSubject(root, h, ref);
+  return matches.length === 1 ? matches[0] : null;
 }
 
 // Session files still under docs/sessions/ that an applied reconcile record covers, with where each goes.
@@ -115,25 +139,33 @@ function main() {
     return;
   }
   const all = process.argv.includes('--all');
-  const sessions = findSessionFiles(root).map((f) => readSession(root, f));
-  const open = uncoveredSessions(sessions, coveredSessions(records), all ? undefined : branch);
-  const last = records.find((r) => r.kind === 'reconcile' && (all || r.data.branch === branch));
-
-  // The commits to read: since the last reconcile's head when it is on this branch's history, else since the branch left origin/main.
   const ref = branch === current ? 'HEAD' : branch;
+  // For one branch, a record or session file is in scope when it names the branch or its head is on the branch's history: a branch
+  // stacked on another, or cut from main after a reconcile, carries records and session files written on other branches.
+  const scope = all ? undefined : (x) => x.data.branch === branch || headOnHistory(root, x.data.head, ref) !== null;
+  const sessions = findSessionFiles(root).map((f) => readSession(root, f));
+  const open = uncoveredSessions(sessions, coveredSessions(records), scope);
+  const last = lastRecord(records, scope);
+
+  // The commits to read: since the last reconcile's head when it is on this branch's history (or its subject is, after a rebase), else
+  // since the branch left origin/main.
   const lastHead = last?.data.head ? String(last.data.head) : null;
-  const onHistory = lastHead && git(root, ['merge-base', '--is-ancestor', lastHead, ref], true) !== null;
-  const base = onHistory ? lastHead : git(root, ['merge-base', 'origin/main', ref], true);
+  const lastId = headOnHistory(root, lastHead, ref);
+  const base = lastId ?? git(root, ['merge-base', 'origin/main', ref], true);
   const commits = base ? git(root, ['log', '--format=%h %s', `${base}..${ref}`], true) : null;
 
   const lines = [`Reconcile inputs: ${all ? 'every branch' : branch}`];
-  lines.push(last ? `Last reconcile record: ${last.file} (head ${lastHead ?? '?'})` : 'Last reconcile record: none');
+  lines.push(
+    last
+      ? `Last reconcile record: ${last.file} (head ${lastHead ?? '?'}${lastId && lastId !== lastHead ? `, rewritten by a rebase: ${lastId} has its subject` : ''})`
+      : 'Last reconcile record: none',
+  );
   lines.push(`Session files not covered by a reconcile record: ${open.length}`);
   for (const s of open) lines.push(`  ${s.file}  branch ${s.data.branch ?? '?'}  head ${s.data.head ?? '?'}`);
   const list = commits ? commits.split('\n').filter(Boolean) : [];
   lines.push(
     base
-      ? `Commits since ${onHistory ? 'the last reconcile' : 'the branch left origin/main'} (${base.slice(0, 8)}..${ref}): ${list.length}`
+      ? `Commits since ${lastId ? 'the last reconcile' : 'the branch left origin/main'} (${base.slice(0, 8)}..${ref}): ${list.length}`
       : 'Commits: no base found (no origin/main?)',
   );
   for (const c of list) lines.push(`  ${c.length > 140 ? c.slice(0, 137) + '...' : c}`);
