@@ -23,3 +23,4 @@ dotnet format whitespace|style BakeryMarketplace.slnx   # also tools/BakeryMarke
 - **Cosmos access** uses parameterized queries through the SDK only (`nfrs.md` §3.4).
 - **Bound a wait on a library call yourself** (`Task.WaitAsync`): do not trust the library to honour cancellation (the Cosmos SDK ignores it while initializing).
 - **A mutation check** must still compile before its test result means anything.
+- **A new test project joins the pipeline and `linux-check.mjs` in the same change** (the notification tests once ran in neither; pre-publish review R3-4).

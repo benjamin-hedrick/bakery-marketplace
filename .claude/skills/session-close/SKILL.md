@@ -24,6 +24,8 @@ Check each fact before writing it: `git status`, `git log --oneline origin/main.
 - **Waiting on the lead:** each open decision, and where it is written (a spec's open points, a register item).
 - **Next:** the next step, specific enough to start on.
 
+Before committing, reread every sentence of state (done, recorded, pushed, exists, passed, closed) against the check that makes it true, and say of an artifact the handoff names whether it exists yet (lessons L-43 and L-11).
+
 Then **Decisions** (with the date and where each is recorded), **Lessons (candidates)** (surprises: `docs/method/surprise-rule.md`), and **Mistakes**: honest and specific, what it cost and what caught it. A mistake or finding that needs action also gets its own register item in the same change.
 
 **Nothing only in memory.** Before committing, compare the handoff with what the assistant's memory says about this work: anything about the work held only there (state, a decision, a next step) goes into the file or the repository; private details stay out.
@@ -32,7 +34,7 @@ Then **Decisions** (with the date and where each is recorded), **Lessons (candid
 
 If the lead has not pasted the usage screen, write `usage: not read` in the front matter and "Not read" under **Usage**, commit, and ask for the figures; when they come, update the same file. Use only what was pasted; do not estimate a missing figure. Name the **main model** from the screen's "Usage by model", not from memory.
 
-**Relative cost** is the screen's cost divided by **2.00**, to two decimals (`under 0.01` below 0.005). In the front matter, replace `usage: not read` with `relative_cost`, `api_minutes` (rounded), `lines_added` and `lines_removed`. Under **Usage**, the table the template lists, and that relative cost is a size, not a price.
+**Relative cost** is the screen's cost divided by **2.00**, to two decimals (`under 0.01` below 0.005). Divide every figure: a dollar figure with its sign removed is still a dollar figure, not a relative cost (R20261203-1; lesson L-54). In the front matter, replace `usage: not read` with `relative_cost`, `api_minutes` (rounded), `lines_added` and `lines_removed`. Under **Usage**, the table the template lists, and that relative cost is a size, not a price.
 
 ## 4. Commit, do not push
 

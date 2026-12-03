@@ -26,7 +26,7 @@ In your first response, write the skeleton of the output file (see Output) and r
 
 ## Do not read
 
-<Paths outside the question. The run's tree holds the code and only the documents listed under "Read".>
+<Paths outside the question. The run's tree holds the code and only the documents listed under "Read": the repository's own documents carry known answers, so any other document can leak the key.>
 
 ## Facts you can rely on
 

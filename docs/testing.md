@@ -29,6 +29,8 @@ Working rules, each with the reason it exists ([test strategy, principles](proce
 4. **Repeat to believe a fix.** One green run does not show a flake is gone.
 5. **Every wait in a test has a time limit,** so broken code fails a test instead of hanging it.
 6. **A test does not fail because data or another test was added** (register 178). Tests name seed data points by id and never enumerate the seed or a mock fixture; a test that needs a count takes it from the seed (`SeedData`) or the fixture (`FIXTURE_A`); a test that changes shared data brings what it takes or puts back what it found (`bringStock`, `setStock`, cleanup in `afterEach`); a test that needs something unique adds a new named seed data point.
+7. **A passing check shows it observed its subject:** the fault was injected, the load reached the service, the skip path was taken, the grader read the file. A green result that cannot show this is not evidence ([lesson L-47](method/lessons.md#l-47-a-passing-check-must-show-it-observed-its-subject)).
+8. **Test fixtures use made-up work item ids,** because `TRACEABILITY.md` counts every test file that names a real id as one of that item's tests: an id in a fixture would be read as coverage.
 
 How to write and review a test: [Playwright guide](process/playwright-guide.md), [test-review checklist](process/test-review-checklist.md), [verification policy](process/verification-policy.md) (which checks each kind of change carries).
 

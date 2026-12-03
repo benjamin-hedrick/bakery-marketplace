@@ -11,4 +11,5 @@ paths:
 - **The register** (`docs/governance/open-items-register.md`): resolved items are marked `Resolved <date>`, never deleted. Reconcile and grooming records go in `docs/coordination/` (`docs/method/working-cycle.md`); history, including the older reconciliation records, is in `docs/history/` by kind (`project/`, `sessions/`, `ai-usage/`, `september-2026/`) and is not edited. The activity log is closed (`docs/history/`): what happened goes in commit messages and the PR description.
 - **Shared files** (the register, the `STATUS.md` inputs, `epic-catalog.md`, `mkdocs.yml`) are edited on one branch at a time.
 - `mkdocs` is not installed here, so the docs navigation is unbuilt.
+- **Link to a file, not a folder:** the link checker rejects a folder link; point at its README or a file in it.
 - **Checking a documented procedure "as written":** run its steps in a plain shell (no `set -u`, no extra exports), and keep any test-harness logic outside the steps.
