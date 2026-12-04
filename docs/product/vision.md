@@ -1,6 +1,6 @@
 # Vision
 
-> **Status:** Current · rewritten 2026-12-02 as a high-level, stable statement (the lead: a vision, a mission and an "about", with no current state or plan). The problem, the users, the value and the principles are the September 2026 originals, lightly trimmed. What is built and what is next is in the [plan](plan.md).
+> **Status:** Current · rewritten 2026-12-02 as a high-level, stable statement (the lead: a vision, a mission and an "about", with no current state or plan). The problem, the users, the value and the principles are the September 2026 originals, lightly trimmed; principle 4's last sentence added 2026-12-03 (register 246). What is built and what is next is in the [plan](plan.md).
 
 ## Vision
 
@@ -41,7 +41,7 @@ The measures behind the [OKRs](okrs.md):
 1. **Dietary safety is first-class, not an afterthought.** Allergy and preference data is surfaced at browse, at customization and at cart, not buried in a profile page.
 2. **Extensible by design.** Fulfillment, ranking and payments are modelled so delivery, ad auctions and other later capabilities can be added without reworking the core domain.
 3. **Small and home-based vendors are first-class actors,** not an edge case bolted onto a shop-centric model.
-4. **Ship a small, real thing before a big, theoretical one.** A deliberate MVP line beats speculative generality.
+4. **Ship a small, real thing before a big, theoretical one.** A deliberate MVP line beats speculative generality. The line limits what is built, not how well: what is built is designed for its target state and built to a professional standard ([tech stack, principle 6](../architecture/tech-stack.md)).
 5. **Zero trust: no security decision relies on network position alone.** Every service validates its own authentication and authorization, whatever sits in front of it ([ADR-0006](../architecture/adr/0006-auth-authz-model.md), [ADR-0008](../architecture/adr/0008-api-gateway.md)).
 
 ## Non-goals, for now

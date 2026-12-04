@@ -1,6 +1,6 @@
 # Tech Stack Overview
 
-> **Status:** Current · rewritten 2026-10-30. A reference, not an ADR: it indexes the decisions in ADR-0001 to ADR-0023 (ADR-0011 is superseded by ADR-0012; the others are Accepted) and says, per row, whether the decision is built. "Decision" is what the ADRs settle; "Build state" is what exists in this repository and was run locally. Nothing is deployed.
+> **Status:** Current · rewritten 2026-10-30; principle 6 added 2026-12-03 (register 246). A reference, not an ADR: it indexes the decisions in ADR-0001 to ADR-0023 (ADR-0011 is superseded by ADR-0012; the others are Accepted) and says, per row, whether the decision is built. "Decision" is what the ADRs settle; "Build state" is what exists in this repository and was run locally. Nothing is deployed.
 
 ## Guiding principles
 
@@ -9,6 +9,10 @@
 3. **Adapter and fallback over hard dependency:** anything with an external or paid backend gets an interface, a local implementation and, where resilience matters, a fallback. The pattern, where it is applied and how it is verified are in [patterns](patterns.md).
 4. **OIDC over long-lived secrets** for CI/CD to cloud auth (intended; nothing is deployed yet).
 5. **Eliminate a secret before managing it well.** Where an Azure service supports managed identity (for example Cosmos DB), prefer it to a connection string in Key Vault; Key Vault is for secrets that cannot be avoided (Stripe, a Basic-tier Redis). ADR-0007.
+6. **Design the target state, build the first version cheaply, never build it badly** (the lead, 2026-12-03; register 246):
+   - Every core context and every infrastructure choice has a target-state design at production scale: its use cases, access patterns, scale and cost. The local and MVP versions implement that design with free or low-cost alternatives behind the same interfaces (principle 3). The design shows a reasonable path to scale without a painful redesign or migration; past some cost, a phased design with a migration plan is acceptable. A design that can only say "that won't scale" is not.
+   - Scope and cost are limited by choosing *what* to build, never by *how well* it is built. What is built is built to a senior professional standard, with no shortcut taken to reach the MVP sooner. A simplification is a decision, recorded with its reason and what would make us revisit it.
+   - Established patterns and practices are the default, and new ones are adopted deliberately. A departure from an established pattern is recorded with its reason.
 
 ## Stack, by concern
 
