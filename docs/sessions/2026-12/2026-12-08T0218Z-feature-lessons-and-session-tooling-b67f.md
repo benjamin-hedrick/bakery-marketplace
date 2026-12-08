@@ -5,7 +5,10 @@ head: 1ec6b790
 pushed: false
 work_items: []
 register: []
-usage: not read
+relative_cost: 5.35
+api_minutes: 24
+lines_added: 1743
+lines_removed: 99
 ---
 
 # Session 2026-12-08T0218Z: planning for the next iteration, with this repository's work still held
@@ -75,4 +78,20 @@ None of these needs a register item: each is fixed, and none left anything in th
 
 ## Usage
 
-Not read: the lead will paste the figures from the usage screen after this file is written.
+The lead copied these figures from the Claude Code usage screen; they are approximate.
+- **Relative cost** is the screen's cost divided by 2.00, to two decimals. It is a size, not a price.
+- **Wall time and plan limits** are not recorded.
+
+| | This session (`feature/lessons-and-session-tooling`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 5.35 |
+| API time | 24 min 13 s |
+| Lines added / removed (the screen's count: documents, private files and the next iteration's setup, since no code changed in this repository) | 1743 / 99 |
+| Main model (Opus 5.5): tokens | 7.3k input, 152.7k output, 25.8M cache read, 293.0k cache write |
+| Main model relative cost | 5.30 |
+| Small model (Haiku 5.5) relative cost | 0.05 (139.2k input, 8.1k output, 9 web searches) |
+| Requests to the main model; share of input served from the prompt cache | 109; 99% |
+| Prompt cache misses | none |
+| Subagents | none used |
+
+**Not recorded here:** the screen's "what's contributing" panel. It covers the last 24 hours across all sessions on this computer, not this session alone.
