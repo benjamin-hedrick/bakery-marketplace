@@ -5,7 +5,10 @@ head: 8e46b2c7
 pushed: false
 work_items: []
 register: []
-usage: not read
+relative_cost: 3.77
+api_minutes: 18
+lines_added: 2246
+lines_removed: 160
 ---
 
 # Session 2026-12-08T0357Z: the next iteration's first drafts, made privately; this repository's push still held
@@ -39,7 +42,6 @@ usage: not read
     - the six unconfirmed copy-in rows (CI-07, CI-19, CI-20, CI-22, CI-38, CI-40);
     - `WI-AGENT-008` D7's archive-and-purge timing.
 - **Next:**
-  - The lead pastes the usage figures, and this file is updated with them.
   - The private work continues, and its next steps are recorded with it.
   - **In this repository:** nothing new starts until the lead schedules it. The Ready items (`WI-ARCH-006`, `WI-AGENT-007`, `WI-AGENT-009`) wait.
   - **When the lead schedules the push:** reconcile, then `pre-push`, then report passed, failed and not run separately.
@@ -90,4 +92,20 @@ None needs a register item: each is fixed, and none left anything in this reposi
 
 ## Usage
 
-Not read. The lead is pulling the figures next. This file is updated with them in the same format as the previous session file.
+The lead copied these figures from the Claude Code usage screen; they are approximate.
+- **Relative cost** is the screen's cost divided by 2.00, to two decimals. It is a size, not a price.
+- **Wall time and plan limits** are not recorded.
+
+| | This session (`feature/lessons-and-session-tooling`) |
+|---|---|
+| Relative cost (screen cost ÷ 2.00) | 3.77 |
+| API time | 17 min 44 s |
+| Lines added / removed | 2246 / 160. This is the screen's count: private documents and scripts for the next iteration, since no code changed in this repository. |
+| Main model (Opus 5.5): tokens | 1.7k input, 112.5k output, 16.9M cache read, 233.2k cache write |
+| Main model relative cost | 3.76 |
+| Small model (Haiku 5.5): relative cost | 0.02 (116.8k input, 14.6k output, 136.7k cache read, 97.6k cache write) |
+| Requests to the main model; share of input served from the prompt cache | 97; 99% |
+| Prompt cache misses | none |
+| Subagents | `web-fetch`, three runs, to read GitHub documentation; 1% of usage on the screen's panel (a 24-hour figure, below) |
+
+**Not recorded here:** the rest of the screen's "what's contributing" panel. It covers the last 24 hours across all sessions on this computer, not this session alone.
