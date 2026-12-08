@@ -3,7 +3,7 @@ kind: reconcile
 branch: feature/lessons-and-session-tooling
 head: 19dbbb9c
 covers: [docs/sessions/2026-12/2026-12-03T0527Z-feature-lessons-and-session-tooling-dd96.md, docs/sessions/2026-12/2026-12-04T0351Z-feature-lessons-and-session-tooling-7bd2.md, docs/sessions/2026-12/2026-12-05T1917Z-feature-lessons-and-session-tooling-ad06.md, docs/sessions/2026-12/2026-12-08T0218Z-feature-lessons-and-session-tooling-b67f.md, docs/sessions/2026-12/2026-12-08T0357Z-feature-lessons-and-session-tooling-78ca.md]
-status: proposed
+status: applied
 ---
 
 # Reconcile 2026-12-08: `feature/lessons-and-session-tooling` before its pull request
@@ -102,4 +102,17 @@ From the five session files, not yet placed. Several extend existing lessons, na
 
 ## Applied
 
-Not yet (step 2).
+2026-12-08: the lead approved R20261208-1, -2 and -8 ("do 1, 2, and 8 and get ready to push"), after the recommendation to leave the rest for grooming. The tracker is not set up yet, so they were applied by hand.
+
+| Id | Result |
+|---|---|
+| R20261208-1 | Applied: `WI-AGENT-006`'s banner (`0784d970`) |
+| R20261208-2 | Applied: `WI-AGENT-008`'s banner and its first open point (`699e5b80`) |
+| R20261208-3 | Not applied: for grooming |
+| R20261208-4 | Not applied: wording for the pull request description, which the lead writes |
+| R20261208-5 | Not applied: for grooming |
+| R20261208-6 | Not applied: for grooming |
+| R20261208-7 | Not applied: for grooming (a skill change, the lead's approval) |
+| R20261208-8 | Applied after this list: the roll-off of the five session files, in its own commit |
+
+`STATUS.md` and `TRACEABILITY.md` are regenerated with this list (step 2). R20261208-3 and -5 to -7 stay in this record for the next grooming; the roll-off moves the session files, not this record.
